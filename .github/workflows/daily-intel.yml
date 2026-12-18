@@ -31,14 +31,54 @@ jobs:
       - name: Run Daily Intel pipeline
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions' }}
-          MODEL: ${{ vars.LLM_MODEL || 'openrouter/free' }}
-          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'openrouter/free' }}
+          VAR_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          VAR_MODEL: ${{ vars.LLM_MODEL }}
+          VAR_JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
           DEPLOY_DRY_RUN: "true"
         run: |
           if [ -z "${LLM_API_KEY:-}" ]; then
             echo "::notice::Tier 1 (Zero-Key mode): LLM_API_KEY is not set — building portal with raw snippets. Add a free OpenRouter or Groq key as LLM_API_KEY to unlock Tier 2 AI summaries."
             export OLLAMA_URL="http://127.0.0.1:1"
+            export MODEL="none"
+            export JUDGE_MODEL="none"
+          else
+            # Auto-detect provider from key prefix unless overridden by repo Variables
+            case "$LLM_API_KEY" in
+              sk-or-*)
+                PROVIDER="OpenRouter"
+                DEF_URL="https://openrouter.ai/api/v1/chat/completions"
+                DEF_MODEL="openrouter/free"
+                DEF_JUDGE="openrouter/free"
+                ;;
+              gsk_*)
+                PROVIDER="Groq"
+                DEF_URL="https://api.groq.com/openai/v1/chat/completions"
+                DEF_MODEL="llama-3.3-70b-versatile"
+                DEF_JUDGE="llama-3.1-8b-instant"
+                ;;
+              AIza*)
+                PROVIDER="Google Gemini"
+                DEF_URL="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+                DEF_MODEL="gemini-2.5-flash"
+                DEF_JUDGE="gemini-2.5-flash"
+                ;;
+              sk-*)
+                PROVIDER="OpenAI"
+                DEF_URL="https://api.openai.com/v1/chat/completions"
+                DEF_MODEL="gpt-4o-mini"
+                DEF_JUDGE="gpt-4o-mini"
+                ;;
+              *)
+                PROVIDER="OpenRouter (default)"
+                DEF_URL="https://openrouter.ai/api/v1/chat/completions"
+                DEF_MODEL="openrouter/free"
+                DEF_JUDGE="openrouter/free"
+                ;;
+            esac
+            export OLLAMA_URL="${VAR_BASE_URL:-$DEF_URL}"
+            export MODEL="${VAR_MODEL:-$DEF_MODEL}"
+            export JUDGE_MODEL="${VAR_JUDGE_MODEL:-$DEF_JUDGE}"
+            echo "::notice::Tier 2 AI mode: provider=${PROVIDER} model=${MODEL} judge=${JUDGE_MODEL}"
           fi
           ./run.sh
 

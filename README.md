@@ -45,24 +45,23 @@ GitHub Actions runs automatically on the cron schedule in `.github/workflows/dai
 
 Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A daily run uses only **~18 small requests/day**, which fits comfortably inside free developer tiers (no credit card required):
 
-### Option 2A — OpenRouter Free Tier *(Easiest: 1 Secret, 0 Variables — 50 free req/day)*
-1. Create a free key at **https://openrouter.ai/keys** (no credit card required).
+### Zero-Variable Setup *(Just 1 Secret — Provider Auto-Detected!)*
+1. Get a free API key from **OpenRouter** (https://openrouter.ai/keys — 50 free req/day) **or** **Groq** (https://console.groq.com/keys — 1,000 free req/day), or use an existing OpenAI / Gemini key.
 2. In your GitHub repo, go to **Settings → Secrets and variables → Actions**.
 3. Under the **Secrets** tab, click **New repository secret**:
    - **Name:** `LLM_API_KEY`
-   - **Secret:** *(paste your OpenRouter key)*
+   - **Secret:** *(paste your single API key)*
    - Click **Add secret**.
-4. Re-run **Actions → Daily Intel Briefing → Run workflow** — `daily-intel.yml` defaults to `openrouter/free` automatically!
+4. Re-run **Actions → Daily Intel Briefing → Run workflow** — the workflow automatically detects your provider from the key prefix:
 
-### Option 2B — Groq Free Tier *(Fastest: 1,000 free req/day per model)* or Other Providers
-1. Add your provider's API key as Secret **`LLM_API_KEY`** (same as above).
-2. Switch to the **Variables** tab (next to **Secrets**) and add these 3 repository variables:
+| Key Prefix | Auto-Detected Provider | Default Writer (`LLM_MODEL`) | Default Judge (`JUDGE_MODEL`) |
+| :--- | :--- | :--- | :--- |
+| `sk-or-...` | **OpenRouter** (free tier) | `openrouter/free` | `openrouter/free` |
+| `gsk_...` | **Groq** (free tier) | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` |
+| `AIza...` | **Google Gemini** | `gemini-2.5-flash` | `gemini-2.5-flash` |
+| `sk-...` | **OpenAI** | `gpt-4o-mini` | `gpt-4o-mini` |
 
-| Provider | Free Key Signup | `LLM_BASE_URL` | `LLM_MODEL` | `JUDGE_MODEL` |
-| :--- | :--- | :--- | :--- | :--- |
-| **Groq** | https://console.groq.com/keys | `https://api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` |
-| **OpenAI** | https://platform.openai.com/api-keys | `https://api.openai.com/v1/chat/completions` | `gpt-4o-mini` | `gpt-4o-mini` |
-| **OpenRouter (pinned)** | https://openrouter.ai/keys | `https://openrouter.ai/api/v1/chat/completions` | `openrouter/free` | `openrouter/free` |
+> **Custom model or endpoint?** Optionally set `LLM_BASE_URL`, `LLM_MODEL`, and `JUDGE_MODEL` under **Settings → Secrets and variables → Actions → Variables tab** to override auto-detection.
 
 ---
 
