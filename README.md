@@ -57,7 +57,7 @@ Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A da
 | Key Prefix | Auto-Detected Provider | Default Writer (`LLM_MODEL`) | Default Judge (`JUDGE_MODEL`) |
 | :--- | :--- | :--- | :--- |
 | `sk-or-...` | **OpenRouter** (free tier) | `openrouter/free` | `openrouter/free` |
-| `gsk_...` | **Groq** (free tier) | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` |
+| `gsk_...` | **Groq** (free tier) | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
 | `AIza...` | **Google Gemini** | `gemini-2.5-flash` | `gemini-2.5-flash` |
 | `sk-...` | **OpenAI** | `gpt-4o-mini` | `gpt-4o-mini` |
 

@@ -53,8 +53,8 @@ jobs:
               gsk_*)
                 PROVIDER="Groq"
                 DEF_URL="https://api.groq.com/openai/v1/chat/completions"
-                DEF_MODEL="llama-3.3-70b-versatile"
-                DEF_JUDGE="llama-3.1-8b-instant"
+                DEF_MODEL="openai/gpt-oss-120b"
+                DEF_JUDGE="openai/gpt-oss-20b"
                 ;;
               AIza*)
                 PROVIDER="Google Gemini"
