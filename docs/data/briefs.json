@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.1",
+  "portal_title": "DAILY INTEL",
+  "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
+  "updated_at": "2026-12-18 20:53 UTC",
+  "last_model": "none",
+  "topics": [
+    {
+      "id": "redteam",
+      "label": "RED-TEAM / SEC",
+      "badge": "🛡️",
+      "color": "#ff4d6d"
+    },
+    {
+      "id": "tech",
+      "label": "TECH NEWS",
+      "badge": "⚡",
+      "color": "#ff9f43"
+    },
+    {
+      "id": "trending",
+      "label": "TRENDING",
+      "badge": "🚀",
+      "color": "#a855f7"
+    }
+  ],
+  "total_entries": 7,
+  "subscribe": {
+    "rss": true,
+    "email_subscribe_url": "",
+    "email_form_action": "",
+    "substack_url": "",
+    "telegram_url": "",
+    "discord_url": "",
+    "ntfy_topic_url": "",
+    "github_repo_url": "https://github.com/your-user/daily-intel-starter"
+  },
+  "rollup": null,
+  "entries": [
+    {
+      "id": "INT-20261218-BBC9F7",
+      "date": "2026-12-18",
+      "category": "tech",
+      "title": "Gemini Helium",
+      "tldr": "Hacker News top story (449 points, 386 comments): Gemini Helium",
+      "brief": "Hacker News top story (449 points, 386 comments): Gemini Helium",
+      "takeaways": [
+        "Source: blog.google"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Gemini Helium. Hacker News top story (449 points, 386 comments): Gemini Helium",
+      "script_words": 12,
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+      "domain": "blog.google",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-59A3BC",
+      "date": "2026-12-18",
+      "category": "tech",
+      "title": "GPT‑Live‑1.2 with full-duplex video",
+      "tldr": "Hacker News top story (319 points, 144 comments): GPT‑Live‑1.2 with full-duplex video",
+      "brief": "Hacker News top story (319 points, 144 comments): GPT‑Live‑1.2 with full-duplex video",
+      "takeaways": [
+        "Source: openai.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "GPT‑Live‑1.2 with full-duplex video. Hacker News top story (319 points, 144 comments): GPT‑Live‑1.2 with full-duplex video",
+      "script_words": 16,
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "domain": "openai.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-44160F",
+      "date": "2026-12-18",
+      "category": "trending",
+      "title": "walidboulanouar/freefall (30204 stars, Python) — The #1 open-source alternative to Op",
+      "tldr": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "brief": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "walidboulanouar/freefall (30204 stars, Python) — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any mo. The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "script_words": 47,
+      "url": "https://github.com/walidboulanouar/freefall",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-2C71B9",
+      "date": "2026-12-18",
+      "category": "trending",
+      "title": "Awesome List of AI Agents - GitHub",
+      "tldr": "3 days ago · An open-source semantic search runtime for conversational AI agents, combining vector and keyword retrieval, built-in embeddings, metadata filters, and browser WebAsse",
+      "brief": "3 days ago · An open-source semantic search runtime for conversational AI agents, combining vector and keyword retrieval, built-in embeddings, metadata filters, and browser WebAssembly support.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Awesome List of AI Agents - GitHub. 3 days ago · An open-source semantic search runtime for conversational AI agents, combining vector and keyword retrieval, built-in embeddings, metadata filters, and browser WebAssembly support.",
+      "script_words": 33,
+      "url": "https://github.com/slavakurilyak/awesome-ai-agents",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-2958D9",
+      "date": "2026-12-18",
+      "category": "trending",
+      "title": "HKUDS/Game-Anything (8372 stars, JavaScript) — Game-Anything: Play Games. Learn Anyth",
+      "tldr": "Game-Anything: Play Games. Learn Anything",
+      "brief": "Game-Anything: Play Games. Learn Anything",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "HKUDS/Game-Anything (8372 stars, JavaScript) — Game-Anything: Play Games. Learn Anything. Game-Anything: Play Games. Learn Anything",
+      "script_words": 15,
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-293E9C",
+      "date": "2026-12-18",
+      "category": "redteam",
+      "title": "1Password autofill leaked name, email and partial card numbers",
+      "tldr": "Hacker News top story (564 points, 275 comments): 1Password autofill leaked name, email and partial card numbers",
+      "brief": "Hacker News top story (564 points, 275 comments): 1Password autofill leaked name, email and partial card numbers",
+      "takeaways": [
+        "Source: terra.security"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "1Password autofill leaked name, email and partial card numbers. Hacker News top story (564 points, 275 comments): 1Password autofill leaked name, email and partial card numbers",
+      "script_words": 26,
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "domain": "terra.security",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261218-0D7AC8",
+      "date": "2026-12-18",
+      "category": "redteam",
+      "title": "Red Teaming the Mind of the Machine: A Systematic Evaluation ...",
+      "tldr": "May 7, 2025 · Prompt injection remains an open frontier in LLM safety. Through comprehensive evaluation and a synthesis of recent research, we provide compelling evidence that jail",
+      "brief": "May 7, 2025 · Prompt injection remains an open frontier in LLM safety. Through comprehensive evaluation and a synthesis of recent research, we provide compelling evidence that jailbreak techniques are both transferable and evolving.",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Red Teaming the Mind of the Machine: A Systematic Evaluation .... May 7, 2025 · Prompt injection remains an open frontier in LLM safety. Through comprehensive evaluation and a synthesis of recent research, we provide compelling evidence that jailbreak techniques are both transferable and evolving.",
+      "script_words": 45,
+      "url": "https://arxiv.org/html/2505.04806v1",
+      "domain": "arxiv.org",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    }
+  ]
+}

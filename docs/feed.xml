@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>DAILY INTEL</title>
+    <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
+    <link>./</link>
+    <lastBuildDate>Fri, 18 Dec 2026 20:53:58 +0000</lastBuildDate>
+    <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Gemini Helium</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium</link>
+      <guid isPermaLink="false">INT-20261218-BBC9F7</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (449 points, 386 comments): Gemini Helium
+
+Key takeaways:
+- Source: blog.google</description>
+    </item>
+    <item>
+      <title>GPT‑Live‑1.2 with full-duplex video</title>
+      <link>https://openai.com/index/introducing-gpt-live-1-2</link>
+      <guid isPermaLink="false">INT-20261218-59A3BC</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (319 points, 144 comments): GPT‑Live‑1.2 with full-duplex video
+
+Key takeaways:
+- Source: openai.com</description>
+    </item>
+    <item>
+      <title>walidboulanouar/freefall (30204 stars, Python) — The #1 open-source alternative to Op</title>
+      <link>https://github.com/walidboulanouar/freefall</link>
+      <guid isPermaLink="false">INT-20261218-44160F</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Awesome List of AI Agents - GitHub</title>
+      <link>https://github.com/slavakurilyak/awesome-ai-agents</link>
+      <guid isPermaLink="false">INT-20261218-2C71B9</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>3 days ago · An open-source semantic search runtime for conversational AI agents, combining vector and keyword retrieval, built-in embeddings, metadata filters, and browser WebAsse
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>HKUDS/Game-Anything (8372 stars, JavaScript) — Game-Anything: Play Games. Learn Anyth</title>
+      <link>https://github.com/HKUDS/Game-Anything</link>
+      <guid isPermaLink="false">INT-20261218-2958D9</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Game-Anything: Play Games. Learn Anything
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>1Password autofill leaked name, email and partial card numbers</title>
+      <link>https://www.terra.security/blog/1leak-1password-autofill-leak</link>
+      <guid isPermaLink="false">INT-20261218-293E9C</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (564 points, 275 comments): 1Password autofill leaked name, email and partial card numbers
+
+Key takeaways:
+- Source: terra.security</description>
+    </item>
+    <item>
+      <title>Red Teaming the Mind of the Machine: A Systematic Evaluation ...</title>
+      <link>https://arxiv.org/html/2505.04806v1</link>
+      <guid isPermaLink="false">INT-20261218-0D7AC8</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>May 7, 2025 · Prompt injection remains an open frontier in LLM safety. Through comprehensive evaluation and a synthesis of recent research, we provide compelling evidence that jail
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+  </channel>
+</rss>
