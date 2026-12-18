@@ -20,11 +20,11 @@ jobs:
           git fetch upstream main
 
           # Safe engine paths only — never touches briefing.yaml, docs/index.html, docs/data/briefs.json, or .github/workflows/
-          git checkout upstream/main -- functions cchains cz_core prompts run.sh czone requirements.txt docs/SANCTUM_UPGRADE.md
+          git checkout upstream/main -- functions cchains cz_core prompts run.sh setup.sh notify.py czone requirements.txt docs/SANCTUM_UPGRADE.md
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add functions cchains cz_core prompts run.sh czone requirements.txt docs/SANCTUM_UPGRADE.md
+          git add functions cchains cz_core prompts run.sh setup.sh notify.py czone requirements.txt docs/SANCTUM_UPGRADE.md
 
           {
             echo "## Sync Starter Updates Summary"

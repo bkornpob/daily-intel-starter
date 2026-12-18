@@ -12,6 +12,7 @@ set -euo pipefail
 #   ./setup.sh --ollama   # Non-interactive Local Ollama setup
 #   ./setup.sh --serve    # Start local HTTP portal at http://localhost:8090
 #   ./setup.sh --schedule # Configure/update automatic run schedule (cron / Windows Task Scheduler)
+#   ./setup.sh --notify   # Configure run notifications (Desktop / Discord / Telegram / Email / ntfy)
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
@@ -33,6 +34,7 @@ while [ "$#" -gt 0 ]; do
     --ollama)  MODE="3"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --serve)   MODE="serve" ;;
     --schedule) MODE="schedule" ;;
+    --notify)   MODE="notify" ;;
     --config)
       shift
       if [ -n "${1:-}" ]; then
@@ -52,7 +54,7 @@ while [ "$#" -gt 0 ]; do
       fi
       ;;
     -h|--help)
-      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule] [--config briefing.yaml] [--port 8090]"
+      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule | --notify] [--config briefing.yaml] [--port 8090]"
       exit 0
       ;;
   esac
@@ -69,6 +71,132 @@ serve_portal() {
   exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$docs_dir"
 }
 
+
+
+_upsert_env() {
+  local key="$1" val="$2" env_file="$ROOT/.env"
+  touch "$env_file"
+  chmod 600 "$env_file"
+  python3 - "$env_file" "$key" "$val" <<'PYEOF'
+import sys
+from pathlib import Path
+p, k, v = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+lines = p.read_text(encoding="utf-8", errors="replace").splitlines() if p.exists() else []
+out = [l for l in lines if not l.startswith(k + "=")]
+if v != "":
+    out.append(f"{k}={v}")
+p.write_text("\n".join(out) + "\n", encoding="utf-8")
+PYEOF
+}
+
+_read_env() {
+  local key="$1" env_file="$ROOT/.env"
+  [ -f "$env_file" ] || return 0
+  grep -E "^${key}=" "$env_file" 2>/dev/null | tail -n 1 | cut -d= -f2- || true
+}
+
+configure_notifications() {
+  while true; do
+    local d_desk d_disc d_tg d_mail d_wh
+    d_desk="$(_read_env NOTIFY_DESKTOP)"
+    d_disc="$(_read_env NOTIFY_DISCORD_WEBHOOK)"
+    d_tg="$(_read_env NOTIFY_TELEGRAM_BOT_TOKEN)"
+    d_mail="$(_read_env NOTIFY_SMTP_USER)"
+    d_wh="$(_read_env NOTIFY_WEBHOOK_URL)"
+
+    echo ""
+    echo "Current notification channels (.env):"
+    echo "  [1] Desktop Toast  : ${d_desk:-off}"
+    echo "  [2] Discord        : $([ -n "$d_disc" ] && echo "ON (webhook set)" || echo "off")"
+    echo "  [3] Telegram       : $([ -n "$d_tg" ] && echo "ON (bot configured)" || echo "off")"
+    echo "  [4] Email (SMTP)   : $([ -n "$d_mail" ] && echo "ON (${d_mail})" || echo "off")"
+    echo "  [5] Webhook / ntfy : $([ -n "$d_wh" ] && echo "ON (${d_wh:0:35}...)" || echo "off")"
+    echo "  [6] Send Test Notification now"
+    echo "  [7] Disable ALL notifications"
+    echo "  [8] Done"
+    echo ""
+    read -r -p "Select [1-8] (Enter = 8): " N_CHOICE
+    N_CHOICE="${N_CHOICE:-8}"
+
+    case "$N_CHOICE" in
+      1)
+        if [ "${d_desk:-}" = "true" ]; then
+          _upsert_env NOTIFY_DESKTOP ""
+          echo "[notify] Desktop Toast disabled."
+        else
+          _upsert_env NOTIFY_DESKTOP "true"
+          echo "[notify] Desktop Toast enabled."
+        fi
+        ;;
+      2)
+        read -r -p "Discord Webhook URL (blank to disable): " V_DISC
+        _upsert_env NOTIFY_DISCORD_WEBHOOK "${V_DISC:-}"
+        echo "[notify] Discord $([ -n "${V_DISC:-}" ] && echo 'saved.' || echo 'disabled.')"
+        ;;
+      3)
+        read -r -s -p "Telegram Bot Token from @BotFather (blank to disable): " V_TG_TOK
+        echo ""
+        if [ -z "${V_TG_TOK:-}" ]; then
+          _upsert_env NOTIFY_TELEGRAM_BOT_TOKEN ""
+          _upsert_env NOTIFY_TELEGRAM_CHAT_ID ""
+          echo "[notify] Telegram disabled."
+        else
+          read -r -p "Telegram Chat ID: " V_TG_CID
+          _upsert_env NOTIFY_TELEGRAM_BOT_TOKEN "$V_TG_TOK"
+          _upsert_env NOTIFY_TELEGRAM_CHAT_ID "${V_TG_CID:-}"
+          echo "[notify] Telegram saved."
+        fi
+        ;;
+      4)
+        read -r -p "SMTP Host [smtp.gmail.com] (type 'off' to disable): " V_HOST
+        if [ "${V_HOST:-}" = "off" ]; then
+          _upsert_env NOTIFY_SMTP_HOST ""
+          _upsert_env NOTIFY_SMTP_PORT ""
+          _upsert_env NOTIFY_SMTP_USER ""
+          _upsert_env NOTIFY_SMTP_PASS ""
+          _upsert_env NOTIFY_EMAIL_TO ""
+          echo "[notify] Email disabled."
+        else
+          V_HOST="${V_HOST:-smtp.gmail.com}"
+          read -r -p "SMTP Port [465 for SSL, 587 for STARTTLS] (Enter = 465): " V_PORT
+          V_PORT="${V_PORT:-465}"
+          read -r -p "SMTP Username / From Email: " V_USER
+          read -r -s -p "SMTP Password / App Password: " V_PASS
+          echo ""
+          read -r -p "Send To Email (Enter = ${V_USER}): " V_TO
+          V_TO="${V_TO:-$V_USER}"
+          _upsert_env NOTIFY_SMTP_HOST "$V_HOST"
+          _upsert_env NOTIFY_SMTP_PORT "$V_PORT"
+          _upsert_env NOTIFY_SMTP_USER "$V_USER"
+          _upsert_env NOTIFY_SMTP_PASS "$V_PASS"
+          _upsert_env NOTIFY_EMAIL_TO "$V_TO"
+          echo "[notify] Email (SMTP) saved -> ${V_TO}."
+        fi
+        ;;
+      5)
+        read -r -p "Webhook or ntfy.sh URL (e.g. https://ntfy.sh/my-topic; blank to disable): " V_WH
+        _upsert_env NOTIFY_WEBHOOK_URL "${V_WH:-}"
+        echo "[notify] Webhook $([ -n "${V_WH:-}" ] && echo 'saved.' || echo 'disabled.')"
+        ;;
+      6)
+        echo "[notify] Sending test notification..."
+        python3 "$ROOT/notify.py" --test || true
+        ;;
+      7)
+        for k in NOTIFY_DESKTOP NOTIFY_DISCORD_WEBHOOK NOTIFY_TELEGRAM_BOT_TOKEN NOTIFY_TELEGRAM_CHAT_ID NOTIFY_SMTP_HOST NOTIFY_SMTP_PORT NOTIFY_SMTP_USER NOTIFY_SMTP_PASS NOTIFY_EMAIL_TO NOTIFY_EMAIL_FROM NOTIFY_WEBHOOK_URL; do
+          _upsert_env "$k" ""
+        done
+        echo "[notify] All notification channels disabled."
+        ;;
+      8)
+        break
+        ;;
+      *)
+        echo "[notify] Unknown option '${N_CHOICE}'."
+        ;;
+    esac
+  done
+}
 
 configure_schedule() {
   local is_wsl="false"
@@ -419,6 +547,10 @@ if [ "$MODE" = "schedule" ]; then
   configure_schedule
   exit 0
 fi
+if [ "$MODE" = "notify" ]; then
+  configure_notifications
+  exit 0
+fi
 
 echo "============================================================"
 echo "  DAILY INTEL STARTER — Private Local-Only Setup Wizard"
@@ -505,7 +637,11 @@ case "$MODE" in
     ;;
 esac
 
-# 3. Write private .env (gitignored, chmod 600)
+# 3. Write private .env (gitignored, chmod 600) while preserving any NOTIFY_* settings
+SAVED_NOTIFY=""
+if [ -f "$ROOT/.env" ]; then
+  SAVED_NOTIFY="$(grep -E '^NOTIFY_' "$ROOT/.env" || true)"
+fi
 cat <<EOF > "$ROOT/.env"
 # Generated by setup.sh — Private Local-Only Mode (gitignored)
 DEPLOY_DRY_RUN=true
@@ -516,6 +652,9 @@ LLM_API_KEY=${LLM_API_KEY}
 BRIEFING_CONFIG=briefing.yaml
 PORT=${PORT}
 EOF
+if [ -n "$SAVED_NOTIFY" ]; then
+  printf '%s\n' "$SAVED_NOTIFY" >> "$ROOT/.env"
+fi
 chmod 600 "$ROOT/.env"
 
 echo ""
@@ -574,6 +713,11 @@ if [ "$NON_INTERACTIVE" = "false" ]; then
   read -r -p "Schedule automatic background runs? [y/N]: " DO_SCHED
   if [[ "${DO_SCHED:-n}" =~ ^[Yy]$ ]]; then
     configure_schedule
+  fi
+  echo ""
+  read -r -p "Set up run notifications (Desktop / Discord / Telegram / Email / ntfy)? [y/N]: " DO_NOTIFY
+  if [[ "${DO_NOTIFY:-n}" =~ ^[Yy]$ ]]; then
+    configure_notifications
   fi
 fi
 

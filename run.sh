@@ -36,7 +36,22 @@ if [ -n "$REMOTE_URL" ]; then
   ARGS+=(--REMOTE_URL "$REMOTE_URL")
 fi
 
+set +e
 ./czone "${ARGS[@]}"
+CZONE_RC=$?
+set -e
+
+if [ -f "$ROOT/notify.py" ] && [ "${NO_NOTIFY:-0}" != "1" ]; then
+  if [ "$CZONE_RC" -eq 0 ]; then
+    python3 "$ROOT/notify.py" --status ok --exit-code 0 || true
+  else
+    python3 "$ROOT/notify.py" --status failed --exit-code "$CZONE_RC" || true
+  fi
+fi
+
+if [ "$CZONE_RC" -ne 0 ]; then
+  exit "$CZONE_RC"
+fi
 
 # Offer to launch local HTTP portal when run interactively (skipped in CI, cron, or setup.sh)
 if [ "$DEPLOY_DRY_RUN" = "true" ] && [ -t 0 ] && [ -z "${CI:-}" ] && [ "${NO_SERVE_PROMPT:-0}" != "1" ]; then
