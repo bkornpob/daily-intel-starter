@@ -1,0 +1,122 @@
+name: CI Gate
+
+on:
+  push:
+    paths-ignore:
+      - "docs/**"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax-check Python, YAML, and JSON configs
+        run: |
+          python3 - <<'PYEOF'
+          import json, py_compile, sys
+          from pathlib import Path
+          import yaml
+
+          root = Path(".")
+          py_files = sorted(list(root.glob("functions/**/*.py")) + list(root.glob("cz_core/**/*.py")))
+          for p in py_files:
+              py_compile.compile(str(p), doraise=True)
+          print(f"[CI] py_compile OK ({len(py_files)} files)")
+
+          yaml_files = sorted(list(root.glob("*.yaml")) + list(root.glob("*.yml")) + list(root.glob(".github/workflows/*.yml")))
+          for p in yaml_files:
+              data = yaml.safe_load(p.read_text(encoding="utf-8"))
+              assert data is not None, f"Empty YAML: {p}"
+          # Validate briefing.yaml structure
+          briefing = yaml.safe_load(Path("briefing.yaml").read_text(encoding="utf-8"))
+          assert isinstance(briefing.get("topics"), list) and len(briefing["topics"]) >= 1, "briefing.yaml must define at least 1 topic"
+          for t in briefing["topics"]:
+              assert t.get("id") and t.get("label"), f"Invalid topic entry in briefing.yaml: {t}"
+          print(f"[CI] YAML OK ({len(yaml_files)} files, {len(briefing['topics'])} topics)")
+
+          json_files = sorted(list(root.glob("cchains/*.json")) + list(root.glob("functions/*/manifest.json")) + [Path("czone.config.json")])
+          for p in json_files:
+              json.loads(p.read_text(encoding="utf-8"))
+          print(f"[CI] JSON OK ({len(json_files)} files)")
+          PYEOF
+
+      - name: Offline smoke test (HTTPError fallback + portal build)
+        run: |
+          python3 - <<'PYEOF'
+          import importlib.util, json, tempfile, urllib.error, urllib.request
+          from pathlib import Path
+          from types import SimpleNamespace
+
+          def load_mod(path):
+              spec = importlib.util.spec_from_file_location("mod", path)
+              mod = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(mod)
+              return mod
+
+          class DummyCtx:
+              def log(self, *a, **kw): pass
+
+          brief_mod = load_mod("functions/intel-brief-llm/run.py")
+          portal_mod = load_mod("functions/intel-portal-build/run.py")
+
+          with tempfile.TemporaryDirectory() as td:
+              td = Path(td)
+              extracted = td / "extracted.json"
+              briefs = td / "briefs.json"
+              extracted.write_text(json.dumps({
+                  "date": "2026-12-18",
+                  "items": [{
+                      "category": "tech",
+                      "title": "CI Smoke Test Article",
+                      "url": "https://example.com/ci-smoke",
+                      "domain": "example.com",
+                      "snippet": "A deterministic offline smoke test verifying HTTPError fallback and portal rendering.",
+                      "article_text": "A deterministic offline smoke test verifying HTTPError fallback and portal rendering.",
+                      "extract_method": "direct_http",
+                      "engine": "hn",
+                  }]
+              }), encoding="utf-8")
+
+              # Simulate HTTP 403 to verify fallback path never crashes (e.g. UnboundLocalError)
+              orig_urlopen = urllib.request.urlopen
+              def fake_403(*a, **kw):
+                  raise urllib.error.HTTPError("https://example.com", 403, "Forbidden", {}, None)
+              urllib.request.urlopen = fake_403
+              try:
+                  res = brief_mod.main(SimpleNamespace(
+                      input=str(extracted),
+                      output=str(briefs),
+                      model="test-model",
+                      ollama_url="https://api.example.com/v1/chat/completions",
+                      max_items="3",
+                      sysprompt_file="prompts/intel-brief.system.txt",
+                  ), DummyCtx())
+              finally:
+                  urllib.request.urlopen = orig_urlopen
+
+              assert res["status"] == "ok" and res["fallback_count"] == 1, f"Unexpected brief result: {res}"
+
+              # Verify portal build renders cleanly from briefing.yaml
+              pres = portal_mod.main(SimpleNamespace(
+                  input=str(briefs),
+                  config="briefing.yaml",
+                  portal_root=str(td / "portal"),
+                  portal_title="",
+                  portal_subtitle="",
+                  max_archive="300",
+              ), DummyCtx())
+              assert pres["status"] == "ok" and pres["new_entries"] == 1, f"Unexpected portal result: {pres}"
+              assert (td / "portal" / "docs" / "index.html").is_file()
+              print(f"[CI] Offline smoke test OK (fallback=1, portal topics={pres['topics_count']})")
+          PYEOF
