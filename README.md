@@ -46,7 +46,7 @@ GitHub Actions runs automatically on the cron schedule in `.github/workflows/dai
 Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A daily run uses only **~18 small requests/day**, which fits comfortably inside free developer tiers (no credit card required):
 
 ### Zero-Variable Setup *(Just 1 Secret — Provider Auto-Detected!)*
-1. Get a free API key from **OpenRouter** (https://openrouter.ai/keys — 50 free req/day) **or** **Groq** (https://console.groq.com/keys — 1,000 free req/day), or use an existing OpenAI / Gemini key.
+1. Get a free API key from **Google AI Studio** (https://aistudio.google.com/api-keys), **OpenRouter** (https://openrouter.ai/keys — 50 free req/day), or **Groq** (https://console.groq.com/keys — 100 free req/day per model).
 2. In your GitHub repo, go to **Settings → Secrets and variables → Actions**.
 3. Under the **Secrets** tab, click **New repository secret**:
    - **Name:** `LLM_API_KEY`
@@ -59,9 +59,8 @@ Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A da
 | `sk-or-...` | **OpenRouter** (free tier) | `openrouter/free` | `openrouter/free` |
 | `gsk_...` | **Groq** (free tier) | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
 | `AIza...` / `AQ....` | **Google Gemini** | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` |
-| `sk-...` | **OpenAI** | `gpt-4o-mini` | `gpt-4o-mini` |
 
-> **Custom model or endpoint?** Optionally set `LLM_BASE_URL`, `LLM_MODEL`, and `JUDGE_MODEL` under **Settings → Secrets and variables → Actions → Variables tab** to override auto-detection.
+> **Using paid OpenAI (`sk-...`) or another endpoint?** Paid OpenAI keys are also auto-detected (`gpt-4o-mini`), or set `LLM_BASE_URL`, `LLM_MODEL`, and `JUDGE_MODEL` under **Settings → Secrets and variables → Actions → Variables tab** to override.
 
 ---
 
