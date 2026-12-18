@@ -276,7 +276,7 @@ fi
 
 if [[ "$AUTO_RUN" =~ ^[Yy]$ ]]; then
   echo "[setup] Running ./run.sh ..."
-  "$ROOT/run.sh"
+  NO_SERVE_PROMPT=1 "$ROOT/run.sh"
 fi
 
 # 5. Serve local HTTP portal?

@@ -18,6 +18,7 @@ DEPLOY_DRY_RUN="${DEPLOY_DRY_RUN:-true}"
 REMOTE_URL="${REMOTE_URL:-}"
 SEARXNG_URL="${SEARXNG_URL:-http://localhost:8080/search}"
 FIRECRAWL_URL="${FIRECRAWL_URL:-http://localhost:3002/v2/scrape}"
+PORT="${PORT:-8090}"
 
 ARGS=(
   cchain daily-intel
@@ -35,4 +36,17 @@ if [ -n "$REMOTE_URL" ]; then
   ARGS+=(--REMOTE_URL "$REMOTE_URL")
 fi
 
-exec ./czone "${ARGS[@]}"
+./czone "${ARGS[@]}"
+
+# Offer to launch local HTTP portal when run interactively (skipped in CI, cron, or setup.sh)
+if [ "$DEPLOY_DRY_RUN" = "true" ] && [ -t 0 ] && [ -z "${CI:-}" ] && [ "${NO_SERVE_PROMPT:-0}" != "1" ]; then
+  DOCS_DIR="$ROOT/out/daily-intel-portal/docs"
+  if [ -f "$DOCS_DIR/index.html" ]; then
+    echo ""
+    read -r -p "Open local web portal at http://localhost:${PORT} now? [Y/n]: " OPEN_PORTAL
+    if [[ "${OPEN_PORTAL:-y}" =~ ^[Yy]$ ]]; then
+      echo "[run] Serving Daily Intel Portal at http://localhost:${PORT} (Ctrl+C to stop)"
+      exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$DOCS_DIR"
+    fi
+  fi
+fi
