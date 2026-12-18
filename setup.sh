@@ -11,6 +11,7 @@ set -euo pipefail
 #   ./setup.sh --quick    # Non-interactive Quick Setup (No-LLM snippet mode)
 #   ./setup.sh --ollama   # Non-interactive Local Ollama setup
 #   ./setup.sh --serve    # Start local HTTP portal at http://localhost:8090
+#   ./setup.sh --schedule # Configure/update automatic run schedule (cron / Windows Task Scheduler)
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
@@ -30,6 +31,7 @@ while [ "$#" -gt 0 ]; do
     --quick)   MODE="1"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --ollama)  MODE="3"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --serve)   MODE="serve" ;;
+    --schedule) MODE="schedule" ;;
     --port)
       shift
       if [[ "${1:-}" =~ ^[0-9]+$ ]] && [ "$1" -ge 1024 ] && [ "$1" -le 65535 ]; then
@@ -40,7 +42,7 @@ while [ "$#" -gt 0 ]; do
       fi
       ;;
     -h|--help)
-      echo "Usage: ./setup.sh [--quick | --ollama | --serve] [--port 8090]"
+      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule] [--port 8090]"
       exit 0
       ;;
   esac
@@ -55,6 +57,180 @@ serve_portal() {
   fi
   echo "[setup] Serving Daily Intel Portal at http://localhost:${PORT} (Ctrl+C to stop)"
   exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$docs_dir"
+}
+
+
+configure_schedule() {
+  local is_wsl="false"
+  if grep -qi microsoft /proc/version 2>/dev/null && command -v powershell.exe >/dev/null 2>&1; then
+    is_wsl="true"
+  fi
+  local distro="${WSL_DISTRO_NAME:-Ubuntu-22.04}"
+  local folder_slug
+  folder_slug="$(basename "$ROOT" | tr -cd 'A-Za-z0-9_-')"
+  local task_name="Daily Intel Starter"
+  if [ -n "$folder_slug" ] && [ "$folder_slug" != "daily-intel-starter" ]; then
+    task_name="Daily Intel Starter (${folder_slug})"
+  fi
+  local cron_tag="# daily-intel-starter:${ROOT}"
+  local log_path="${ROOT}/out/intel/last-scheduled-run.log"
+
+  echo ""
+  if [ "$is_wsl" = "true" ]; then
+    echo "[schedule] Detected WSL2 (${distro}) -> will use Windows Task Scheduler (StartWhenAvailable = true)"
+  else
+    echo "[schedule] Detected $(uname -s) -> will use user crontab"
+  fi
+  echo ""
+  echo "Choose automatic run cadence:"
+  echo "  [1] Daily at 00:00 (midnight)             [Default]"
+  echo "  [2] Daily at 07:00 (morning)"
+  echo "  [3] Twice daily (07:00 & 19:00)"
+  echo "  [4] Every 6 hours"
+  echo "  [5] Custom (e.g. '08:30', 'weekdays 08:00', 'every 4h', or 5-field cron)"
+  echo "  [6] Remove existing schedule"
+  echo ""
+  read -r -p "Select [1-6] (Enter = 1): " CADENCE_CHOICE
+  CADENCE_CHOICE="${CADENCE_CHOICE:-1}"
+
+  local cron_expr=""
+  local ps_triggers=""
+  local human_desc=""
+
+  case "$CADENCE_CHOICE" in
+    1)
+      cron_expr="0 0 * * *"
+      ps_triggers="New-ScheduledTaskTrigger -Daily -At '00:00'"
+      human_desc="Daily at 00:00"
+      ;;
+    2)
+      cron_expr="0 7 * * *"
+      ps_triggers="New-ScheduledTaskTrigger -Daily -At '07:00'"
+      human_desc="Daily at 07:00"
+      ;;
+    3)
+      cron_expr="0 7,19 * * *"
+      ps_triggers="@((New-ScheduledTaskTrigger -Daily -At '07:00'), (New-ScheduledTaskTrigger -Daily -At '19:00'))"
+      human_desc="Twice daily at 07:00 & 19:00"
+      ;;
+    4)
+      cron_expr="0 */6 * * *"
+      ps_triggers="New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Hours 6)"
+      human_desc="Every 6 hours"
+      ;;
+    5)
+      read -r -p "Enter cadence ('HH:MM', 'weekdays HH:MM', 'every Nh', or 5-field cron): " CUSTOM_SPEC
+      CUSTOM_SPEC="$(echo "${CUSTOM_SPEC:-}" | xargs)"
+      if [ -z "$CUSTOM_SPEC" ]; then
+        echo "[schedule] Empty cadence — cancelled."
+        return 0
+      fi
+      if [[ "$CUSTOM_SPEC" =~ ^([0-1]?[0-9]|2[0-3]):([0-5][0-9])$ ]]; then
+        local hh mm hh_pad
+        hh=$((10#${BASH_REMATCH[1]}))
+        mm=$((10#${BASH_REMATCH[2]}))
+        hh_pad="$(printf '%02d:%02d' "$hh" "$mm")"
+        cron_expr="${mm} ${hh} * * *"
+        ps_triggers="New-ScheduledTaskTrigger -Daily -At '${hh_pad}'"
+        human_desc="Daily at ${hh_pad}"
+      elif [[ "$CUSTOM_SPEC" =~ ^[Ww]eekdays[[:space:]]+([0-1]?[0-9]|2[0-3]):([0-5][0-9])$ ]]; then
+        local hh mm hh_pad
+        hh=$((10#${BASH_REMATCH[1]}))
+        mm=$((10#${BASH_REMATCH[2]}))
+        hh_pad="$(printf '%02d:%02d' "$hh" "$mm")"
+        cron_expr="${mm} ${hh} * * 1-5"
+        ps_triggers="New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At '${hh_pad}'"
+        human_desc="Weekdays (Mon-Fri) at ${hh_pad}"
+      elif [[ "$CUSTOM_SPEC" =~ ^[Ee]very[[:space:]]+([0-9]+)[Hh]$ ]]; then
+        local nh=$((10#${BASH_REMATCH[1]}))
+        if [ "$nh" -lt 1 ] || [ "$nh" -gt 23 ]; then
+          echo "[schedule] Invalid hour interval '${nh}' (use 1-23)." >&2
+          return 1
+        fi
+        cron_expr="0 */${nh} * * *"
+        ps_triggers="New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Hours ${nh})"
+        human_desc="Every ${nh} hour(s)"
+      elif [ "$(echo "$CUSTOM_SPEC" | awk '{print NF}')" -eq 5 ]; then
+        cron_expr="$CUSTOM_SPEC"
+        human_desc="Custom cron (${cron_expr})"
+        # Map simple 5-field cron shapes to Windows Task Scheduler triggers
+        local c_min c_hr c_dom c_mon c_dow
+        read -r c_min c_hr c_dom c_mon c_dow <<< "$cron_expr"
+        if [ "$c_dom" = "*" ] && [ "$c_mon" = "*" ] && [ "$c_dow" = "*" ] && [[ "$c_min" =~ ^[0-9]+$ ]] && [[ "$c_hr" =~ ^[0-9]+$ ]]; then
+          local hh_pad
+          hh_pad="$(printf '%02d:%02d' "$((10#$c_hr))" "$((10#$c_min))")"
+          ps_triggers="New-ScheduledTaskTrigger -Daily -At '${hh_pad}'"
+        elif [ "$c_dom" = "*" ] && [ "$c_mon" = "*" ] && [ "$c_dow" = "1-5" ] && [[ "$c_min" =~ ^[0-9]+$ ]] && [[ "$c_hr" =~ ^[0-9]+$ ]]; then
+          local hh_pad
+          hh_pad="$(printf '%02d:%02d' "$((10#$c_hr))" "$((10#$c_min))")"
+          ps_triggers="New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At '${hh_pad}'"
+        elif [ "$c_dom" = "*" ] && [ "$c_mon" = "*" ] && [ "$c_dow" = "*" ] && [[ "$c_hr" =~ ^\*/([0-9]+)$ ]]; then
+          local nh=$((10#${BASH_REMATCH[1]}))
+          ps_triggers="New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Hours ${nh})"
+        else
+          ps_triggers=""
+        fi
+      else
+        echo "[schedule] Could not parse '${CUSTOM_SPEC}'. Use 'HH:MM', 'weekdays HH:MM', 'every Nh', or 5-field cron." >&2
+        return 1
+      fi
+      ;;
+    6)
+      if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
+        echo "[schedule:dry-run] Would remove schedule for '${task_name}' / '${cron_tag}'"
+        return 0
+      fi
+      if [ "$is_wsl" = "true" ]; then
+        powershell.exe -NoProfile -Command "Unregister-ScheduledTask -TaskName '${task_name}' -Confirm:\$false -ErrorAction SilentlyContinue" >/dev/null 2>&1 || true
+        echo "[schedule] Removed Windows Task Scheduler task '${task_name}' (if present)."
+      fi
+      if command -v crontab >/dev/null 2>&1; then
+        (crontab -l 2>/dev/null | grep -vF "$cron_tag" || true) | crontab -
+        echo "[schedule] Removed crontab entry (if present)."
+      fi
+      return 0
+      ;;
+    *)
+      echo "[schedule] Unknown option '${CADENCE_CHOICE}' — skipped."
+      return 0
+      ;;
+  esac
+
+  mkdir -p "${ROOT}/out/intel"
+
+  if [ "$is_wsl" = "true" ] && [ -n "$ps_triggers" ]; then
+    local wsl_cmd="mkdir -p ${ROOT}/out/intel && NO_SERVE_PROMPT=1 ${ROOT}/run.sh >> ${log_path} 2>&1"
+    local ps_script="\$a = New-ScheduledTaskAction -Execute 'wsl.exe' -Argument \"-d ${distro} -- bash -c '${wsl_cmd}'\"; \$t = ${ps_triggers}; \$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries; Register-ScheduledTask -TaskName '${task_name}' -Action \$a -Trigger \$t -Settings \$s -Force | Out-Null"
+    if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
+      echo "[schedule:dry-run] Mode: Windows Task Scheduler (${distro})"
+      echo "[schedule:dry-run] Task: ${task_name} | Cadence: ${human_desc}"
+      echo "[schedule:dry-run] PS: ${ps_script}"
+      return 0
+    fi
+    if powershell.exe -NoProfile -Command "$ps_script"; then
+      echo "[schedule] Registered Windows Task Scheduler task: '${task_name}'"
+      echo "           Cadence : ${human_desc} (StartWhenAvailable = true)"
+      echo "           Log     : ${log_path}"
+    else
+      echo "[schedule] ERROR: Failed to register Windows Task Scheduler task." >&2
+      return 1
+    fi
+  else
+    if ! command -v crontab >/dev/null 2>&1; then
+      echo "[schedule] 'crontab' not found. Schedule '${ROOT}/run.sh' manually with: ${cron_expr}" >&2
+      return 1
+    fi
+    local cron_line="${cron_expr} mkdir -p '${ROOT}/out/intel' && NO_SERVE_PROMPT=1 '${ROOT}/run.sh' >> '${log_path}' 2>&1 ${cron_tag}"
+    if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
+      echo "[schedule:dry-run] Mode: crontab"
+      echo "[schedule:dry-run] Cadence: ${human_desc}"
+      echo "[schedule:dry-run] Line: ${cron_line}"
+      return 0
+    fi
+    { crontab -l 2>/dev/null | grep -vF "$cron_tag" || true; echo "$cron_line"; } | crontab -
+    echo "[schedule] Installed crontab entry (${human_desc}):"
+    echo "           ${cron_line}"
+  fi
 }
 
 configure_local_ollama() {
@@ -171,6 +347,10 @@ configure_local_ollama() {
 
 if [ "$MODE" = "serve" ]; then
   serve_portal
+fi
+if [ "$MODE" = "schedule" ]; then
+  configure_schedule
+  exit 0
 fi
 
 echo "============================================================"
@@ -291,6 +471,15 @@ if [[ "$AUTO_RUN" =~ ^[Yy]$ ]]; then
   NO_SERVE_PROMPT=1 "$ROOT/run.sh"
 fi
 
+# 4b. Optional automatic schedule (WSL2 Windows Task Scheduler / Linux & macOS crontab)
+if [ "$NON_INTERACTIVE" = "false" ]; then
+  echo ""
+  read -r -p "Schedule automatic background runs? [y/N]: " DO_SCHED
+  if [[ "${DO_SCHED:-n}" =~ ^[Yy]$ ]]; then
+    configure_schedule
+  fi
+fi
+
 # 5. Serve local HTTP portal?
 if [ -z "$AUTO_SERVE" ]; then
   read -r -p "Start local portal server on http://localhost:${PORT} now? [Y/n or enter port]: " AUTO_SERVE
@@ -309,5 +498,6 @@ else
   echo "[setup] Done! Useful commands:"
   echo "  ./run.sh             # Refresh your local briefing"
   echo "  ./setup.sh --serve   # Open portal at http://localhost:${PORT}"
+  echo "  ./setup.sh --schedule # Set or change automatic run cadence"
   echo "  ./setup.sh           # Re-run anytime to switch LLM mode/models"
 fi
