@@ -134,6 +134,7 @@ configure_notifications() {
         echo "[notify] Discord $([ -n "${V_DISC:-}" ] && echo 'saved.' || echo 'disabled.')"
         ;;
       3)
+        echo "  Tip: Create a bot via @BotFather (/newbot), tap Start on your new bot, then get your Chat ID via @userinfobot"
         read -r -s -p "Telegram Bot Token from @BotFather (blank to disable): " V_TG_TOK
         echo ""
         if [ -z "${V_TG_TOK:-}" ]; then
@@ -148,6 +149,7 @@ configure_notifications() {
         fi
         ;;
       4)
+        echo "  Tip (Gmail): Enable 2-Step Verification, then create a 16-char App Password at https://myaccount.google.com/apppasswords"
         read -r -p "SMTP Host [smtp.gmail.com] (type 'off' to disable): " V_HOST
         if [ "${V_HOST:-}" = "off" ]; then
           _upsert_env NOTIFY_SMTP_HOST ""
@@ -161,8 +163,9 @@ configure_notifications() {
           read -r -p "SMTP Port [465 for SSL, 587 for STARTTLS] (Enter = 465): " V_PORT
           V_PORT="${V_PORT:-465}"
           read -r -p "SMTP Username / From Email: " V_USER
-          read -r -s -p "SMTP Password / App Password: " V_PASS
+          read -r -s -p "SMTP App Password (spaces auto-stripped): " V_PASS
           echo ""
+          V_PASS="${V_PASS//[[:space:]]/}"
           read -r -p "Send To Email (Enter = ${V_USER}): " V_TO
           V_TO="${V_TO:-$V_USER}"
           _upsert_env NOTIFY_SMTP_HOST "$V_HOST"
@@ -174,7 +177,8 @@ configure_notifications() {
         fi
         ;;
       5)
-        read -r -p "Webhook or ntfy.sh URL (e.g. https://ntfy.sh/my-topic; blank to disable): " V_WH
+        echo "  Tip (ntfy.sh): Subscribe to a secret topic at https://ntfy.sh (or mobile app) and paste https://ntfy.sh/<topic>"
+        read -r -p "Webhook or ntfy.sh URL (blank to disable): " V_WH
         _upsert_env NOTIFY_WEBHOOK_URL "${V_WH:-}"
         echo "[notify] Webhook $([ -n "${V_WH:-}" ] && echo 'saved.' || echo 'disabled.')"
         ;;
