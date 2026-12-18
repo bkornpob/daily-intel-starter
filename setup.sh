@@ -194,9 +194,8 @@ if [ -z "$MODE" ]; then
   echo "  [1] Quick Setup — No LLM (Snippet Mode, instant, 0 keys)  [Default]"
   echo "  [2] Cloud Free-Tier Key (Google AI Studio / OpenRouter / Groq — auto-detected)"
   echo "  [3] Local Ollama (100% private, pick from installed models)"
-  echo "  [4] Local Ollama + Hermes Agent-Stack (Full Sanctum)"
   echo ""
-  read -r -p "Select [1-4] (Enter = 1): " MODE
+  read -r -p "Select [1-3] (Enter = 1): " MODE
   MODE="${MODE:-1}"
 fi
 
@@ -250,17 +249,9 @@ case "$MODE" in
       esac
     fi
     ;;
-  3|4)
+  3)
     PROVIDER_LABEL="Local Ollama"
     configure_local_ollama
-    if [ "$MODE" = "4" ]; then
-      PROVIDER_LABEL="Local Ollama + Hermes Agent-Stack (Sanctum)"
-      if command -v hermes >/dev/null 2>&1; then
-        echo "[setup] Hermes CLI detected: $(command -v hermes)"
-      else
-        echo "[setup] Hermes CLI not found yet — see docs/SANCTUM_UPGRADE.md to add the 4-role agent-stack."
-      fi
-    fi
     ;;
   *)
     echo "[setup] Unknown option '$MODE' — defaulting to Quick Setup (No LLM)."
@@ -282,6 +273,12 @@ chmod 600 "$ROOT/.env"
 
 echo ""
 echo "[setup] Saved .env (mode: ${PROVIDER_LABEL}, model: ${MODEL}, judge: ${JUDGE_MODEL})"
+
+# Optional local power-ups status (auto-used when running)
+SX="off"; curl -fsS -m 1 http://localhost:8080/search >/dev/null 2>&1 && SX="ON (:8080)"
+FC="off"; curl -fsS -m 1 http://localhost:3002/ >/dev/null 2>&1 && FC="ON (:3002)"
+HM="off"; command -v hermes >/dev/null 2>&1 && HM="ON"
+echo "[setup] Optional local power-ups: SearXNG=${SX} | Firecrawl=${FC} | Hermes=${HM} (see docs/SANCTUM_UPGRADE.md)"
 
 # 4. Run first briefing now?
 if [ -z "$AUTO_RUN" ]; then
