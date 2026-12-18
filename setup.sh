@@ -25,6 +25,7 @@ MODE=""
 AUTO_RUN=""
 AUTO_SERVE=""
 NON_INTERACTIVE="false"
+BRIEFING_CFG="briefing.yaml"
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -32,6 +33,15 @@ while [ "$#" -gt 0 ]; do
     --ollama)  MODE="3"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --serve)   MODE="serve" ;;
     --schedule) MODE="schedule" ;;
+    --config)
+      shift
+      if [ -n "${1:-}" ]; then
+        BRIEFING_CFG="$1"
+      else
+        echo "[setup] Missing path after --config" >&2
+        exit 1
+      fi
+      ;;
     --port)
       shift
       if [[ "${1:-}" =~ ^[0-9]+$ ]] && [ "$1" -ge 1024 ] && [ "$1" -le 65535 ]; then
@@ -42,7 +52,7 @@ while [ "$#" -gt 0 ]; do
       fi
       ;;
     -h|--help)
-      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule] [--port 8090]"
+      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule] [--config briefing.yaml] [--port 8090]"
       exit 0
       ;;
   esac
@@ -66,21 +76,58 @@ configure_schedule() {
     is_wsl="true"
   fi
   local distro="${WSL_DISTRO_NAME:-Ubuntu-22.04}"
-  local folder_slug
+  local folder_slug cfg_slug
   folder_slug="$(basename "$ROOT" | tr -cd 'A-Za-z0-9_-')"
-  local task_name="Daily Intel Starter"
+  cfg_slug="$(basename "${BRIEFING_CFG%.yml}" .yaml | tr -cd 'A-Za-z0-9_-')"
+
+  local base_prefix="Daily Intel Starter"
   if [ -n "$folder_slug" ] && [ "$folder_slug" != "daily-intel-starter" ]; then
-    task_name="Daily Intel Starter (${folder_slug})"
+    base_prefix="Daily Intel Starter (${folder_slug})"
   fi
-  local cron_tag="# daily-intel-starter:${ROOT}"
-  local log_path="${ROOT}/out/intel/last-scheduled-run.log"
+  local task_name="$base_prefix"
+  if [ -n "$cfg_slug" ] && [ "$cfg_slug" != "briefing" ]; then
+    task_name="${base_prefix} [${cfg_slug}]"
+  fi
+
+  local cron_prefix="# daily-intel-starter:${ROOT}"
+  local cron_tag="${cron_prefix}:${cfg_slug}"
+  local log_path="${ROOT}/out/intel/last-scheduled-${cfg_slug}.log"
+
+  show_existing_schedules() {
+    echo "Current active schedules:"
+    local found="false"
+    if [ "$is_wsl" = "true" ]; then
+      local ps_list
+      ps_list="$(powershell.exe -NoProfile -NonInteractive -Command "Get-ScheduledTask -TaskName '${base_prefix}*' -ErrorAction SilentlyContinue | ForEach-Object { \$i = Get-ScheduledTaskInfo -TaskName \$_.TaskName -TaskPath \$_.TaskPath; \$tr = (\$_.Triggers | ForEach-Object { \$_.CimClass.CimClassName.Replace('MSFT_Task','').Replace('Trigger','') + '@' + (\$_.StartBoundary -replace '^.*T','') }) -join ', '; Write-Output ('  - [WinTask] ' + \$_.TaskName + ' | ' + \$_.State + ' | ' + \$tr + ' | Next: ' + \$i.NextRunTime) }" </dev/null 2>/dev/null | tr -d '\r' || true)"
+      if [ -n "$ps_list" ]; then
+        echo "$ps_list"
+        found="true"
+      fi
+    fi
+    if command -v crontab >/dev/null 2>&1; then
+      local cron_list
+      cron_list="$(crontab -l 2>/dev/null | grep -F "$cron_prefix" || true)"
+      if [ -n "$cron_list" ]; then
+        while IFS= read -r line; do
+          [ -n "$line" ] && echo "  - [crontab] ${line}"
+        done <<< "$cron_list"
+        found="true"
+      fi
+    fi
+    if [ "$found" = "false" ]; then
+      echo "  (none configured yet for ${ROOT})"
+    fi
+  }
 
   echo ""
   if [ "$is_wsl" = "true" ]; then
-    echo "[schedule] Detected WSL2 (${distro}) -> will use Windows Task Scheduler (StartWhenAvailable = true)"
+    echo "[schedule] Detected WSL2 (${distro}) -> Windows Task Scheduler (StartWhenAvailable = true)"
   else
-    echo "[schedule] Detected $(uname -s) -> will use user crontab"
+    echo "[schedule] Detected $(uname -s) -> user crontab"
   fi
+  echo "[schedule] Target config: ${BRIEFING_CFG} -> task '${task_name}'"
+  echo ""
+  show_existing_schedules
   echo ""
   echo "Choose automatic run cadence:"
   echo "  [1] Daily at 00:00 (midnight)             [Default]"
@@ -88,9 +135,10 @@ configure_schedule() {
   echo "  [3] Twice daily (07:00 & 19:00)"
   echo "  [4] Every 6 hours"
   echo "  [5] Custom (e.g. '08:30', 'weekdays 08:00', 'every 4h', or 5-field cron)"
-  echo "  [6] Remove existing schedule"
+  echo "  [6] Remove schedule ('${task_name}' or all for this repo)"
+  echo "  [7] Exit without changes"
   echo ""
-  read -r -p "Select [1-6] (Enter = 1): " CADENCE_CHOICE
+  read -r -p "Select [1-7] (Enter = 1): " CADENCE_CHOICE
   CADENCE_CHOICE="${CADENCE_CHOICE:-1}"
 
   local cron_expr=""
@@ -153,7 +201,6 @@ configure_schedule() {
       elif [ "$(echo "$CUSTOM_SPEC" | awk '{print NF}')" -eq 5 ]; then
         cron_expr="$CUSTOM_SPEC"
         human_desc="Custom cron (${cron_expr})"
-        # Map simple 5-field cron shapes to Windows Task Scheduler triggers
         local c_min c_hr c_dom c_mon c_dow
         read -r c_min c_hr c_dom c_mon c_dow <<< "$cron_expr"
         if [ "$c_dom" = "*" ] && [ "$c_mon" = "*" ] && [ "$c_dow" = "*" ] && [[ "$c_min" =~ ^[0-9]+$ ]] && [[ "$c_hr" =~ ^[0-9]+$ ]]; then
@@ -176,18 +223,38 @@ configure_schedule() {
       fi
       ;;
     6)
+      echo "Remove which schedule?"
+      echo "  [1] Only '${task_name}' (this config: ${BRIEFING_CFG})"
+      echo "  [2] ALL '${base_prefix}*' schedules for this repo"
+      echo "  [3] Cancel"
+      read -r -p "Select [1-3] (Enter = 1): " REM_SCOPE
+      REM_SCOPE="${REM_SCOPE:-1}"
+      if [ "$REM_SCOPE" = "3" ]; then
+        echo "[schedule] Cancelled."
+        return 0
+      fi
+      local rm_win_pattern="$task_name"
+      local rm_cron_pattern="$cron_tag"
+      if [ "$REM_SCOPE" = "2" ]; then
+        rm_win_pattern="${base_prefix}*"
+        rm_cron_pattern="$cron_prefix"
+      fi
       if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
-        echo "[schedule:dry-run] Would remove schedule for '${task_name}' / '${cron_tag}'"
+        echo "[schedule:dry-run] Would remove WinTask '${rm_win_pattern}' and crontab matching '${rm_cron_pattern}'"
         return 0
       fi
       if [ "$is_wsl" = "true" ]; then
-        powershell.exe -NoProfile -Command "Unregister-ScheduledTask -TaskName '${task_name}' -Confirm:\$false -ErrorAction SilentlyContinue" >/dev/null 2>&1 || true
-        echo "[schedule] Removed Windows Task Scheduler task '${task_name}' (if present)."
+        powershell.exe -NoProfile -NonInteractive -Command "Get-ScheduledTask -TaskName '${rm_win_pattern}' -ErrorAction SilentlyContinue | Unregister-ScheduledTask -Confirm:\$false" >/dev/null 2>&1 || true
+        echo "[schedule] Removed Windows Task Scheduler match: '${rm_win_pattern}'."
       fi
       if command -v crontab >/dev/null 2>&1; then
-        (crontab -l 2>/dev/null | grep -vF "$cron_tag" || true) | crontab -
-        echo "[schedule] Removed crontab entry (if present)."
+        (crontab -l 2>/dev/null | grep -vF "$rm_cron_pattern" || true) | crontab -
+        echo "[schedule] Removed crontab match: '${rm_cron_pattern}'."
       fi
+      return 0
+      ;;
+    7)
+      echo "[schedule] No changes made."
       return 0
       ;;
     *)
@@ -199,16 +266,17 @@ configure_schedule() {
   mkdir -p "${ROOT}/out/intel"
 
   if [ "$is_wsl" = "true" ] && [ -n "$ps_triggers" ]; then
-    local wsl_cmd="mkdir -p ${ROOT}/out/intel && NO_SERVE_PROMPT=1 ${ROOT}/run.sh >> ${log_path} 2>&1"
+    local wsl_cmd="mkdir -p ${ROOT}/out/intel && BRIEFING_CONFIG=${BRIEFING_CFG} NO_SERVE_PROMPT=1 ${ROOT}/run.sh >> ${log_path} 2>&1"
     local ps_script="\$a = New-ScheduledTaskAction -Execute 'wsl.exe' -Argument \"-d ${distro} -- bash -c '${wsl_cmd}'\"; \$t = ${ps_triggers}; \$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries; Register-ScheduledTask -TaskName '${task_name}' -Action \$a -Trigger \$t -Settings \$s -Force | Out-Null"
     if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
       echo "[schedule:dry-run] Mode: Windows Task Scheduler (${distro})"
-      echo "[schedule:dry-run] Task: ${task_name} | Cadence: ${human_desc}"
+      echo "[schedule:dry-run] Task: ${task_name} | Config: ${BRIEFING_CFG} | Cadence: ${human_desc}"
       echo "[schedule:dry-run] PS: ${ps_script}"
       return 0
     fi
-    if powershell.exe -NoProfile -Command "$ps_script"; then
+    if powershell.exe -NoProfile -NonInteractive -Command "$ps_script"; then
       echo "[schedule] Registered Windows Task Scheduler task: '${task_name}'"
+      echo "           Config  : ${BRIEFING_CFG}"
       echo "           Cadence : ${human_desc} (StartWhenAvailable = true)"
       echo "           Log     : ${log_path}"
     else
@@ -220,19 +288,18 @@ configure_schedule() {
       echo "[schedule] 'crontab' not found. Schedule '${ROOT}/run.sh' manually with: ${cron_expr}" >&2
       return 1
     fi
-    local cron_line="${cron_expr} mkdir -p '${ROOT}/out/intel' && NO_SERVE_PROMPT=1 '${ROOT}/run.sh' >> '${log_path}' 2>&1 ${cron_tag}"
+    local cron_line="${cron_expr} mkdir -p '${ROOT}/out/intel' && BRIEFING_CONFIG='${BRIEFING_CFG}' NO_SERVE_PROMPT=1 '${ROOT}/run.sh' >> '${log_path}' 2>&1 ${cron_tag}"
     if [ "${SCHEDULE_DRY_RUN:-0}" = "1" ]; then
       echo "[schedule:dry-run] Mode: crontab"
-      echo "[schedule:dry-run] Cadence: ${human_desc}"
+      echo "[schedule:dry-run] Config: ${BRIEFING_CFG} | Cadence: ${human_desc}"
       echo "[schedule:dry-run] Line: ${cron_line}"
       return 0
     fi
     { crontab -l 2>/dev/null | grep -vF "$cron_tag" || true; echo "$cron_line"; } | crontab -
-    echo "[schedule] Installed crontab entry (${human_desc}):"
+    echo "[schedule] Installed crontab entry (${human_desc}, config: ${BRIEFING_CFG}):"
     echo "           ${cron_line}"
   fi
 }
-
 configure_local_ollama() {
   OLLAMA_URL="http://127.0.0.1:11434/api/generate"
   MODEL="qwen3.5:4b"
