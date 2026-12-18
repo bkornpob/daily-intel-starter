@@ -108,3 +108,23 @@ topics:
     queries:
       - "LLM prompt injection red teaming security"
 ```
+---
+
+## Keeping Your Repo Updated (Without Losing Briefings or Config)
+Because **Use this template** creates an independent repo (not a fork), use either method below to pull new engine/workflow improvements while keeping your `briefing.yaml` and `docs/data/briefs.json` 100% intact:
+
+### Quick Browser Update (Workflow-Only Changes)
+1. Open [`.github/workflows/daily-intel.yml`](https://github.com/bkornpob/daily-intel-starter/blob/main/.github/workflows/daily-intel.yml) in the starter repo and click **Copy raw file**.
+2. Open `.github/workflows/daily-intel.yml` in **your** repo, click the pencil (Edit), paste, and **Commit changes**.
+
+### Full Engine Sync (Git CLI — Preserves `briefing.yaml` & `docs/`)
+```bash
+# 1. One-time: add the starter template as upstream
+git remote add upstream https://github.com/bkornpob/daily-intel-starter.git
+
+# 2. Pull only engine/workflow files (never overwrites briefing.yaml or docs/data/briefs.json)
+git fetch upstream main
+git checkout upstream/main -- functions cchains cz_core prompts .github/workflows/daily-intel.yml run.sh czone requirements.txt docs/SANCTUM_UPGRADE.md
+git commit -m "Sync engine updates from daily-intel-starter"
+git push
+```
