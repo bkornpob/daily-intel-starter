@@ -15,6 +15,7 @@ import json
 import os
 import time
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -74,7 +75,7 @@ def _call_ollama(ollama_url: str, model: str, item: dict, sysprompt: str, timeou
     )
     t0 = time.monotonic()
     is_openai = "/chat/completions" in ollama_url or "/v1" in ollama_url.rstrip("/")
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "daily-intel-starter/1.0"}
     api_key = os.environ.get("LLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
     if api_key and is_openai:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -197,8 +198,15 @@ def main(args, ctx):
             if not tags:
                 tags = [item.get("category", "tech")]
             llm_ok += 1
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read(160).decode("utf-8", errors="replace").replace("\n", " ")
+            except Exception:
+                pass
+            mode = f"fallback:HTTP{exc.code}:{err_body[:120]}"
         except Exception as exc:
-            mode = f"fallback:{type(exc).__name__}"
+            mode = f"fallback:{type(exc).__name__}:{str(exc)[:100]}"
             fb = _fallback_card(item)
             title = fb["title"]
             tldr = fb["tldr"]

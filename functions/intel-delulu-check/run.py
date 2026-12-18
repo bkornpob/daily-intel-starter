@@ -89,7 +89,7 @@ def _judge_item(ollama_url: str, model: str, source_text: str, entry: dict, judg
     )
     t0 = time.monotonic()
     is_openai = "/chat/completions" in ollama_url or "/v1" in ollama_url.rstrip("/")
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "daily-intel-starter/1.0"}
     api_key = os.environ.get("LLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
     if api_key and is_openai:
         headers["Authorization"] = f"Bearer {api_key}"
