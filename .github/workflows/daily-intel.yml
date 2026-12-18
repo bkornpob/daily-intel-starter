@@ -51,3 +51,46 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/
           git diff --cached --quiet || (git commit -m "[INTEL] Update daily briefing" && git push)
+
+      - name: Write C-ZONE receipt summary
+        if: always()
+        run: |
+          python3 - <<'PYEOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          receipts = sorted(Path("_receipts").glob("receipt-*.txt")) if Path("_receipts").exists() else []
+          print("## C-ZONE Daily Intel Run Summary\n")
+          if not receipts:
+              print("_No receipts emitted._")
+          else:
+              print("| Stage | Status | Details |")
+              print("| :--- | :--- | :--- |")
+              for r in receipts:
+                  lines = r.read_text(encoding="utf-8", errors="replace").splitlines()
+                  end_line = next((l for l in reversed(lines) if "] END " in l), "")
+                  stage = r.name.split("-", 3)[-1].removesuffix(".txt")
+                  if end_line and "{" in end_line:
+                      try:
+                          res = json.loads(end_line[end_line.find("{"):]).get("result", {})
+                      except Exception:
+                          res = {}
+                      status = res.get("status", "unknown")
+                      parts = []
+                      for k in ("total_items", "extract_counts", "dropped_thin_snippets", "llm_ok", "fallback_count", "verified_count", "quarantined_count", "new_entries", "total_entries", "docs_tree_sha256"):
+                          if k in res:
+                              parts.append(f"`{k}={res[k]}`")
+                      print(f"| `{stage}` | `{status}` | {' '.join(parts) or '-'} |")
+                  else:
+                      print(f"| `{stage}` | `incomplete` | see `{r.name}` in artifact |")
+              print(f"\n**Receipts archived in artifact `czone-receipts`:** {len(receipts)} files")
+          PYEOF
+
+      - name: Upload C-ZONE receipts artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: czone-receipts
+          path: _receipts/
+          retention-days: 30
+          if-no-files-found: ignore
