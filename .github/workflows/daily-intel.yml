@@ -2,7 +2,7 @@ name: Daily Intel Briefing
 
 on:
   schedule:
-    - cron: "0 17 * * *" # 00:00 Asia/Bangkok (17:00 UTC)
+    - cron: "0 17 * * *" # 00:00 Asia/Bangkok (17:00 UTC) — GitHub Actions cron is always UTC
   workflow_dispatch:
 
 permissions:
@@ -31,13 +31,13 @@ jobs:
       - name: Run Daily Intel pipeline
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' }}
-          MODEL: ${{ vars.LLM_MODEL || 'gemini-2.5-flash' }}
-          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'gemini-2.5-flash' }}
+          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions' }}
+          MODEL: ${{ vars.LLM_MODEL || 'openrouter/free' }}
+          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'openrouter/free' }}
           DEPLOY_DRY_RUN: "true"
         run: |
           if [ -z "${LLM_API_KEY:-}" ]; then
-            echo "::notice::LLM_API_KEY secret is not set — running in zero-key snippet fallback mode. Add a free Gemini API key as LLM_API_KEY for full AI summaries."
+            echo "::notice::Tier 1 (Zero-Key mode): LLM_API_KEY is not set — building portal with raw snippets. Add a free OpenRouter or Groq key as LLM_API_KEY to unlock Tier 2 AI summaries."
             export OLLAMA_URL="http://127.0.0.1:1"
           fi
           ./run.sh

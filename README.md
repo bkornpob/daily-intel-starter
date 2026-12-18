@@ -2,62 +2,73 @@
 
 A lightweight, config-driven daily intelligence briefing generator & static portal — built on pure Python stdlib and native **C-ZONE** receipts.
 
-- **One config file (`briefing.yaml`):** Customize topics, emoji badges, hex colors, RSS/Atom/HN/GitHub/arXiv feeds, and blocked domains — zero code edits.
-- **Zero Docker / server required:** Uses keyless direct feeds (`hn`, `github`, `arxiv`, RSS) + direct HTTP extraction by default (auto-upgrades to local SearXNG / Firecrawl v2 if running).
-- **Full audit receipts:** Every run writes deterministic JSON receipts to `_receipts/`.
+Start in **2 minutes with zero API keys**, then upgrade step-by-step whenever you want AI summaries, local models, or a full Hermes specialist agent-stack.
 
-## What Do You Need?
-- **Cloud (GitHub Pages — easiest):** **1 free Google Gemini API key** (no credit card required, takes 30 seconds) — or leave it blank to test immediately in zero-key snippet mode.
-- **Local (100% private, no API key):** **Ollama** installed on your own machine.
+| Tier | Setup | What You Get |
+| :--- | :--- | :--- |
+| **Tier 1 — Zero-Key Portal** | GitHub Pages only (**0 API keys, 0 installs**) | Live auto-updating portal from HN, GitHub, arXiv, RSS & DDGS (raw snippet cards) |
+| **Tier 2 — Free Cloud AI** | Add 1 free **OpenRouter** or **Groq** key | Full AI briefs, 1-minute spoken scripts & cross-check fact gate |
+| **Tier 3 — Local Sanctum** | Local **Ollama** + **Hermes Agent-Stack** + Docker | 100% private local inference, Firecrawl v2, SearXNG, FTS5 cross-day memory & Top Signal arcs |
 
 ---
 
-## Option 1: Deploy Free on GitHub Pages (Click-by-Click, 3 Minutes)
+## Tier 1: Zero-Key Instant Portal (2 Minutes, Free on GitHub Pages)
 
 ### Step 1 — Create Your Repo
-1. Click the green **Use this template** button at the top of this page → **Create a new repository**.
-2. Give it any name (e.g. `my-daily-intel`), keep it **Public** (required for free GitHub Pages), and click **Create repository**.
+1. Click the green **Use this template** button at the top right → **Create a new repository**.
+2. Name it anything (e.g. `my-daily-intel`), keep it **Public** (required for free GitHub Pages), and click **Create repository**.
+3. *(Optional)* Edit `briefing.yaml` directly in GitHub to customize your topics, feeds, emoji badges, and hex colors.
 
-### Step 2 — Add Your Free Gemini API Key *(only 1 Secret, 0 Variables)*
-1. Get a free API key at **https://aistudio.google.com/apikey** (click **Create API key** and copy it).
-2. In your new GitHub repo, click **Settings** (top tab bar, far right).
-3. In the left sidebar, click **Secrets and variables** → **Actions**.
-4. Under the **Secrets** tab, click **New repository secret**:
-   - **Name:** `LLM_API_KEY`
-   - **Secret:** *(paste your Gemini API key)*
-   - Click **Add secret**.
-   > *(Optional: Skip Step 2 if you just want to test the portal immediately with raw snippets and no AI summaries.)*
-
-### Step 3 — Run Your First Briefing
+### Step 2 — Run Your First Briefing Now
 1. Click **Actions** (top tab bar).
 2. In the left sidebar, click **Daily Intel Briefing**.
 3. Click **Run workflow** (right side) → green **Run workflow** button.
-4. Wait ~1–2 minutes for the green ✅ — it will automatically commit `docs/index.html` and `docs/data/briefs.json` to `main`.
+4. Wait ~1–2 minutes for the green ✅ — it builds and commits `docs/index.html` and `docs/data/briefs.json` to `main`.
 
-### Step 4 — Turn On GitHub Pages
-1. Go to **Settings** → left sidebar **Pages**.
-2. Under **Build and deployment → Branch**, select **`main`** and folder **`/docs`**, then click **Save**.
-3. Wait ~60 seconds and open your live portal at:
+### Step 3 — Turn On GitHub Pages
+1. Click **Settings** *(or **`More ▾` → Settings`** on narrower screens)* → left sidebar **Pages**.
+2. Under **Build and deployment → Branch**:
+   - Select **`main`** and folder **`/docs`**, then click **Save**.
+3. Wait ~60 seconds and open your live portal:
    `https://<your-github-username>.github.io/<your-repo-name>/`
 
-From now on, GitHub Actions will automatically refresh and accumulate your daily briefings every day!
+### Changing the Auto-Run Schedule (UTC)
+GitHub Actions runs automatically on the cron schedule in `.github/workflows/daily-intel.yml` (line 5). Because GitHub reads `cron` statically in **UTC**, edit that single line to change your cadence:
+- **Daily at 00:00 Bangkok (17:00 UTC — default):** `"0 17 * * *"`
+- **Daily at 00:00 UTC:** `"0 0 * * *"`
+- **Every 6 hours:** `"0 */6 * * *"`
+- **Every hour:** `"0 * * * *"`
 
 ---
 
-## Using Another Cloud LLM Provider (Optional)
-By default, GitHub Actions uses **Google Gemini (`gemini-2.5-flash`)** so you only need `LLM_API_KEY`.
-To use **OpenAI**, **Groq**, or **OpenRouter** instead, go to **Settings → Secrets and variables → Actions → Variables tab** and add these 3 repository variables:
+## Tier 2: Upgrade to AI Summaries with a Free Cloud Key
 
-| Provider | `LLM_BASE_URL` | `LLM_MODEL` | `JUDGE_MODEL` |
-| :--- | :--- | :--- | :--- |
-| **OpenAI** | `https://api.openai.com/v1/chat/completions` | `gpt-4o-mini` | `gpt-4o-mini` |
-| **Groq** | `https://api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` |
-| **OpenRouter** | `https://openrouter.ai/api/v1/chat/completions` | `google/gemini-2.5-flash` | `meta-llama/llama-3.1-8b-instruct` |
+Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A daily run uses only **~18 small requests/day**, which fits comfortably inside free developer tiers (no credit card required):
+
+### Option 2A — OpenRouter Free Tier *(Easiest: 1 Secret, 0 Variables — 50 free req/day)*
+1. Create a free key at **https://openrouter.ai/keys** (no credit card required).
+2. In your GitHub repo, go to **Settings → Secrets and variables → Actions**.
+3. Under the **Secrets** tab, click **New repository secret**:
+   - **Name:** `LLM_API_KEY`
+   - **Secret:** *(paste your OpenRouter key)*
+   - Click **Add secret**.
+4. Re-run **Actions → Daily Intel Briefing → Run workflow** — `daily-intel.yml` defaults to `openrouter/free` automatically!
+
+### Option 2B — Groq Free Tier *(Fastest: 1,000 free req/day per model)* or Other Providers
+1. Add your provider's API key as Secret **`LLM_API_KEY`** (same as above).
+2. Switch to the **Variables** tab (next to **Secrets**) and add these 3 repository variables:
+
+| Provider | Free Key Signup | `LLM_BASE_URL` | `LLM_MODEL` | `JUDGE_MODEL` |
+| :--- | :--- | :--- | :--- | :--- |
+| **Groq** | https://console.groq.com/keys | `https://api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` |
+| **OpenAI** | https://platform.openai.com/api-keys | `https://api.openai.com/v1/chat/completions` | `gpt-4o-mini` | `gpt-4o-mini` |
+| **OpenRouter (pinned)** | https://openrouter.ai/keys | `https://openrouter.ai/api/v1/chat/completions` | `openrouter/free` | `openrouter/free` |
 
 ---
 
-## Option 2: Run 100% Locally with Ollama (Zero API Keys)
+## Tier 3: Local Ollama + Hermes Agent-Stack (Full Sanctum)
 
+### 3A — 100% Local & Private with Ollama (Zero Cloud Keys)
 Requires Python 3.10+ and [Ollama](https://ollama.com).
 
 ```bash
@@ -66,7 +77,7 @@ git clone https://github.com/<your-username>/<your-repo>.git daily-intel
 cd daily-intel
 pip install -r requirements.txt
 
-# 2. Pull the default local models (once)
+# 2. Pull local writer + cross-family judge models (once)
 ollama pull qwen3.5:4b
 ollama pull llama3.2:3b
 
@@ -76,6 +87,12 @@ ollama pull llama3.2:3b
 # 4. Open your generated portal in a browser
 open out/daily-intel-portal/docs/index.html   # macOS (or xdg-open on Linux)
 ```
+
+### 3B — Full Sanctum Integration (Hermes Agent-Stack + Memory + Local Scraping)
+Once local Ollama works, follow **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)** to additively layer on:
+- **Docker SearXNG + Firecrawl v2** (auto-detected by the core pipeline)
+- **Hermes 4-role specialist agent-stack** (`scout`, `editor`, `skeptic`, `ops`) + cross-day **"Top Signal & Multi-Day Arc"** banner
+- **SQLite FTS5 cross-day memory** + unattended local scheduling (Windows Task Scheduler / systemd / cron)
 
 ---
 
@@ -92,8 +109,3 @@ topics:
     queries:
       - "LLM prompt injection red teaming security"
 ```
-
----
-
-## Want Full Local Glory?
-See [`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md) to layer on local Docker SearXNG + Firecrawl v2, WSL2 Ollama + Windows Task Scheduler, FTS5 cross-day memory, and a reusable Hermes specialist agent-stack without changing the core pipeline.
