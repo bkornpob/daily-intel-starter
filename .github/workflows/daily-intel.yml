@@ -56,7 +56,7 @@ jobs:
                 DEF_MODEL="openai/gpt-oss-120b"
                 DEF_JUDGE="openai/gpt-oss-20b"
                 ;;
-              AIza*)
+              AIza*|AQ.*)
                 PROVIDER="Google Gemini"
                 DEF_URL="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
                 DEF_MODEL="gemini-2.5-flash"
