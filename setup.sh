@@ -470,18 +470,10 @@ if [[ "$AUTO_RUN" =~ ^[Yy]$ ]]; then
   NO_SERVE_PROMPT=1 "$ROOT/run.sh"
 fi
 
-# 4b. Optional automatic schedule (WSL2 Windows Task Scheduler / Linux & macOS crontab)
-if [ "$NON_INTERACTIVE" = "false" ]; then
-  echo ""
-  read -r -p "Schedule automatic background runs? [y/N]: " DO_SCHED
-  if [[ "${DO_SCHED:-n}" =~ ^[Yy]$ ]]; then
-    configure_schedule
-  fi
-fi
-
-# 5. Serve local HTTP portal?
+# 5. Preview local HTTP portal first so user can inspect before scheduling
 if [ -z "$AUTO_SERVE" ]; then
-  read -r -p "Start local portal server on http://localhost:${PORT} now? [Y/n or enter port]: " AUTO_SERVE
+  echo ""
+  read -r -p "Start local portal server on http://localhost:${PORT} to inspect now? [Y/n or enter port]: " AUTO_SERVE
   AUTO_SERVE="${AUTO_SERVE:-y}"
   if [[ "$AUTO_SERVE" =~ ^[0-9]+$ ]] && [ "$AUTO_SERVE" -ge 1024 ] && [ "$AUTO_SERVE" -le 65535 ]; then
     PORT="$AUTO_SERVE"
@@ -491,12 +483,36 @@ if [ -z "$AUTO_SERVE" ]; then
 fi
 
 if [[ "$AUTO_SERVE" =~ ^[Yy]$ ]]; then
-  serve_portal
-else
-  echo ""
-  echo "[setup] Done! Useful commands:"
-  echo "  ./run.sh             # Refresh your local briefing"
-  echo "  ./setup.sh --serve   # Open portal at http://localhost:${PORT}"
-  echo "  ./setup.sh --schedule # Set or change automatic run cadence"
-  echo "  ./setup.sh           # Re-run anytime to switch LLM mode/models"
+  docs_dir="$ROOT/out/daily-intel-portal/docs"
+  if [ -f "$docs_dir/index.html" ]; then
+    echo "[setup] Serving Daily Intel Portal at http://localhost:${PORT} (press Ctrl+C when done inspecting to continue)"
+    trap '' INT
+    set +e
+    (
+      trap - INT
+      exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$docs_dir"
+    )
+    set -e
+    trap - INT
+    echo ""
+    echo "[setup] Portal preview stopped."
+  else
+    echo "[setup] Portal not built yet — skipping preview."
+  fi
 fi
+
+# 6. Optional automatic schedule (after user has inspected the portal)
+if [ "$NON_INTERACTIVE" = "false" ]; then
+  echo ""
+  read -r -p "Schedule automatic background runs? [y/N]: " DO_SCHED
+  if [[ "${DO_SCHED:-n}" =~ ^[Yy]$ ]]; then
+    configure_schedule
+  fi
+fi
+
+echo ""
+echo "[setup] Done! Useful commands:"
+echo "  ./run.sh              # Refresh your local briefing"
+echo "  ./setup.sh --serve    # Open portal at http://localhost:${PORT}"
+echo "  ./setup.sh --schedule # Set or change automatic run cadence"
+echo "  ./setup.sh            # Re-run anytime to switch LLM mode/models"
