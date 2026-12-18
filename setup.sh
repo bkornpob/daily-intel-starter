@@ -15,22 +15,36 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
+if [ -z "${PORT:-}" ] && [ -f "$ROOT/.env" ]; then
+  SAVED_PORT="$(grep -E '^PORT=' "$ROOT/.env" | tail -n 1 | cut -d= -f2- || true)"
+  [ -n "$SAVED_PORT" ] && PORT="$SAVED_PORT"
+fi
 PORT="${PORT:-8090}"
 MODE=""
 AUTO_RUN=""
 AUTO_SERVE=""
 NON_INTERACTIVE="false"
 
-for arg in "$@"; do
-  case "$arg" in
+while [ "$#" -gt 0 ]; do
+  case "$1" in
     --quick)   MODE="1"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --ollama)  MODE="3"; AUTO_RUN="y"; AUTO_SERVE="n"; NON_INTERACTIVE="true" ;;
     --serve)   MODE="serve" ;;
+    --port)
+      shift
+      if [[ "${1:-}" =~ ^[0-9]+$ ]] && [ "$1" -ge 1024 ] && [ "$1" -le 65535 ]; then
+        PORT="$1"
+      else
+        echo "[setup] Invalid port '${1:-}' (use 1024-65535)" >&2
+        exit 1
+      fi
+      ;;
     -h|--help)
-      echo "Usage: ./setup.sh [--quick | --ollama | --serve]"
+      echo "Usage: ./setup.sh [--quick | --ollama | --serve] [--port 8090]"
       exit 0
       ;;
   esac
+  shift
 done
 
 serve_portal() {
@@ -262,6 +276,7 @@ MODEL=${MODEL}
 JUDGE_MODEL=${JUDGE_MODEL}
 LLM_API_KEY=${LLM_API_KEY}
 BRIEFING_CONFIG=briefing.yaml
+PORT=${PORT}
 EOF
 chmod 600 "$ROOT/.env"
 
@@ -281,8 +296,13 @@ fi
 
 # 5. Serve local HTTP portal?
 if [ -z "$AUTO_SERVE" ]; then
-  read -r -p "Start local portal server on http://localhost:${PORT} now? [Y/n]: " AUTO_SERVE
+  read -r -p "Start local portal server on http://localhost:${PORT} now? [Y/n or enter port]: " AUTO_SERVE
   AUTO_SERVE="${AUTO_SERVE:-y}"
+  if [[ "$AUTO_SERVE" =~ ^[0-9]+$ ]] && [ "$AUTO_SERVE" -ge 1024 ] && [ "$AUTO_SERVE" -le 65535 ]; then
+    PORT="$AUTO_SERVE"
+    sed -i "s/^PORT=.*/PORT=${PORT}/" "$ROOT/.env"
+    AUTO_SERVE="y"
+  fi
 fi
 
 if [[ "$AUTO_SERVE" =~ ^[Yy]$ ]]; then

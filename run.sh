@@ -43,8 +43,13 @@ if [ "$DEPLOY_DRY_RUN" = "true" ] && [ -t 0 ] && [ -z "${CI:-}" ] && [ "${NO_SER
   DOCS_DIR="$ROOT/out/daily-intel-portal/docs"
   if [ -f "$DOCS_DIR/index.html" ]; then
     echo ""
-    read -r -p "Open local web portal at http://localhost:${PORT} now? [Y/n]: " OPEN_PORTAL
-    if [[ "${OPEN_PORTAL:-y}" =~ ^[Yy]$ ]]; then
+    read -r -p "Open local web portal at http://localhost:${PORT} now? [Y/n or enter port]: " OPEN_PORTAL
+    OPEN_PORTAL="${OPEN_PORTAL:-y}"
+    if [[ "$OPEN_PORTAL" =~ ^[0-9]+$ ]] && [ "$OPEN_PORTAL" -ge 1024 ] && [ "$OPEN_PORTAL" -le 65535 ]; then
+      PORT="$OPEN_PORTAL"
+      OPEN_PORTAL="y"
+    fi
+    if [[ "$OPEN_PORTAL" =~ ^[Yy]$ ]]; then
       echo "[run] Serving Daily Intel Portal at http://localhost:${PORT} (Ctrl+C to stop)"
       exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$DOCS_DIR"
     fi
