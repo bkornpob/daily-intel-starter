@@ -59,8 +59,8 @@ jobs:
               AIza*|AQ.*)
                 PROVIDER="Google Gemini"
                 DEF_URL="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-                DEF_MODEL="gemini-2.5-flash"
-                DEF_JUDGE="gemini-2.5-flash"
+                DEF_MODEL="gemini-3.5-flash-lite"
+                DEF_JUDGE="gemini-3.5-flash-lite"
                 ;;
               sk-*)
                 PROVIDER="OpenAI"

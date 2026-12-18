@@ -58,7 +58,7 @@ Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A da
 | :--- | :--- | :--- | :--- |
 | `sk-or-...` | **OpenRouter** (free tier) | `openrouter/free` | `openrouter/free` |
 | `gsk_...` | **Groq** (free tier) | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
-| `AIza...` / `AQ....` | **Google Gemini** | `gemini-2.5-flash` | `gemini-2.5-flash` |
+| `AIza...` / `AQ....` | **Google Gemini** | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` |
 | `sk-...` | **OpenAI** | `gpt-4o-mini` | `gpt-4o-mini` |
 
 > **Custom model or endpoint?** Optionally set `LLM_BASE_URL`, `LLM_MODEL`, and `JUDGE_MODEL` under **Settings → Secrets and variables → Actions → Variables tab** to override auto-detection.
