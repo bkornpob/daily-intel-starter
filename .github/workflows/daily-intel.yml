@@ -21,14 +21,25 @@ jobs:
       - name: Install lightweight dependencies
         run: pip install -r requirements.txt
 
+      - name: Seed existing archive for deduplication
+        run: |
+          if [ -f docs/data/briefs.json ]; then
+            mkdir -p out/daily-intel-portal/docs/data
+            cp docs/data/briefs.json out/daily-intel-portal/docs/data/briefs.json
+          fi
+
       - name: Run Daily Intel pipeline
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1/chat/completions' }}
-          MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
-          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'gpt-4o-mini' }}
+          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' }}
+          MODEL: ${{ vars.LLM_MODEL || 'gemini-2.5-flash' }}
+          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'gemini-2.5-flash' }}
           DEPLOY_DRY_RUN: "true"
         run: |
+          if [ -z "${LLM_API_KEY:-}" ]; then
+            echo "::notice::LLM_API_KEY secret is not set — running in zero-key snippet fallback mode. Add a free Gemini API key as LLM_API_KEY for full AI summaries."
+            export OLLAMA_URL="http://127.0.0.1:1"
+          fi
           ./run.sh
 
       - name: Publish static portal to docs/
