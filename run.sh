@@ -4,6 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
+# Auto-activate local venv if created by setup.sh
+[ -f "$ROOT/.venv/bin/activate" ] && source "$ROOT/.venv/bin/activate"
+
 # Override via environment variables or .env
 [ -f "$ROOT/.env" ] && set -a && source "$ROOT/.env" && set +a
 

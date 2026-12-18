@@ -21,8 +21,9 @@ jobs:
       - name: Install lightweight dependencies
         run: pip install -r requirements.txt
 
-      - name: Syntax-check Python, YAML, and JSON configs
+      - name: Syntax-check shell scripts, Python, YAML, and JSON configs
         run: |
+          bash -n setup.sh run.sh
           python3 - <<'PYEOF'
           import json, py_compile, sys
           from pathlib import Path

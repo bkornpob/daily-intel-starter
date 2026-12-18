@@ -8,7 +8,7 @@ Start in **2 minutes with zero API keys**, then upgrade step-by-step whenever yo
 | :--- | :--- | :--- |
 | **Tier 1 — Zero-Key Portal** | GitHub Pages only (**0 API keys, 0 installs**) | Live auto-updating portal from HN, GitHub, arXiv, RSS & DDGS (raw snippet cards) |
 | **Tier 2 — Free Cloud AI** | Add 1 free **OpenRouter** or **Groq** key | Full AI briefs, 1-minute spoken scripts & cross-check fact gate |
-| **Tier 3 — Local Sanctum** | Local **Ollama** + **Hermes Agent-Stack** + Docker | 100% private local inference, Firecrawl v2, SearXNG, FTS5 cross-day memory & Top Signal arcs |
+| **Tier 3 — Private Setup** | Local-only (**0 GitHub account needed**) via `./setup.sh` | Private local portal (`http://localhost:8090`) with No-LLM, Cloud Free Key, Local Ollama, or Hermes Sanctum |
 
 ---
 
@@ -64,33 +64,29 @@ Ready for AI-written briefs, 1-minute scripts, and automated fact-checking? A da
 
 ---
 
-## Tier 3: Local Ollama + Hermes Agent-Stack (Full Sanctum)
+## Tier 3: Private Local-Only Setup *(No GitHub Account Needed)*
 
-### 3A — 100% Local & Private with Ollama (Zero Cloud Keys)
-Requires Python 3.10+ and [Ollama](https://ollama.com).
+Want everything 100% private on your own machine with a local web dashboard (`http://localhost:8090`) and **no GitHub Pages**? Clone and run the interactive setup wizard:
 
 ```bash
-# 1. Clone your repo & install lightweight deps
-git clone https://github.com/<your-username>/<your-repo>.git daily-intel
+git clone https://github.com/bkornpob/daily-intel-starter.git daily-intel
 cd daily-intel
-pip install -r requirements.txt
-
-# 2. Pull local writer + cross-family judge models (once)
-ollama pull qwen3.5:4b
-ollama pull llama3.2:3b
-
-# 3. Run the pipeline locally (dry-run deploy by default)
-./run.sh
-
-# 4. Open your generated portal in a browser
-open out/daily-intel-portal/docs/index.html   # macOS (or xdg-open on Linux)
+./setup.sh
 ```
 
-### 3B — Full Sanctum Integration (Hermes Agent-Stack + Memory + Local Scraping)
-Once local Ollama works, follow **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)** to additively layer on:
-- **Docker SearXNG + Firecrawl v2** (auto-detected by the core pipeline)
-- **Hermes 4-role specialist agent-stack** (`scout`, `editor`, `skeptic`, `ops`) + cross-day **"Top Signal & Multi-Day Arc"** banner
-- **SQLite FTS5 cross-day memory** + unattended local scheduling (Windows Task Scheduler / systemd / cron)
+The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
+1. **Quick Setup — No LLM *(default on Enter)***: Zero API keys, builds your local portal with raw snippets immediately.
+2. **Cloud Free-Tier Key**: Paste a single free key from **Google AI Studio** (`AQ.*`/`AIza*`), **OpenRouter** (`sk-or-*`), or **Groq** (`gsk_*`) — provider auto-detected, saved privately to `.env` (`chmod 600`, gitignored).
+3. **Local Ollama *(100% offline LLM)***: Connects to local Ollama (`qwen3.5:4b` + `llama3.2:3b`).
+4. **Local Ollama + Hermes Agent-Stack (Full Sanctum)**: Layers on Docker SearXNG + Firecrawl v2, Hermes 4-role specialist agent-stack (`scout`, `editor`, `skeptic`, `ops`), and FTS5 cross-day memory — see **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)**.
+
+### Useful Private Local Commands
+```bash
+./setup.sh --quick   # Non-interactive Quick Setup (No-LLM)
+./setup.sh --ollama  # Non-interactive Local Ollama setup
+./run.sh             # Refresh your local briefing anytime
+./setup.sh --serve   # Serve your private portal at http://localhost:8090
+```
 
 ---
 
