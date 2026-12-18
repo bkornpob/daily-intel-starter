@@ -1,0 +1,62 @@
+# Daily Intel Briefing Configuration
+# Edit topics, queries, feeds, emoji badges, and hex colors here — zero code edits required.
+
+portal:
+  title: "DAILY INTEL"
+  subtitle: "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends"
+
+defaults:
+  max_items: 3
+  feeds: [auto]          # Universal fallback: local SearXNG (if up) -> keyless DDGS
+  badge: "📡"            # Fallback emoji when a custom topic omits badge
+  palette:               # Auto-assigned in order when custom topics omit color
+    - "#ff4d6d"          # Crimson
+    - "#ff9f43"          # Amber
+    - "#a855f7"          # Purple
+    - "#22d3ee"          # Cyan
+    - "#34d399"          # Emerald
+    - "#f472b6"          # Pink
+
+blocked_domains:
+  - taskade.com
+  - greenbaypressgazette.com
+  - pinterest.com
+  - quora.com
+  - facebook.com
+  - instagram.com
+  - tiktok.com
+  - youtube.com
+  - youtu.be
+  - x.com
+  - twitter.com
+
+topics:
+  - id: redteam
+    label: "RED-TEAM / SEC"
+    badge: "🛡️"
+    color: "#ff4d6d"
+    searxng_categories: "it,science"
+    feeds: [hn, arxiv:cs.CR, auto]
+    queries:
+      - "LLM prompt injection red teaming security"
+      - "AI agent jailbreak vulnerability MCP security"
+
+  - id: tech
+    label: "TECH NEWS"
+    badge: "⚡"
+    color: "#ff9f43"
+    searxng_categories: "news,it"
+    feeds: [hn, arxiv:cs.AI, auto]
+    queries:
+      - "AI model release open source LLM"
+      - "cybersecurity developer tools tech news"
+
+  - id: trending
+    label: "TRENDING"
+    badge: "🚀"
+    color: "#a855f7"
+    searxng_categories: "it"
+    feeds: [github, hn, auto]
+    queries:
+      - "trending AI agent framework GitHub open source"
+      - "new developer tool LLM CLI release"

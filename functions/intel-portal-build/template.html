@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>__PORTAL_TITLE__ — Briefing Portal</title>
+<style>
+  :root {
+    --bg: #0a0b12;
+    --bg-grid: rgba(124, 92, 255, 0.06);
+    --surface: #111322;
+    --surface-2: #16192c;
+    --border: #252945;
+    --border-hover: #3f4778;
+    --text: #e8ecf8;
+    --muted: #8b93b3;
+    --dim: #5d6484;
+    --cyan: #22d3ee;
+    --cyan-bg: rgba(34, 211, 238, 0.14);
+    --green: #34d399;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(124, 58, 237, 0.22), transparent),
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 28px 24px 72px; }
+
+  /* Header */
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .brand h1 {
+    font-size: 28px; font-weight: 800; letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand .ver {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    color: var(--cyan); background: var(--cyan-bg); border: 1px solid rgba(34,211,238,0.3);
+    padding: 3px 8px; border-radius: 6px; letter-spacing: 0.04em;
+  }
+  .brand p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .brand .meta-line {
+    font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px;
+  }
+
+  /* Stat Tiles (dynamic per-topic --accent) */
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat {
+    min-width: 118px; padding: 12px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    text-align: center; transition: transform 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+  .stat:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+  .stat .num { font-size: 24px; font-weight: 800; font-family: var(--mono); line-height: 1.1; }
+  .stat .lbl {
+    font-size: 10px; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .stat.s-all .num { color: var(--text); }
+  .stat.s-topic {
+    border-color: color-mix(in srgb, var(--accent, #22d3ee) 35%, transparent);
+    background: color-mix(in srgb, var(--accent, #22d3ee) 6%, transparent);
+  }
+  .stat.s-topic .num { color: var(--accent, #22d3ee); }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    justify-content: space-between; margin: 22px 0 14px;
+  }
+  .search-box { position: relative; flex: 1 1 320px; max-width: 480px; }
+  .search-box input {
+    width: 100%; padding: 11px 14px 11px 38px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 14px; outline: none; transition: border-color 0.15s;
+  }
+  .search-box input:focus { border-color: var(--cyan); }
+  .search-box .icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--dim); font-size: 14px; pointer-events: none;
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    transition: all 0.15s ease;
+  }
+  .pill:hover { border-color: var(--border-hover); color: var(--text); }
+  .pill.active { background: var(--cyan); color: #071018; border-color: var(--cyan); }
+  .pill .dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+    background: var(--accent, var(--cyan));
+  }
+
+  select.date-select {
+    padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13px; font-family: var(--mono);
+    outline: none; cursor: pointer;
+  }
+
+  /* Keyword Toggle Bar */
+  .tag-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(37,41,69,0.6);
+  }
+  .tag-bar .tag-label {
+    font-family: var(--mono); font-size: 11px; color: var(--dim); margin-right: 4px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .tag-chip {
+    font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tag-chip:hover { border-color: var(--cyan); color: var(--text); }
+  .tag-chip.active { background: var(--cyan-bg); border-color: var(--cyan); color: var(--cyan); }
+
+  /* Card Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--surface) 0%, #0e101d 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    cursor: pointer; display: flex; flex-direction: column; gap: 11px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    position: relative; overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-3px); border-color: var(--border-hover);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .card-id { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 5px; letter-spacing: 0.06em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    color: var(--accent, var(--cyan));
+    background: color-mix(in srgb, var(--accent, #22d3ee) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent, #22d3ee) 36%, transparent);
+  }
+  .badge-emoji { font-size: 12px; line-height: 1; }
+
+  .card-title {
+    font-size: 16px; font-weight: 700; line-height: 1.35;
+    color: color-mix(in srgb, var(--accent, #e8ecf8) 72%, #ffffff);
+  }
+
+  .card-tldr {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+  .mini-tag {
+    font-family: var(--mono); font-size: 10px; color: var(--cyan);
+    background: rgba(34, 211, 238, 0.07); padding: 2px 7px; border-radius: 4px;
+  }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid rgba(37, 41, 69, 0.6);
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+  }
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 64px 20px;
+    color: var(--muted); border: 1px dashed var(--border); border-radius: 12px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 6, 12, 0.8);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+    background: #101221; border: 1px solid var(--border-hover); border-radius: 14px;
+    padding: 26px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    animation: pop 0.16s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .close-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .close-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  .modal h2 { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 18px; }
+  .sec-lbl {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+    color: var(--dim); text-transform: uppercase; margin: 18px 0 8px;
+  }
+  .modal-brief { font-size: 14.5px; color: #d7dcf0; line-height: 1.65; }
+  .box-list { display: flex; flex-direction: column; gap: 8px; }
+  .box-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 11px 14px; font-size: 13.5px; color: #dbe2ff;
+  }
+  .src-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: rgba(34, 211, 238, 0.07); border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 9px; padding: 12px 14px; color: var(--cyan); text-decoration: none;
+    font-family: var(--mono); font-size: 12.5px; word-break: break-all;
+    transition: background 0.15s;
+  }
+  .src-link:hover { background: rgba(34, 211, 238, 0.14); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>__PORTAL_TITLE__ <span class="ver">C-ZONE LIVE</span></h1>
+      <p>__PORTAL_SUBTITLE__</p>
+      <div class="meta-line" id="metaLine">Loading feed...</div>
+    </div>
+    <div class="stats" id="statsBar"></div>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <span class="icon">&#128269;</span>
+      <input id="searchInput" type="search" placeholder="Search briefs, keywords, tags, domains..." autocomplete="off" />
+    </div>
+    <div class="filters" id="filtersBar">
+      <select id="dateSelect" class="date-select" aria-label="Filter by date">
+        <option value="all">All Dates</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tag-bar" id="tagBar">
+    <span class="tag-label">Keywords:</span>
+  </div>
+
+  <main class="grid" id="cardGrid"></main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-pills" id="modalPills"></div>
+      <button class="close-btn" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <h2 id="modalTitle"></h2>
+    <div class="sec-lbl">Briefing</div>
+    <div class="modal-brief" id="modalBrief"></div>
+    <div class="sec-lbl">Key Takeaways</div>
+    <div class="box-list" id="modalTakeaways"></div>
+    <div class="sec-lbl">Tags</div>
+    <div class="card-tags" id="modalTags"></div>
+    <div class="sec-lbl">Source Reference</div>
+    <a class="src-link" id="modalSource" href="#" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+</div>
+
+<script>
+window.__INITIAL_BRIEFS__ = __INITIAL_BRIEFS_JSON__;
+(function() {
+  const FALLBACK_PALETTE = ["#ff4d6d", "#ff9f43", "#a855f7", "#22d3ee", "#34d399", "#f472b6"];
+  const FALLBACK_TOPICS = [
+    { id: "redteam", label: "RED-TEAM / SEC", badge: "\u{1F6E1}\uFE0F", color: "#ff4d6d" },
+    { id: "tech", label: "TECH NEWS", badge: "\u26A1", color: "#ff9f43" },
+    { id: "trending", label: "TRENDING", badge: "\u{1F680}", color: "#a855f7" }
+  ];
+
+  let allEntries = [];
+  let topicsList = [];
+  let topicMap = {};
+  let activeCat = "all";
+  let activeDate = "all";
+  let activeTag = "";
+  let searchQuery = "";
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function safeColor(c, idx) {
+    return /^#[0-9a-fA-F]{3,8}$/.test(String(c || "").trim())
+      ? String(c).trim()
+      : FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length];
+  }
+
+  function initTopics(data) {
+    const raw = Array.isArray(data.topics) && data.topics.length ? data.topics : FALLBACK_TOPICS;
+    topicsList = raw.map((t, idx) => ({
+      id: String(t.id || ""),
+      label: String(t.label || t.id || "TOPIC"),
+      badge: String(t.badge || "\u{1F4E1}"),
+      color: safeColor(t.color, idx),
+    })).filter((t) => t.id);
+
+    topicMap = {};
+    topicsList.forEach((t) => { topicMap[t.id] = t; });
+
+    // Auto-register any historical entry category not yet listed in topics
+    allEntries.forEach((e) => {
+      const cid = e.category;
+      if (cid && !topicMap[cid]) {
+        const idx = topicsList.length;
+        const t = {
+          id: cid,
+          label: String(cid).toUpperCase(),
+          badge: "\u{1F4E1}",
+          color: FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length],
+        };
+        topicsList.push(t);
+        topicMap[cid] = t;
+      }
+    });
+  }
+
+  function getTopic(cat) {
+    return topicMap[cat] || { id: cat || "other", label: String(cat || "INTEL").toUpperCase(), badge: "\u{1F4E1}", color: "#22d3ee" };
+  }
+
+  function buildStatsAndFilters(entries) {
+    const statsBar = $("statsBar");
+    statsBar.innerHTML =
+      `<div class="stat s-all" data-filter="all"><div class="num">${entries.length}</div><div class="lbl">TOTAL BRIEFS</div></div>` +
+      topicsList.map((t) => {
+        const cnt = entries.filter((e) => e.category === t.id).length;
+        return `<div class="stat s-topic" data-filter="${esc(t.id)}" style="--accent:${esc(t.color)}"><div class="num">${cnt}</div><div class="lbl"><span>${esc(t.badge)}</span><span>${esc(t.label)}</span></div></div>`;
+      }).join("");
+
+    statsBar.querySelectorAll(".stat").forEach((s) =>
+      s.addEventListener("click", () => setCategory(s.dataset.filter))
+    );
+
+    const filtersBar = $("filtersBar");
+    const dateSelect = $("dateSelect");
+    filtersBar.innerHTML = "";
+
+    const allBtn = document.createElement("button");
+    allBtn.className = "pill" + (activeCat === "all" ? " active" : "");
+    allBtn.dataset.cat = "all";
+    allBtn.textContent = "All";
+    allBtn.addEventListener("click", () => setCategory("all"));
+    filtersBar.appendChild(allBtn);
+
+    topicsList.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.className = "pill" + (activeCat === t.id ? " active" : "");
+      btn.dataset.cat = t.id;
+      btn.style.setProperty("--accent", t.color);
+      btn.innerHTML = `<span class="dot"></span><span>${esc(t.badge)}</span><span>${esc(t.label)}</span>`;
+      btn.addEventListener("click", () => setCategory(t.id));
+      filtersBar.appendChild(btn);
+    });
+
+    filtersBar.appendChild(dateSelect);
+  }
+
+  function buildDateDropdown(entries) {
+    const sel = $("dateSelect");
+    const dates = [...new Set(entries.map((e) => e.date).filter(Boolean))].sort().reverse();
+    sel.innerHTML = '<option value="all">All Dates (' + dates.length + ')</option>' +
+      dates.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  }
+
+  function buildTagBar(entries) {
+    const counts = {};
+    entries.forEach((e) => (e.tags || []).forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 18);
+    const bar = $("tagBar");
+    bar.innerHTML = '<span class="tag-label">Keywords:</span>' + top.map(([tag, cnt]) =>
+      `<button class="tag-chip${activeTag === tag ? " active" : ""}" data-tag="${esc(tag)}">#${esc(tag)} (${cnt})</button>`
+    ).join("");
+    bar.querySelectorAll(".tag-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTag = activeTag === btn.dataset.tag ? "" : btn.dataset.tag;
+        buildTagBar(allEntries);
+        render();
+      });
+    });
+  }
+
+  function render() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = allEntries.filter((e) => {
+      if (activeCat !== "all" && e.category !== activeCat) return false;
+      if (activeDate !== "all" && e.date !== activeDate) return false;
+      if (activeTag && !(e.tags || []).includes(activeTag)) return false;
+      if (q) {
+        const hay = [e.id, e.title, e.tldr, e.brief, e.domain, ...(e.tags || []), ...(e.takeaways || [])]
+          .join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const grid = $("cardGrid");
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty">No matching intel briefs. Try clearing a filter or search term.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((e) => {
+      const t = getTopic(e.category);
+      return `
+      <article class="card" data-id="${esc(e.id)}" data-cat="${esc(e.category)}" style="--accent:${esc(t.color)}">
+        <div class="card-top">
+          <span class="card-id">${esc(e.id)} &middot; ${esc(e.date)}</span>
+          <span class="badge"><span class="badge-emoji">${esc(t.badge)}</span><span>${esc(t.label)}</span></span>
+        </div>
+        <div class="card-title">${esc(e.title)}</div>
+        <div class="card-tldr">${esc(e.tldr)}</div>
+        <div class="card-tags">${(e.tags || []).slice(0, 4).map((tag) => `<span class="mini-tag">#${esc(tag)}</span>`).join("")}</div>
+        <div class="card-foot">
+          <span>&#127760; ${esc(e.domain || "web")}</span>
+          <span>${(e.takeaways || []).length} signals &rarr;</span>
+        </div>
+      </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".card").forEach((el) => {
+      el.addEventListener("click", () => {
+        const item = allEntries.find((x) => x.id === el.dataset.id);
+        if (item) openModal(item);
+      });
+    });
+  }
+
+  function openModal(item) {
+    const t = getTopic(item.category);
+    $("modalPills").innerHTML = `
+      <span class="badge" style="--accent:${esc(t.color)}"><span class="badge-emoji">${esc(t.badge)}</span><span>${esc(t.label)}</span></span>
+      <span class="card-id">${esc(item.id)}</span>
+      <span class="card-id">&middot; ${esc(item.date)}</span>
+      <span class="card-id">&middot; via ${esc(item.engine || "local")}</span>
+    `;
+    $("modalTitle").textContent = item.title;
+    $("modalBrief").textContent = item.brief || item.tldr;
+    $("modalTakeaways").innerHTML = (item.takeaways || []).map((tk) =>
+      `<div class="box-item">${esc(tk)}</div>`
+    ).join("");
+    $("modalTags").innerHTML = (item.tags || []).map((tag) =>
+      `<span class="mini-tag">#${esc(tag)}</span>`
+    ).join("");
+    const src = $("modalSource");
+    src.href = item.url || "#";
+    src.innerHTML = `<span>${esc(item.url || "No URL")}</span><span>&#8599;</span>`;
+    $("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() { $("modalBackdrop").classList.remove("open"); }
+
+  function setCategory(cat) {
+    activeCat = cat;
+    document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === cat));
+    render();
+  }
+
+  function boot(data) {
+    allEntries = Array.isArray(data.entries) ? data.entries : [];
+    initTopics(data);
+    $("metaLine").textContent = `Last updated: ${data.updated_at || "—"}  |  Model: ${data.last_model || "local"}  |  Archive: ${allEntries.length} items`;
+    buildStatsAndFilters(allEntries);
+    buildDateDropdown(allEntries);
+    buildTagBar(allEntries);
+    render();
+  }
+
+  $("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
+  $("dateSelect").addEventListener("change", (e) => { activeDate = e.target.value; render(); });
+  $("modalClose").addEventListener("click", closeModal);
+  $("modalBackdrop").addEventListener("click", (e) => { if (e.target === $("modalBackdrop")) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  fetch("data/briefs.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(boot)
+    .catch(() => boot(window.__INITIAL_BRIEFS__ || { entries: [] }));
+})();
+</script>
+</body>
+</html>

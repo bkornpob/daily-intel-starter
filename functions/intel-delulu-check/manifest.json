@@ -1,0 +1,50 @@
+{
+  "name": "intel-delulu-check",
+  "folder": "intel-delulu-check",
+  "description": "C-ZONE Delulu Verification Gate for Daily Intel Briefing. Runs deterministic structural/leak checks + cross-family non-Qwen local judge (llama3.2:3b, temp 0) against extracted source text. Quarantines FAIL items and emits verified-only JSON.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "input",
+      "required": false,
+      "default": "out/intel/briefs-latest.json",
+      "help": "Path to briefs-latest.json from intel-brief-llm"
+    },
+    {
+      "name": "extracted",
+      "required": false,
+      "default": "out/intel/extracted-latest.json",
+      "help": "Path to extracted-latest.json containing ground-truth article_text"
+    },
+    {
+      "name": "output",
+      "required": false,
+      "default": "out/intel/briefs-verified.json",
+      "help": "Output path for verified PASS briefs JSON"
+    },
+    {
+      "name": "quarantine",
+      "required": false,
+      "default": "out/intel/quarantine-latest.json",
+      "help": "Output path for quarantined FAIL briefs JSON"
+    },
+    {
+      "name": "judge-model",
+      "required": false,
+      "default": "llama3.2:3b",
+      "help": "Non-Qwen cross-family local judge model tag (default: llama3.2:3b)"
+    },
+    {
+      "name": "ollama-url",
+      "required": false,
+      "default": "http://127.0.0.1:11434/api/generate",
+      "help": "Local Ollama generate API endpoint"
+    },
+    {
+      "name": "sysprompt-file",
+      "required": false,
+      "default": "prompts/intel-delulu.system.txt",
+      "help": "Frozen judge system prompt file sent via Ollama system role"
+    }
+  ]
+}

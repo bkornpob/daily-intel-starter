@@ -1,0 +1,56 @@
+{
+  "name": "intel-fetch",
+  "folder": "intel-fetch",
+  "description": "Deterministic local search fetcher for Daily Intel Briefing. Queries local SearXNG JSON API (with optional keyless DDGS fallback) across Red-Team/Security, Tech News, and Trending topics, dedupes against existing portal briefs, and freezes raw candidates to JSON.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "output",
+      "required": false,
+      "default": "out/intel/raw-latest.json",
+      "help": "Output path for frozen raw search candidates JSON"
+    },
+    {
+      "name": "searxng-url",
+      "required": false,
+      "default": "http://localhost:8080/search",
+      "help": "Local SearXNG JSON API endpoint"
+    },
+    {
+      "name": "existing-briefs",
+      "required": false,
+      "default": "out/daily-intel-portal/docs/data/briefs.json",
+      "help": "Existing portal briefs.json path for URL deduplication"
+    },
+    {
+      "name": "per-category",
+      "required": false,
+      "default": "3",
+      "help": "Max deduplicated items to keep per category (default: 3)"
+    },
+    {
+      "name": "time-range",
+      "required": false,
+      "default": "day",
+      "help": "SearXNG time-range filter: day, week, or month (auto-widens to week if sparse)"
+    },
+    {
+      "name": "use-ddgs-fallback",
+      "required": false,
+      "default": "true",
+      "help": "Fall back to keyless ddgs function if SearXNG returns empty"
+    },
+    {
+      "name": "date",
+      "required": false,
+      "default": "",
+      "help": "Override briefing date YYYY-MM-DD (defaults to today local date)"
+    },
+    {
+      "name": "config",
+      "required": false,
+      "default": "briefing.yaml",
+      "help": "Path to briefing.yaml defining topics, queries, feeds, and blocked domains"
+    }
+  ]
+}

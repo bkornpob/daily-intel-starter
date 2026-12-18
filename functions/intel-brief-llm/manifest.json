@@ -1,0 +1,44 @@
+{
+  "name": "intel-brief-llm",
+  "folder": "intel-brief-llm",
+  "description": "A-wrapped-in-C local Ollama summarizer for Daily Intel Briefing. Uses pinned model, frozen prompt, temp 0, and deterministic URL preservation to generate concise structured briefing cards.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "input",
+      "required": false,
+      "default": "out/intel/raw-latest.json",
+      "help": "Path to frozen raw-latest.json from intel-fetch"
+    },
+    {
+      "name": "output",
+      "required": false,
+      "default": "out/intel/briefs-latest.json",
+      "help": "Output path for frozen structured briefing cards JSON"
+    },
+    {
+      "name": "model",
+      "required": false,
+      "default": "qwen3.5:4b",
+      "help": "Pinned local Ollama model tag (default: qwen3.5:4b)"
+    },
+    {
+      "name": "ollama-url",
+      "required": false,
+      "default": "http://127.0.0.1:11434/api/generate",
+      "help": "Local Ollama generate API endpoint"
+    },
+    {
+      "name": "max-items",
+      "required": false,
+      "default": "9",
+      "help": "Maximum raw items to summarize in one run (default: 9)"
+    },
+    {
+      "name": "sysprompt-file",
+      "required": false,
+      "default": "prompts/intel-brief.system.txt",
+      "help": "Frozen system prompt file sent via Ollama system role"
+    }
+  ]
+}

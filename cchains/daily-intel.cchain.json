@@ -1,0 +1,136 @@
+{
+  "name": "daily-intel",
+  "description": "Midnight Daily Intel Briefing chain: (1) intel-fetch (SearXNG + DDGS) -> (2) intel-extract (Firecrawl -> direct HTTP article body) -> (3) intel-brief-llm (Ollama qwen3.5:4b, temp 0, brief + 1-min script) -> (4) intel-delulu-check (cross-family llama3.2:3b fact gate) -> (5) intel-portal-build (Arcanum-style docs/) -> (6) portal-git-deploy (GitHub Pages push + HTTP 200).",
+  "params": {
+    "SEARXNG_URL": {
+      "default": "http://localhost:8080/search",
+      "help": "Local SearXNG JSON search endpoint"
+    },
+    "PER_CATEGORY": {
+      "default": "3",
+      "help": "Max items per category (redteam, tech, trending)"
+    },
+    "TIME_RANGE": {
+      "default": "day",
+      "help": "SearXNG time_range (day, week, month)"
+    },
+    "USE_DDGS_FALLBACK": {
+      "default": "true",
+      "help": "Fallback to keyless ddgs if SearXNG fails or returns empty"
+    },
+    "FIRECRAWL_URL": {
+      "default": "http://localhost:3002/v2/scrape",
+      "help": "Local Firecrawl endpoint (falls back to direct HTTP if offline)"
+    },
+    "MODEL": {
+      "default": "qwen3.5:4b",
+      "help": "Pinned local Ollama model tag for summarization"
+    },
+    "JUDGE_MODEL": {
+      "default": "llama3.2:3b",
+      "help": "Non-Qwen cross-family judge model for delulu-check"
+    },
+    "OLLAMA_URL": {
+      "default": "http://127.0.0.1:11434/api/generate",
+      "help": "Local Ollama API endpoint"
+    },
+    "PORTAL_ROOT": {
+      "default": "out/daily-intel-portal",
+      "help": "Target portal root directory (renders to <PORTAL_ROOT>/docs/)"
+    },
+    "PORTAL_TITLE": {
+      "default": "DAILY INTEL",
+      "help": "Portal header brand title"
+    },
+    "REMOTE_URL": {
+      "default": "",
+      "help": "Target GitHub Pages remote URL (leave empty for local-only dry run)"
+    },
+    "BRANCH": {
+      "default": "main",
+      "help": "GitHub Pages branch"
+    },
+    "DEPLOY_DRY_RUN": {
+      "default": "true",
+      "help": "Set false to commit & push to REMOTE_URL"
+    },
+    "BRIEF_SYSPROMPT_FILE": {
+      "default": "prompts/intel-brief.system.txt",
+      "help": "Frozen system prompt file sent via Ollama system role for intel-brief-llm"
+    },
+    "JUDGE_SYSPROMPT_FILE": {
+      "default": "prompts/intel-delulu.system.txt",
+      "help": "Frozen system prompt file sent via Ollama system role for intel-delulu-check"
+    },
+    "BRIEFING_CONFIG": {
+      "default": "briefing.yaml",
+      "help": "Path to user-editable briefing.yaml (topics, queries, feeds, colors, emoji badges)"
+    }
+  },
+  "steps": [
+    {
+      "fn": "intel-fetch",
+      "args": {
+        "output": "out/intel/raw-latest.json",
+        "searxng-url": "$SEARXNG_URL",
+        "existing-briefs": "$PORTAL_ROOT/docs/data/briefs.json",
+        "per-category": "$PER_CATEGORY",
+        "time-range": "$TIME_RANGE",
+        "use-ddgs-fallback": "$USE_DDGS_FALLBACK",
+        "config": "$BRIEFING_CONFIG"
+      }
+    },
+    {
+      "fn": "intel-extract",
+      "args": {
+        "input": "out/intel/raw-latest.json",
+        "output": "out/intel/extracted-latest.json",
+        "firecrawl-url": "$FIRECRAWL_URL"
+      }
+    },
+    {
+      "fn": "intel-brief-llm",
+      "args": {
+        "input": "out/intel/extracted-latest.json",
+        "output": "out/intel/briefs-latest.json",
+        "model": "$MODEL",
+        "ollama-url": "$OLLAMA_URL",
+        "sysprompt-file": "$BRIEF_SYSPROMPT_FILE"
+      }
+    },
+    {
+      "fn": "intel-delulu-check",
+      "args": {
+        "input": "out/intel/briefs-latest.json",
+        "extracted": "out/intel/extracted-latest.json",
+        "output": "out/intel/briefs-verified.json",
+        "quarantine": "out/intel/quarantine-latest.json",
+        "judge-model": "$JUDGE_MODEL",
+        "ollama-url": "$OLLAMA_URL",
+        "sysprompt-file": "$JUDGE_SYSPROMPT_FILE"
+      }
+    },
+    {
+      "fn": "intel-portal-build",
+      "args": {
+        "input": "out/intel/briefs-verified.json",
+        "portal-root": "$PORTAL_ROOT",
+        "portal-title": "$PORTAL_TITLE",
+        "config": "$BRIEFING_CONFIG"
+      }
+    },
+    {
+      "fn": "portal-git-deploy",
+      "args": {
+        "portal-root": "$PORTAL_ROOT",
+        "remote-url": "$REMOTE_URL",
+        "branch": "$BRANCH",
+        "init-if-needed": "true",
+        "render": "false",
+        "push": "true",
+        "verify-http": "true",
+        "dry-run": "$DEPLOY_DRY_RUN"
+      }
+    }
+  ]
+}

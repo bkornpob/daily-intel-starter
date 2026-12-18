@@ -1,0 +1,13 @@
+{
+  "_comment": "Single source of truth for C-ZONE orchestration. All paths are RELATIVE to this file's location (the C-ZONE root), so the whole C-ZONE folder can be copied anywhere and still work.",
+  "version": "0.4.1",
+  "receipt_dir": "_receipts",
+  "messages_dir": "_messages",
+  "default_output_dir": "out",
+  "paths": {
+    "silver_root": "/mnt/c/Users/KBhir/Work/SILVER Lab",
+    "remotion_public": "/mnt/c/Users/KBhir/Work/SILVER Lab/SILVER Productions/studio/remotion/public",
+    "avatar_v2_dir": "/mnt/c/Users/KBhir/Work/SILVER Lab/SILVER Productions/studio/remotion/public/avatar/silver-v2",
+    "portal_root": "/mnt/c/Users/KBhir/Work/SILVER Lab/SILVER AI Red Teaming and Security Engineering"
+  }
+}

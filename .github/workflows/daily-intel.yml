@@ -1,0 +1,42 @@
+name: Daily Intel Briefing
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # 00:00 Asia/Bangkok (17:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Daily Intel pipeline
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          OLLAMA_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1/chat/completions' }}
+          MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+          JUDGE_MODEL: ${{ vars.JUDGE_MODEL || 'gpt-4o-mini' }}
+          DEPLOY_DRY_RUN: "true"
+        run: |
+          ./run.sh
+
+      - name: Publish static portal to docs/
+        run: |
+          mkdir -p docs
+          cp -R out/daily-intel-portal/docs/* docs/
+          touch docs/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --cached --quiet || (git commit -m "[INTEL] Update daily briefing" && git push)

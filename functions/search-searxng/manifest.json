@@ -1,0 +1,13 @@
+{
+  "name": "search-searxng",
+  "folder": "search-searxng",
+  "description": "Deterministic search via local SearXNG JSON API. Fetches top-N results for a query, returns canonicalized results.",
+  "entry": "run:main",
+  "params": [
+    {"name": "query", "required": true, "help": "Search query string"},
+    {"name": "base_url", "required": false, "default": "http://localhost:8080/search", "help": "Local SearXNG endpoint"},
+    {"name": "max_results", "required": false, "default": "10", "help": "Max results to return"},
+    {"name": "time_range", "required": false, "default": "day", "help": "SearXNG time_range filter: day, week, month, year, or empty for all"},
+    {"name": "categories", "required": false, "default": "it,science,news", "help": "Comma-separated categories"}
+  ]
+}

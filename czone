@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""
+Entrypoint: `./czone <function> [--arg value ...]`
+
+Kept as a plain script (not a pip-installed console_script) so the whole
+C-ZONE folder can be copied anywhere and just run — no install step.
+"""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from cz_core.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,4 @@
+# Optional: all core steps run on Python 3.10+ stdlib.
+# pyyaml enables briefing.yaml customization; ddgs enables keyless search fallback.
+pyyaml>=6.0
+ddgs>=7.0

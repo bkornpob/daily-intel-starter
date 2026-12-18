@@ -1,0 +1,44 @@
+{
+  "name": "intel-portal-build",
+  "folder": "intel-portal-build",
+  "description": "Deterministic static portal builder for Daily Intel Briefing. Reads customizable topics (label, emoji badge, hex color) from briefing.yaml, merges structured briefs into docs/data/briefs.json, and renders the Arcanum-style dark ops portal (docs/index.html).",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "input",
+      "required": false,
+      "default": "out/intel/briefs-latest.json",
+      "help": "Path to frozen briefs-latest.json from intel-brief-llm"
+    },
+    {
+      "name": "config",
+      "required": false,
+      "default": "briefing.yaml",
+      "help": "Path to briefing.yaml defining topics, colors, emoji badges, and portal metadata"
+    },
+    {
+      "name": "portal-root",
+      "required": false,
+      "default": "out/daily-intel-portal",
+      "help": "Root directory of the standalone static portal (outputs to <portal-root>/docs/)"
+    },
+    {
+      "name": "portal-title",
+      "required": false,
+      "default": "",
+      "help": "Optional override for brand title (defaults to portal.title in briefing.yaml)"
+    },
+    {
+      "name": "portal-subtitle",
+      "required": false,
+      "default": "",
+      "help": "Optional override for subtitle (defaults to portal.subtitle in briefing.yaml)"
+    },
+    {
+      "name": "max-archive",
+      "required": false,
+      "default": "300",
+      "help": "Maximum historical entries retained in docs/data/briefs.json"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "intel-extract",
+  "folder": "intel-extract",
+  "description": "Deterministic article body extractor for Daily Intel Briefing. Primary: local self-hosted Firecrawl (http://localhost:3002/v2/scrape); automatic fallback: pure-Python HTTP fetch + clean HTML article text extractor.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "input",
+      "required": false,
+      "default": "out/intel/raw-latest.json",
+      "help": "Path to raw-latest.json from intel-fetch"
+    },
+    {
+      "name": "output",
+      "required": false,
+      "default": "out/intel/extracted-latest.json",
+      "help": "Output path for enriched JSON with extracted article_text"
+    },
+    {
+      "name": "firecrawl-url",
+      "required": false,
+      "default": "http://localhost:3002/v2/scrape",
+      "help": "Local Firecrawl scrape endpoint (auto-falls back to direct HTTP if offline)"
+    },
+    {
+      "name": "max-chars",
+      "required": false,
+      "default": "3500",
+      "help": "Maximum extracted article characters kept per item (default: 3500)"
+    },
+    {
+      "name": "timeout",
+      "required": false,
+      "default": "12",
+      "help": "Per-URL fetch timeout in seconds (default: 12)"
+    }
+  ]
+}

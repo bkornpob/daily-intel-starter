@@ -1,0 +1,91 @@
+{
+  "name": "portal-git-deploy",
+  "folder": "portal-git-deploy",
+  "description": "Phase 5 Step 3: Deterministically validate & render a C-ZONE portal, enforce standalone .git isolation (never touches parent repos), commit & push docs/ to GitHub Pages, poll live HTTP 200, and record commit SHA + docs_tree_sha256 + live URL in _receipts/ and publish-state.json.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "portal-root",
+      "required": true,
+      "help": "Path to standalone C-ZONE portal directory containing book.json and docs/"
+    },
+    {
+      "name": "episode-dir",
+      "required": false,
+      "default": "",
+      "help": "Optional episode folder containing publish-state.json to record deployed URL and commit SHA"
+    },
+    {
+      "name": "lab-num",
+      "required": false,
+      "default": "",
+      "help": "Optional lab number (1..9) to verify specific silver-lab-<N>.html URL"
+    },
+    {
+      "name": "remote-url",
+      "required": false,
+      "default": "",
+      "help": "Optional git origin URL (e.g. https://github.com/your-user/SILVER-AI-Red-Teaming.git)"
+    },
+    {
+      "name": "branch",
+      "required": false,
+      "default": "main",
+      "help": "Target branch for GitHub Pages deploy (default: main)"
+    },
+    {
+      "name": "pages-url",
+      "required": false,
+      "default": "",
+      "help": "Optional live GitHub Pages base URL (auto-inferred from github.com origin remote if omitted)"
+    },
+    {
+      "name": "commit-msg",
+      "required": false,
+      "default": "",
+      "help": "Optional git commit message (auto-generated if omitted)"
+    },
+    {
+      "name": "render",
+      "required": false,
+      "default": "true",
+      "help": "Run portal-validate and portal-render before committing (default: true)"
+    },
+    {
+      "name": "push",
+      "required": false,
+      "default": "true",
+      "help": "Push to origin <branch> when dry-run is false (default: true)"
+    },
+    {
+      "name": "verify-http",
+      "required": false,
+      "default": "true",
+      "help": "Poll live GitHub Pages URL until HTTP 200 after push (default: true)"
+    },
+    {
+      "name": "http-timeout",
+      "required": false,
+      "default": "90",
+      "help": "Max seconds to poll GitHub Pages URL for HTTP 200 (default: 90)"
+    },
+    {
+      "name": "http-interval",
+      "required": false,
+      "default": "5",
+      "help": "Seconds between HTTP 200 polls (default: 5)"
+    },
+    {
+      "name": "init-if-needed",
+      "required": false,
+      "default": "false",
+      "help": "When true (in live mode), initializes standalone git repo inside portal-root if .git is absent"
+    },
+    {
+      "name": "dry-run",
+      "required": false,
+      "default": "true",
+      "help": "When true, validates portal, computes docs_tree_sha256, checks git/remote readiness without mutating git or pushing"
+    }
+  ]
+}

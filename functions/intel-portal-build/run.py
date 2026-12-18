@@ -1,0 +1,186 @@
+"""intel-portal-build — Deterministic static portal builder for Daily Intel Briefing.
+
+Reads topic metadata (id, label, emoji badge, hex color) and portal title/subtitle
+from briefing.yaml (with safe built-in defaults), merges frozen briefs into
+<portal-root>/docs/data/briefs.json (idempotent by URL/ID), renders
+<portal-root>/docs/index.html from template.html, and writes docs/.nojekyll.
+Logs docs_tree_sha256 to C-ZONE receipt.
+"""
+
+import datetime
+import hashlib
+import json
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
+TEMPLATE_PATH = Path(__file__).resolve().parent / "template.html"
+
+DEFAULT_PALETTE = ["#ff4d6d", "#ff9f43", "#a855f7", "#22d3ee", "#34d399", "#f472b6"]
+DEFAULT_BADGE = "📡"
+DEFAULT_TOPICS = [
+    {"id": "redteam", "label": "RED-TEAM / SEC", "badge": "🛡️", "color": "#ff4d6d"},
+    {"id": "tech", "label": "TECH NEWS", "badge": "⚡", "color": "#ff9f43"},
+    {"id": "trending", "label": "TRENDING", "badge": "🚀", "color": "#a855f7"},
+]
+
+
+def _load_briefing_config(config_path: Path) -> dict:
+    if not config_path.is_file() or yaml is None:
+        return {}
+    try:
+        data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_topics(cfg: dict) -> list:
+    defaults = cfg.get("defaults") or {}
+    fallback_badge = str(defaults.get("badge") or DEFAULT_BADGE)
+    palette = defaults.get("palette") or DEFAULT_PALETTE
+    if not isinstance(palette, list) or not palette:
+        palette = DEFAULT_PALETTE
+
+    raw_topics = cfg.get("topics")
+    if not isinstance(raw_topics, list) or not raw_topics:
+        return list(DEFAULT_TOPICS)
+
+    resolved = []
+    for idx, t in enumerate(raw_topics):
+        if not isinstance(t, dict) or not t.get("id"):
+            continue
+        tid = str(t["id"]).strip()
+        label = str(t.get("label") or tid.upper()).strip()
+        badge = str(t.get("badge") or fallback_badge).strip()
+        color = str(t.get("color") or palette[idx % len(palette)]).strip()
+        resolved.append({
+            "id": tid,
+            "label": label,
+            "badge": badge,
+            "color": color,
+        })
+    return resolved or list(DEFAULT_TOPICS)
+
+
+def _hash_tree(root: Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            rel = p.relative_to(root).as_posix()
+            h.update(rel.encode("utf-8"))
+            h.update(b"\0")
+            h.update(p.read_bytes())
+            h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
+def main(args, ctx):
+    source = Path(getattr(args, "input", "out/intel/briefs-latest.json"))
+    portal_root = Path(getattr(args, "portal_root", "out/daily-intel-portal"))
+    config_path = Path(getattr(args, "config", "briefing.yaml"))
+    cfg = _load_briefing_config(config_path)
+    portal_cfg = cfg.get("portal") or {}
+
+    portal_title = str(
+        getattr(args, "portal_title", "") or portal_cfg.get("title") or "DAILY INTEL"
+    ).strip()
+    portal_subtitle = str(
+        getattr(args, "portal_subtitle", "")
+        or portal_cfg.get("subtitle")
+        or "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends"
+    ).strip()
+    max_archive = max(10, int(getattr(args, "max_archive", 300)))
+    topics = _resolve_topics(cfg)
+
+    if not source.exists():
+        raise FileNotFoundError(f"briefs input not found: {source}")
+
+    incoming_doc = json.loads(source.read_text(encoding="utf-8"))
+    incoming_entries = incoming_doc.get("entries", [])
+    last_model = incoming_doc.get("model", "local")
+
+    docs_dir = portal_root / "docs"
+    data_dir = docs_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    briefs_path = data_dir / "briefs.json"
+
+    existing_entries = []
+    if briefs_path.exists():
+        try:
+            old = json.loads(briefs_path.read_text(encoding="utf-8"))
+            existing_entries = old.get("entries", []) if isinstance(old, dict) else []
+        except Exception:
+            existing_entries = []
+
+    seen_urls = {e.get("url") for e in existing_entries if e.get("url")}
+    seen_ids = {e.get("id") for e in existing_entries if e.get("id")}
+
+    added = []
+    for entry in incoming_entries:
+        u = entry.get("url")
+        eid = entry.get("id")
+        if (u and u in seen_urls) or (eid and eid in seen_ids):
+            continue
+        if u:
+            seen_urls.add(u)
+        if eid:
+            seen_ids.add(eid)
+        added.append(entry)
+
+    merged = (added + existing_entries)[:max_archive]
+    merged.sort(key=lambda e: (e.get("date", ""), e.get("id", "")), reverse=True)
+
+    master_doc = {
+        "schema_version": "1.1",
+        "portal_title": portal_title,
+        "portal_subtitle": portal_subtitle,
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "last_model": last_model,
+        "topics": topics,
+        "total_entries": len(merged),
+        "entries": merged,
+    }
+
+    briefs_json_str = json.dumps(master_doc, indent=2, ensure_ascii=False) + "\n"
+    briefs_path.write_text(briefs_json_str, encoding="utf-8")
+
+    # Render index.html with safe inline JSON fallback so file:// preview also works
+    inline_json = json.dumps(master_doc, ensure_ascii=False).replace("</", "<\\/")
+    tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
+    html = (
+        tpl.replace("__PORTAL_TITLE__", portal_title)
+        .replace("__PORTAL_SUBTITLE__", portal_subtitle)
+        .replace("__INITIAL_BRIEFS_JSON__", inline_json)
+    )
+    index_path = docs_dir / "index.html"
+    index_path.write_text(html, encoding="utf-8")
+
+    # Ensure GitHub Pages serves static assets cleanly
+    (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    tree_sha = _hash_tree(docs_dir)
+    ctx.log(
+        "portal_built",
+        portal_root=str(portal_root),
+        config=str(config_path),
+        topics=len(topics),
+        new_entries=len(added),
+        total_entries=len(merged),
+        docs_tree_sha256=tree_sha,
+    )
+
+    return {
+        "status": "ok",
+        "portal_root": str(portal_root),
+        "index_html": str(index_path),
+        "briefs_json": str(briefs_path),
+        "topics_count": len(topics),
+        "new_entries": len(added),
+        "total_entries": len(merged),
+        "docs_tree_sha256": tree_sha,
+        "outputs": [str(index_path), str(briefs_path)],
+    }

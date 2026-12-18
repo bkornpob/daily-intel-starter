@@ -1,0 +1,11 @@
+{
+  "name": "search-ddgs",
+  "folder": "search-ddgs",
+  "description": "Deterministic keyless search via DDGS (DuckDuckGo) fallback. Uses ddgs package or duckduckgo_search fallback.",
+  "entry": "run:main",
+  "params": [
+    {"name": "query", "required": true, "help": "Search query string"},
+    {"name": "max_results", "required": false, "default": "10", "help": "Max results to return"},
+    {"name": "fallback", "required": false, "default": "true", "help": "Use external fallback if import fails"}
+  ]
+}
