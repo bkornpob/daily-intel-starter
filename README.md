@@ -86,7 +86,7 @@ The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
 ./setup.sh --quick   # Non-interactive Quick Setup (No-LLM)
 ./setup.sh --ollama  # Non-interactive Local Ollama setup
 ./run.sh             # Refresh your local briefing anytime
-./setup.sh --serve   # Serve your private portal at http://localhost:8090
+./serve.sh   # Serve your private portal at http://localhost:8090
 ./setup.sh           # Re-run anytime to switch LLM mode or models
 ```
 

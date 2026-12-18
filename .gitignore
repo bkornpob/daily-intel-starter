@@ -5,3 +5,4 @@ venv/
 .env
 _receipts/
 out/
+.serve.pid
