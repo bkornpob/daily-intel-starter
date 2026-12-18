@@ -109,12 +109,16 @@ def main(args, ctx):
     briefs_path = data_dir / "briefs.json"
 
     existing_entries = []
+    existing_topics = []
     if briefs_path.exists():
         try:
             old = json.loads(briefs_path.read_text(encoding="utf-8"))
-            existing_entries = old.get("entries", []) if isinstance(old, dict) else []
+            if isinstance(old, dict):
+                existing_entries = old.get("entries", [])
+                existing_topics = old.get("topics", []) if isinstance(old.get("topics"), list) else []
         except Exception:
             existing_entries = []
+            existing_topics = []
 
     seen_urls = {e.get("url") for e in existing_entries if e.get("url")}
     seen_ids = {e.get("id") for e in existing_entries if e.get("id")}
@@ -133,6 +137,18 @@ def main(args, ctx):
 
     merged = (added + existing_entries)[:max_archive]
     merged.sort(key=lambda e: (e.get("date", ""), e.get("id", "")), reverse=True)
+
+    # Union active config topics with any prior topics still referenced in merged entries
+    active_cats = {e.get("category") for e in merged if e.get("category")}
+    merged_topics = list(topics)
+    seen_topic_ids = {t.get("id") for t in merged_topics if isinstance(t, dict) and t.get("id")}
+    for t in existing_topics:
+        if isinstance(t, dict):
+            tid = t.get("id")
+            if tid and tid not in seen_topic_ids and tid in active_cats:
+                merged_topics.append(t)
+                seen_topic_ids.add(tid)
+    topics = merged_topics
 
     master_doc = {
         "schema_version": "1.1",
