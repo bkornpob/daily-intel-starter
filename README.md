@@ -79,7 +79,7 @@ The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
 2. **Cloud Free-Tier Key**: Paste a single free key from **Google AI Studio** (`AQ.*`/`AIza*`), **OpenRouter** (`sk-or-*`), or **Groq** (`gsk_*`) — provider auto-detected, saved privately to `.env` (`chmod 600`, gitignored).
 3. **Local Ollama *(100% offline LLM)***: Lists your installed models via `ollama list` so you can pick Writer & Judge (or installs Ollama / pulls `qwen3.5:4b` + `llama3.2:3b` if missing).
 
-> **Optional local power-ups:** The wizard automatically checks if Docker **SearXNG (`:8080`)**, **Firecrawl v2 (`:3002`)**, or **Hermes** are running — see **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)** to add them anytime.
+> **Optional local scrapers:** The wizard automatically checks if Docker **SearXNG (`:8080`)** or **Firecrawl v2 (`:3002`)** are running and uses them automatically — see **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)** to add local scrapers or the Hermes agent-stack anytime.
 
 ### Useful Private Local Commands
 ```bash

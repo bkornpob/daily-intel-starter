@@ -454,11 +454,10 @@ chmod 600 "$ROOT/.env"
 echo ""
 echo "[setup] Saved .env (mode: ${PROVIDER_LABEL}, model: ${MODEL}, judge: ${JUDGE_MODEL})"
 
-# Optional local power-ups status (auto-used when running)
+# Optional local scrapers status (auto-used when running)
 SX="off"; curl -fsS -m 1 http://localhost:8080/search >/dev/null 2>&1 && SX="ON (:8080)"
 FC="off"; curl -fsS -m 1 http://localhost:3002/ >/dev/null 2>&1 && FC="ON (:3002)"
-HM="off"; command -v hermes >/dev/null 2>&1 && HM="ON"
-echo "[setup] Optional local power-ups: SearXNG=${SX} | Firecrawl=${FC} | Hermes=${HM} (see docs/SANCTUM_UPGRADE.md)"
+echo "[setup] Optional local scrapers: SearXNG=${SX} | Firecrawl=${FC} (see docs/SANCTUM_UPGRADE.md)"
 
 # 4. Run first briefing now?
 if [ -z "$AUTO_RUN" ]; then
