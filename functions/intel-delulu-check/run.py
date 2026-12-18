@@ -97,37 +97,39 @@ def _judge_item(ollama_url: str, model: str, source_text: str, entry: dict, judg
 
     if is_openai:
         endpoint = ollama_url if ollama_url.rstrip("/").endswith("/chat/completions") else ollama_url.rstrip("/") + "/chat/completions"
-        payload = json.dumps({
+        is_gpt_oss = "gpt-oss" in model.lower()
+        base_body = {
             "model": model,
             "temperature": 0,
-            "max_tokens": 200,
+            "max_tokens": 500,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": judge_sysprompt},
-                {"role": "user", "content": user_block},
+                {"role": "user", "content": user_block + "\nReturn ONLY valid JSON."},
             ],
-        }).encode("utf-8")
-        req = urllib.request.Request(endpoint, data=payload, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                res = json.loads(resp.read().decode("utf-8", errors="replace"))
-        except urllib.error.HTTPError as e:
-            if e.code == 400:
-                fallback_payload = json.dumps({
-                    "model": model,
-                    "temperature": 0,
-                    "max_tokens": 200,
-                    "messages": [
-                        {"role": "system", "content": judge_sysprompt},
-                        {"role": "user", "content": user_block + "\nReturn ONLY valid JSON."},
-                    ],
-                }).encode("utf-8")
-                req2 = urllib.request.Request(endpoint, data=fallback_payload, headers=headers)
-                with urllib.request.urlopen(req2, timeout=timeout) as resp:
+        }
+        if is_gpt_oss:
+            base_body["reasoning_effort"] = "low"
+
+        res = None
+        for attempt in range(4):
+            req = urllib.request.Request(endpoint, data=json.dumps(base_body).encode("utf-8"), headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
                     res = json.loads(resp.read().decode("utf-8", errors="replace"))
-            else:
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 400 and "response_format" in base_body:
+                    base_body.pop("response_format", None)
+                    continue
+                if e.code == 429 and attempt < 3:
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    wait_s = min(30, max(5, int(float(retry_after)) + 1)) if retry_after and retry_after.replace(".", "", 1).isdigit() else (8 * (attempt + 1))
+                    time.sleep(wait_s)
+                    continue
                 raise
-        content = ((res.get("choices") or [{}])[0].get("message") or {}).get("content", "")
+        msg = ((res.get("choices") or [{}])[0].get("message") or {})
+        content = msg.get("content") or msg.get("reasoning") or ""
         parsed = _extract_json(content)
         dur = round((time.monotonic() - t0) * 1000)
     else:
