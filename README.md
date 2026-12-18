@@ -77,7 +77,7 @@ cd daily-intel
 The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
 1. **Quick Setup — No LLM *(default on Enter)***: Zero API keys, builds your local portal with raw snippets immediately.
 2. **Cloud Free-Tier Key**: Paste a single free key from **Google AI Studio** (`AQ.*`/`AIza*`), **OpenRouter** (`sk-or-*`), or **Groq** (`gsk_*`) — provider auto-detected, saved privately to `.env` (`chmod 600`, gitignored).
-3. **Local Ollama *(100% offline LLM)***: Connects to local Ollama (`qwen3.5:4b` + `llama3.2:3b`).
+3. **Local Ollama *(100% offline LLM)***: Lists your installed models via `ollama list` so you can pick Writer & Judge (or installs Ollama / pulls `qwen3.5:4b` + `llama3.2:3b` if missing).
 4. **Local Ollama + Hermes Agent-Stack (Full Sanctum)**: Layers on Docker SearXNG + Firecrawl v2, Hermes 4-role specialist agent-stack (`scout`, `editor`, `skeptic`, `ops`), and FTS5 cross-day memory — see **[`docs/SANCTUM_UPGRADE.md`](docs/SANCTUM_UPGRADE.md)**.
 
 ### Useful Private Local Commands
@@ -86,6 +86,7 @@ The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
 ./setup.sh --ollama  # Non-interactive Local Ollama setup
 ./run.sh             # Refresh your local briefing anytime
 ./setup.sh --serve   # Serve your private portal at http://localhost:8090
+./setup.sh           # Re-run anytime to switch LLM mode or models
 ```
 
 ---
