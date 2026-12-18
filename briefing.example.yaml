@@ -5,6 +5,17 @@ portal:
   title: "DAILY INTEL"
   subtitle: "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends"
 
+# Zero-PII broadcast subscriptions (rendered in portal "Subscribe" modal; leave URLs blank to hide)
+subscribe:
+  rss: true
+  email_subscribe_url: ""
+  email_form_action: ""
+  substack_url: ""
+  telegram_url: ""
+  discord_url: ""
+  ntfy_topic_url: ""
+  github_repo_url: "https://github.com/your-user/daily-intel-starter"
+
 defaults:
   max_items: 3
   feeds: [auto]          # Universal fallback: local SearXNG (if up) -> keyless DDGS

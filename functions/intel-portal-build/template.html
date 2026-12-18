@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>__PORTAL_TITLE__ — Briefing Portal</title>
+<link rel="alternate" type="application/rss+xml" title="__PORTAL_TITLE__ RSS" href="feed.xml">
 <style>
   :root {
     --bg: #0a0b12;
@@ -249,6 +250,52 @@
   .rollup-watch-lbl { font-size: 11px; font-weight: 700; color: #fbbf24; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
   .rollup-chip { font-size: 11.5px; color: #e2e8f0; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 9px; border-radius: 999px; }
 
+
+  .sub-btn {
+    margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    color: #e2e8f0; background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.35); cursor: pointer; transition: all .15s;
+  }
+  .sub-btn:hover { background: rgba(34, 211, 238, 0.24); border-color: #22d3ee; }
+  .sub-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .sub-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .sub-row-info { display: flex; flex-direction: column; gap: 2px; }
+  .sub-row-title { font-size: 13.5px; font-weight: 700; color: #f8fafc; }
+  .sub-row-desc { font-size: 12px; color: var(--muted, #94a3b8); }
+  .sub-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .sub-action-btn {
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    color: #0f172a; background: #22d3ee; border: 1px solid #22d3ee;
+  }
+  .sub-action-btn.ghost { color: #e2e8f0; background: transparent; border-color: rgba(148, 163, 184, 0.35); }
+  .sub-action-btn:hover { opacity: 0.9; }
+  
+  .sub-email-card {
+    padding: 14px; border-radius: 10px;
+    background: #111322; border: 1px solid #33D3AD;
+  }
+  .sub-email-head { font-size: 13.5px; font-weight: 700; color: #FA9C1C; margin-bottom: 4px; }
+  .sub-email-sub { font-size: 12px; color: var(--muted, #8b93b3); margin-bottom: 10px; }
+  .sub-email-form { display: flex; gap: 8px; }
+  .sub-email-input {
+    flex: 1; min-width: 0; padding: 8px 11px; border-radius: 8px;
+    background: #16192c; color: #e8ecf8; border: 1px solid #252945; font-size: 13px; outline: none;
+  }
+  .sub-email-input:focus { border-color: #33D3AD; }
+  .sub-email-submit {
+    padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    background: #FA9C1C; color: #0a0b12; border: none; cursor: pointer; flex-shrink: 0;
+  }
+  .sub-email-submit:hover { opacity: 0.92; }
+
+  .sub-privacy { font-size: 11.5px; color: var(--muted, #94a3b8); border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 10px; margin-top: 6px; }
+
 </style>
 </head>
 <body>
@@ -258,6 +305,7 @@
       <h1>__PORTAL_TITLE__ <span class="ver">C-ZONE LIVE</span></h1>
       <p>__PORTAL_SUBTITLE__</p>
       <div class="meta-line" id="metaLine">Loading feed...</div>
+      <button id="subBtn" class="sub-btn" type="button" style="display:none">&#128276; Subscribe (Zero-PII)</button>
     </div>
     <div class="stats" id="statsBar"></div>
   </header>
@@ -297,6 +345,20 @@
     <div class="card-tags" id="modalTags"></div>
     <div class="sec-lbl">Source Reference</div>
     <a class="src-link" id="modalSource" href="#" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="subModalBackdrop" role="dialog" aria-modal="true" aria-label="Subscribe to Daily Intel">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-head">
+      <div class="modal-title">&#128276; Subscribe to Daily Intel</div>
+      <button class="modal-close" id="subModalClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="sub-list" id="subList"></div>
+      <div class="sub-privacy">Zero tracking &middot; Zero PII collected &middot; Unsubscribe anytime directly in your app.</div>
+    </div>
   </div>
 </div>
 
@@ -536,6 +598,119 @@ window.__INITIAL_BRIEFS__ = __INITIAL_BRIEFS_JSON__;
     render();
   }
 
+
+  function initSubscribe(sub) {
+    const btn = $("subBtn");
+    const list = $("subList");
+    const backdrop = $("subModalBackdrop");
+    if (!btn || !list || !backdrop) return;
+    const cfg = sub && typeof sub === "object" ? sub : { rss: true };
+    const rows = [];
+    if (cfg.rss !== false) {
+      const feedUrl = new URL("feed.xml", window.location.href).href;
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128225; RSS 2.0 Feed</div>
+            <div class="sub-row-desc">Works in Feedly, Inoreader, Slack, Discord bots &amp; any RSS app.</div>
+          </div>
+          <div class="sub-actions">
+            <button type="button" class="sub-action-btn ghost" id="copyRssBtn" data-url="${esc(feedUrl)}">Copy URL</button>
+            <a class="sub-action-btn" href="feed.xml" target="_blank" rel="noopener">Open</a>
+          </div>
+        </div>`);
+    }
+    if (cfg.email_form_action) {
+      rows.push(`
+        <div class="sub-email-card">
+          <div class="sub-email-head">&#128231; Get Daily Intel Briefings by Email</div>
+          <div class="sub-email-sub">Automated daily RSS-to-Email digest via follow.it &mdash; double opt-in &amp; 1-click unsubscribe.</div>
+          <form class="sub-email-form" action="${esc(cfg.email_form_action)}" method="post" target="_blank">
+            <input class="sub-email-input" type="email" name="email" required placeholder="Enter your email" spellcheck="false" />
+            <button class="sub-email-submit" type="submit">Subscribe</button>
+          </form>
+        </div>`);
+    } else if (cfg.email_subscribe_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128231; Email Digest (Automated)</div>
+            <div class="sub-row-desc">Daily briefings delivered to your inbox via RSS-to-Email &mdash; 1-click opt-out.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn" href="${esc(cfg.email_subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></div>
+        </div>`);
+    }
+    if (cfg.substack_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128240; Substack Newsletter</div>
+            <div class="sub-row-desc">Deep dives, SILVER Lab releases &amp; curated updates by email.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn" href="${esc(cfg.substack_url)}" target="_blank" rel="noopener">Subscribe</a></div>
+        </div>`);
+    }
+    if (cfg.telegram_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#9992;&#65039; Telegram Channel</div>
+            <div class="sub-row-desc">Join the broadcast channel &mdash; mute or leave anytime.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn" href="${esc(cfg.telegram_url)}" target="_blank" rel="noopener">Join</a></div>
+        </div>`);
+    }
+    if (cfg.discord_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128172; Discord Server</div>
+            <div class="sub-row-desc">Get automated daily drops in the #daily-intel channel.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn" href="${esc(cfg.discord_url)}" target="_blank" rel="noopener">Join</a></div>
+        </div>`);
+    }
+    if (cfg.ntfy_topic_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128241; Mobile / Desktop Push (ntfy)</div>
+            <div class="sub-row-desc">Instant push alerts with zero account required.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn" href="${esc(cfg.ntfy_topic_url)}" target="_blank" rel="noopener">Subscribe</a></div>
+        </div>`);
+    }
+    if (cfg.github_repo_url) {
+      rows.push(`
+        <div class="sub-row">
+          <div class="sub-row-info">
+            <div class="sub-row-title">&#128640; Deploy Your Own ($0)</div>
+            <div class="sub-row-desc">Fork the MIT template to customize topics, AI keys &amp; alerts.</div>
+          </div>
+          <div class="sub-actions"><a class="sub-action-btn ghost" href="${esc(cfg.github_repo_url)}" target="_blank" rel="noopener">GitHub</a></div>
+        </div>`);
+    }
+    if (!rows.length) {
+      btn.style.display = "none";
+      return;
+    }
+    list.innerHTML = rows.join("");
+    btn.style.display = "inline-flex";
+    const closeSub = () => backdrop.classList.remove("open");
+    btn.onclick = () => backdrop.classList.add("open");
+    $("subModalClose").onclick = closeSub;
+    backdrop.onclick = (e) => { if (e.target === backdrop) closeSub(); };
+    const copyBtn = $("copyRssBtn");
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(copyBtn.dataset.url).then(() => {
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy URL"; }, 1800);
+        }).catch(() => {});
+      };
+    }
+  }
+
   function boot(data) {
     allEntries = Array.isArray(data.entries) ? data.entries : [];
     initTopics(data);
@@ -544,6 +719,7 @@ window.__INITIAL_BRIEFS__ = __INITIAL_BRIEFS_JSON__;
     buildDateDropdown(allEntries);
     buildTagBar(allEntries);
     renderRollup(data.rollup);
+    initSubscribe(data.subscribe);
     render();
   }
 
@@ -551,7 +727,7 @@ window.__INITIAL_BRIEFS__ = __INITIAL_BRIEFS_JSON__;
   $("dateSelect").addEventListener("change", (e) => { activeDate = e.target.value; render(); });
   $("modalClose").addEventListener("click", closeModal);
   $("modalBackdrop").addEventListener("click", (e) => { if (e.target === $("modalBackdrop")) closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); $("subModalBackdrop")?.classList.remove("open"); } });
 
   fetch("data/briefs.json", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))

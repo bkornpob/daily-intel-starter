@@ -8,6 +8,8 @@ Logs docs_tree_sha256 to C-ZONE receipt.
 """
 
 import datetime
+from email.utils import format_datetime
+from xml.sax.saxutils import escape as xml_escape
 import hashlib
 import json
 from pathlib import Path
@@ -66,6 +68,67 @@ def _resolve_topics(cfg: dict) -> list:
     return resolved or list(DEFAULT_TOPICS)
 
 
+def _resolve_subscribe(cfg: dict) -> dict:
+    sub = cfg.get("subscribe") if isinstance(cfg.get("subscribe"), dict) else {}
+    return {
+        "rss": bool(sub.get("rss", True)),
+        "email_subscribe_url": str(sub.get("email_subscribe_url", "") or "").strip(),
+        "email_form_action": str(sub.get("email_form_action", "") or "").strip(),
+        "substack_url": str(sub.get("substack_url", "") or "").strip(),
+        "telegram_url": str(sub.get("telegram_url", "") or "").strip(),
+        "discord_url": str(sub.get("discord_url", "") or "").strip(),
+        "ntfy_topic_url": str(sub.get("ntfy_topic_url", "") or "").strip(),
+        "github_repo_url": str(sub.get("github_repo_url", "") or "").strip(),
+    }
+
+
+def _rss_pub_date(date_str: str) -> str:
+    try:
+        dt = datetime.datetime.fromisoformat(str(date_str).strip())
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return format_datetime(dt)
+    except Exception:
+        return format_datetime(datetime.datetime.now(datetime.timezone.utc))
+
+
+def _build_rss_xml(title: str, subtitle: str, entries: list, max_items: int = 30) -> str:
+    now_rfc = format_datetime(datetime.datetime.now(datetime.timezone.utc))
+    items_xml = []
+    for e in entries[:max_items]:
+        etitle = (e.get("headline") or e.get("title") or "Intel Brief").strip()
+        elink = (e.get("url") or "").strip()
+        eguid = (e.get("id") or elink or etitle).strip()
+        ecat = (e.get("category") or "intel").strip()
+        epdate = _rss_pub_date(e.get("date") or "")
+        summary = (e.get("tldr") or e.get("brief") or e.get("summary") or "").strip()
+        takeaways = e.get("takeaways") or []
+        if takeaways:
+            summary = summary + "\n\nKey takeaways:\n- " + "\n- ".join(str(t) for t in takeaways[:4])
+        items_xml.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(etitle)}</title>\n"
+            f"      <link>{xml_escape(elink)}</link>\n"
+            f'      <guid isPermaLink="false">{xml_escape(eguid)}</guid>\n'
+            f"      <pubDate>{xml_escape(epdate)}</pubDate>\n"
+            f"      <category>{xml_escape(ecat)}</category>\n"
+            f"      <description>{xml_escape(summary)}</description>\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        f"    <title>{xml_escape(title)}</title>\n"
+        f"    <description>{xml_escape(subtitle)}</description>\n"
+        "    <link>./</link>\n"
+        f"    <lastBuildDate>{xml_escape(now_rfc)}</lastBuildDate>\n"
+        "    <generator>C-ZONE intel-portal-build</generator>\n"
+        + "\n".join(items_xml)
+        + "\n  </channel>\n"
+        "</rss>\n"
+    )
+
 def _hash_tree(root: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(root.rglob("*")):
@@ -95,6 +158,7 @@ def main(args, ctx):
     ).strip()
     max_archive = max(10, int(getattr(args, "max_archive", 300)))
     topics = _resolve_topics(cfg)
+    subscribe_cfg = _resolve_subscribe(cfg)
 
     if not source.exists():
         raise FileNotFoundError(f"briefs input not found: {source}")
@@ -168,6 +232,7 @@ def main(args, ctx):
         "last_model": last_model,
         "topics": topics,
         "total_entries": len(merged),
+        "subscribe": subscribe_cfg,
         "rollup": rollup_doc,
         "entries": merged,
     }
@@ -185,6 +250,14 @@ def main(args, ctx):
     )
     index_path = docs_dir / "index.html"
     index_path.write_text(html, encoding="utf-8")
+
+    # Generate RSS 2.0 feed (zero-PII self-serve subscription)
+    feed_path = docs_dir / "feed.xml"
+    rss_items = 0
+    if subscribe_cfg.get("rss", True):
+        rss_xml = _build_rss_xml(portal_title, portal_subtitle, merged, max_items=30)
+        feed_path.write_text(rss_xml, encoding="utf-8")
+        rss_items = min(len(merged), 30)
 
     # Ensure GitHub Pages serves static assets cleanly
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -209,5 +282,6 @@ def main(args, ctx):
         "new_entries": len(added),
         "total_entries": len(merged),
         "docs_tree_sha256": tree_sha,
-        "outputs": [str(index_path), str(briefs_path)],
+        "rss_items": rss_items,
+        "outputs": [str(index_path), str(briefs_path)] + ([str(feed_path)] if subscribe_cfg.get("rss", True) else []),
     }
