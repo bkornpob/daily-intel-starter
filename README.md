@@ -83,11 +83,14 @@ The wizard mirrors Tiers 1 & 2 and lets you pick your mode:
 
 ### Useful Private Local Commands
 ```bash
-./setup.sh --quick   # Non-interactive Quick Setup (No-LLM)
-./setup.sh --ollama  # Non-interactive Local Ollama setup
-./run.sh             # Refresh your local briefing anytime
-./serve.sh   # Serve your private portal at http://localhost:8090
-./setup.sh           # Re-run anytime to switch LLM mode or models
+./setup.sh --quick    # Non-interactive Quick Setup (No-LLM)
+./setup.sh --ollama   # Non-interactive Local Ollama setup
+./setup.sh --schedule # Configure automatic cadence (WSL2 WinTask / crontab)
+./setup.sh --notify   # Configure 5-channel alerts (Toast / Discord / Telegram / Email / ntfy)
+./setup.sh --hermes   # Opt-in: provision 64K local Hermes profile + cross-day Top Signal banner
+./run.sh              # Refresh your local briefing anytime
+./serve.sh            # Serve your private portal at http://localhost:8090 (--bg / --stop / --status)
+./setup.sh            # Re-run anytime to switch LLM mode or models
 ```
 
 ---
