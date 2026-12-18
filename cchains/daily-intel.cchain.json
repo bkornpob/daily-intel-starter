@@ -111,12 +111,24 @@
       }
     },
     {
+      "fn": "intel-editor-rollup",
+      "args": {
+        "input": "out/intel/briefs-verified.json",
+        "existing-briefs": "$PORTAL_ROOT/docs/data/briefs.json",
+        "config": "$BRIEFING_CONFIG",
+        "output": "out/intel/rollup-latest.json",
+        "model": "$MODEL",
+        "ollama-url": "$OLLAMA_URL"
+      }
+    },
+    {
       "fn": "intel-portal-build",
       "args": {
         "input": "out/intel/briefs-verified.json",
         "portal-root": "$PORTAL_ROOT",
         "portal-title": "$PORTAL_TITLE",
-        "config": "$BRIEFING_CONFIG"
+        "config": "$BRIEFING_CONFIG",
+        "rollup": "out/intel/rollup-latest.json"
       }
     },
     {

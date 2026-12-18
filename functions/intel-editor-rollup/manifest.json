@@ -1,0 +1,56 @@
+{
+  "name": "intel-editor-rollup",
+  "folder": "intel-editor-rollup",
+  "description": "Sanctum cross-day editorial synthesizer. Reads today's verified briefs + historical briefs.json, invokes the Sanctum Hermes 'editor' role (with automatic GBNF JSON Schema fallback to local Ollama /api/chat), and emits out/intel/rollup-latest.json (Top Signal, Multi-Day Arcs, Watch Items). Gracefully skips when harness.editor_rollup is false in briefing.yaml.",
+  "entry": "run:main",
+  "params": [
+    {
+      "name": "input",
+      "required": false,
+      "default": "out/intel/briefs-verified.json",
+      "help": "Path to today's verified briefs JSON"
+    },
+    {
+      "name": "existing-briefs",
+      "required": false,
+      "default": "out/daily-intel-portal/docs/data/briefs.json",
+      "help": "Path to historical portal briefs.json for cross-day arc synthesis"
+    },
+    {
+      "name": "config",
+      "required": false,
+      "default": "briefing.yaml",
+      "help": "Path to briefing.yaml (checks harness.editor_rollup and harness.mode)"
+    },
+    {
+      "name": "output",
+      "required": false,
+      "default": "out/intel/rollup-latest.json",
+      "help": "Output path for frozen rollup-latest.json"
+    },
+    {
+      "name": "model",
+      "required": false,
+      "default": "qwen3.5:4b",
+      "help": "Local Ollama model tag for GBNF JSON Schema fallback"
+    },
+    {
+      "name": "ollama-url",
+      "required": false,
+      "default": "http://127.0.0.1:11434/api/chat",
+      "help": "Local Ollama /api/chat endpoint"
+    },
+    {
+      "name": "stack-dir",
+      "required": false,
+      "default": "~/sanctum-agent-stack",
+      "help": "Path to Sanctum Hermes agent-stack directory"
+    },
+    {
+      "name": "force",
+      "required": false,
+      "default": "false",
+      "help": "Set true to run even if harness.editor_rollup is false"
+    }
+  ]
+}

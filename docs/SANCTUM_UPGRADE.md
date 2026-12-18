@@ -91,3 +91,26 @@ harness:
 - **Windows + WSL2:** Schedule `wsl.exe -d Ubuntu-22.04 -- /path/to/run-daily-intel.sh` in Windows Task Scheduler with **`StartWhenAvailable = True`** (automatic wake-up catch-up if PC was asleep at midnight).
 - **Linux / VPS:** Standard `crontab` or `systemd` timer with `Persistent=true`.
 - **Alerts:** Wire an `EXIT` trap + low-yield check (`new_entries < 3`) to native OS notifications or a Discord/Slack/n8n webhook via `~/.config/czone/daily-intel.env`.
+
+---
+
+## Quick 1-Command Hermes Setup (Included in Starter)
+
+Once `hermes` and local `ollama` are installed, provision the isolated 64K `sanctum-editor` profile and enable the cross-day **Top Signal & Multi-Day Arc** banner in one step:
+
+```bash
+./setup.sh --hermes
+```
+
+Or invoke the pure C-ZONE Hermes functions directly for any custom specialist role:
+
+```bash
+# Provision any isolated Hermes profile backed by a 64K Ollama alias model
+./czone hermes-profile-ensure --profile sanctum-editor --base-model qwen3.5:4b --num-ctx 65536 --soul prompts/intel-editor.soul.md
+
+# Audit all Hermes profiles, 64K readiness, and session counts
+./czone hermes-status
+
+# Run any receipt-audited Hermes turn (weekly/monthly/stateless session)
+./czone hermes-run --profile sanctum-editor --session-policy weekly --prompt "Summarize status" --output out/hermes-test.txt
+```

@@ -1,0 +1,9 @@
+{
+  "name": "hermes-status",
+  "folder": "hermes-status",
+  "description": "Read-only health & inventory audit of all local Hermes profiles, configured models, Ollama 64K availability, and SQLite state.db session counts.",
+  "entry": "run:main",
+  "params": [
+    {"name": "ollama-url", "required": false, "default": "http://127.0.0.1:11434", "help": "Local Ollama base URL to check loaded/installed models"}
+  ]
+}

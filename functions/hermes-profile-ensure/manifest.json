@@ -1,0 +1,18 @@
+{
+  "name": "hermes-profile-ensure",
+  "folder": "hermes-profile-ensure",
+  "description": "Idempotently provision an isolated Hermes profile backed by a local Ollama >=64K context alias model, SOUL.md, and scoped CLI toolsets. Safe to run repeatedly on any Sanctum machine.",
+  "entry": "run:main",
+  "params": [
+    {"name": "profile", "required": true, "help": "Target Hermes profile name (e.g., sanctum-editor, sanctum-scout, sanctum-ops)"},
+    {"name": "base-model", "required": false, "default": "qwen3.5:4b", "help": "Source Ollama model tag used to create the 64K alias model"},
+    {"name": "model-alias", "required": false, "default": "", "help": "Optional custom Ollama alias name (defaults to <profile>-model)"},
+    {"name": "num-ctx", "required": false, "default": "65536", "help": "Context window size (>= 64000 required by Hermes Agent)"},
+    {"name": "ollama-base-url", "required": false, "default": "http://127.0.0.1:11434/v1", "help": "Local Ollama OpenAI-compatible base URL"},
+    {"name": "soul", "required": false, "default": "", "help": "Optional path to SOUL.md file to install into the profile"},
+    {"name": "toolsets", "required": false, "default": "", "help": "Comma-separated CLI toolsets to enable (empty = zero tools for pure JSON synthesis)"},
+    {"name": "reasoning", "required": false, "default": "none", "help": "Default agent.reasoning_effort (none, low, medium, high)"},
+    {"name": "max-turns", "required": false, "default": "2", "help": "Default agent.max_turns"},
+    {"name": "force-model", "required": false, "default": "false", "help": "Set true to recreate Ollama alias model even if it already exists"}
+  ]
+}

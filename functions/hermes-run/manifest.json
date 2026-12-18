@@ -1,0 +1,16 @@
+{
+  "name": "hermes-run",
+  "folder": "hermes-run",
+  "description": "Reusable, receipt-audited Hermes Agent runner. Invokes `hermes -p <profile> chat --query-file - --oneshot -Q` with clean weekly/monthly/named/stateless session management, optional JSON extraction/validation, and full C-ZONE receipt telemetry.",
+  "entry": "run:main",
+  "params": [
+    {"name": "profile", "required": true, "help": "Target Hermes profile name (e.g., sanctum-editor, czoner, silver)"},
+    {"name": "prompt", "required": false, "default": "", "help": "Inline prompt string (alternative to --prompt-file)"},
+    {"name": "prompt-file", "required": false, "default": "", "help": "Path to prompt text file"},
+    {"name": "output", "required": false, "default": "", "help": "Optional output file path to save the response (or validated JSON)"},
+    {"name": "session-policy", "required": false, "default": "weekly", "help": "Session persistence policy: weekly, monthly, stateless, or custom"},
+    {"name": "session", "required": false, "default": "", "help": "Explicit session name (overrides --session-policy)"},
+    {"name": "expect-json", "required": false, "default": "false", "help": "Set true to extract and validate a JSON object from Hermes output"},
+    {"name": "timeout", "required": false, "default": "120", "help": "Execution timeout in seconds (default: 120)"}
+  ]
+}

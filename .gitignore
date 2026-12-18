@@ -3,6 +3,6 @@ __pycache__/
 .venv/
 venv/
 .env
+.serve.pid
 _receipts/
 out/
-.serve.pid

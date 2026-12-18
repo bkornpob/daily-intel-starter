@@ -13,6 +13,7 @@ set -euo pipefail
 #   ./setup.sh --serve    # Start local HTTP portal at http://localhost:8090
 #   ./setup.sh --schedule # Configure/update automatic run schedule (cron / Windows Task Scheduler)
 #   ./setup.sh --notify   # Configure run notifications (Desktop / Discord / Telegram / Email / ntfy)
+#   ./setup.sh --hermes   # Opt-in: provision local Hermes 64K profile + enable Top Signal banner
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
@@ -35,6 +36,7 @@ while [ "$#" -gt 0 ]; do
     --serve)   MODE="serve" ;;
     --schedule) MODE="schedule" ;;
     --notify)   MODE="notify" ;;
+    --hermes)   MODE="hermes" ;;
     --config)
       shift
       if [ -n "${1:-}" ]; then
@@ -54,7 +56,7 @@ while [ "$#" -gt 0 ]; do
       fi
       ;;
     -h|--help)
-      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule | --notify] [--config briefing.yaml] [--port 8090]"
+      echo "Usage: ./setup.sh [--quick | --ollama | --serve | --schedule | --notify | --hermes] [--config briefing.yaml] [--port 8090]"
       exit 0
       ;;
   esac
@@ -551,8 +553,81 @@ if [ "$MODE" = "schedule" ]; then
   configure_schedule
   exit 0
 fi
+configure_hermes() {
+  echo ""
+  echo "============================================================"
+  echo "  HERMES AGENT-STACK SETUP (Opt-In Local Power-Up)"
+  echo "============================================================"
+  echo "Provisions an isolated 'sanctum-editor' Hermes profile backed by"
+  echo "a local 64K-context Ollama alias model to generate the cross-day"
+  echo "'Top Signal & Multi-Day Arc' banner on your portal."
+  echo ""
+
+  if ! command -v hermes >/dev/null 2>&1; then
+    echo "[hermes] 'hermes' CLI not found in PATH."
+    echo "         Install Hermes Agent first, then re-run: ./setup.sh --hermes"
+    exit 1
+  fi
+  if ! command -v ollama >/dev/null 2>&1; then
+    echo "[hermes] 'ollama' CLI not found in PATH."
+    echo "         Install local Ollama first (./setup.sh --ollama), then re-run: ./setup.sh --hermes"
+    exit 1
+  fi
+
+  local def_model="qwen3.5:4b"
+  if [ -f .env ]; then
+    local env_m
+    env_m=$(grep '^MODEL=' .env 2>/dev/null | head -n 1 | cut -d= -f2- | tr -d '"' | tr -d "'" || true)
+    [ -n "$env_m" ] && [ "$env_m" != "none" ] && def_model="$env_m"
+  fi
+
+  printf "Base Ollama model for 64K alias [%s]: " "$def_model"
+  read -r chosen_model
+  chosen_model="${chosen_model:-$def_model}"
+
+  echo ""
+  echo "[hermes] Step 1/3: Provisioning isolated profile 'sanctum-editor' (num_ctx=65536)..."
+  ./czone hermes-profile-ensure     --profile sanctum-editor     --base-model "$chosen_model"     --num-ctx 65536     --soul prompts/intel-editor.soul.md
+
+  echo ""
+  echo "[hermes] Step 2/3: Enabling harness.editor_rollup in ${BRIEFING_CONFIG}..."
+  python3 - "$BRIEFING_CONFIG" <<'PYEOF'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+txt = p.read_text(encoding="utf-8") if p.is_file() else ""
+if "
+harness:
+" in txt:
+    import re
+    txt = re.sub(r"(?m)^(\s*mode:\s*).*$", r"hermes", txt)
+    txt = re.sub(r"(?m)^(\s*editor_rollup:\s*).*$", r"true", txt)
+else:
+    txt = txt.rstrip() + "
+
+harness:
+  mode: hermes
+  editor_rollup: true
+"
+p.write_text(txt, encoding="utf-8")
+PYEOF
+
+  echo ""
+  echo "[hermes] Step 3/3: Checking Hermes & Ollama readiness..."
+  ./czone hermes-status
+
+  echo ""
+  echo "[hermes] Done! Next ./run.sh will generate the cross-day Top Signal banner."
+  echo "         Test now : ./czone intel-editor-rollup --config ${BRIEFING_CONFIG}"
+  echo "         Disable  : set editor_rollup: false in ${BRIEFING_CONFIG}"
+}
+
 if [ "$MODE" = "notify" ]; then
   configure_notifications
+  exit 0
+fi
+if [ "$MODE" = "hermes" ]; then
+  configure_hermes
   exit 0
 fi
 
@@ -730,4 +805,5 @@ echo "[setup] Done! Useful commands:"
 echo "  ./run.sh              # Refresh your local briefing"
 echo "  ./setup.sh --serve    # Open portal at http://localhost:${PORT}"
 echo "  ./setup.sh --schedule # Set or change automatic run cadence"
+echo "  ./setup.sh --hermes   # Opt-in: enable Hermes 64K Top Signal rollup"
 echo "  ./setup.sh            # Re-run anytime to switch LLM mode/models"
