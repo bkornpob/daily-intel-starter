@@ -1,0 +1,48 @@
+name: Sync Starter Updates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull engine updates from daily-intel-starter
+        run: |
+          git remote add upstream https://github.com/bkornpob/daily-intel-starter.git 2>/dev/null || git remote set-url upstream https://github.com/bkornpob/daily-intel-starter.git
+          git fetch upstream main
+
+          # Safe engine paths only — never touches briefing.yaml, docs/index.html, docs/data/briefs.json, or .github/workflows/
+          git checkout upstream/main -- functions cchains cz_core prompts run.sh czone requirements.txt docs/SANCTUM_UPGRADE.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add functions cchains cz_core prompts run.sh czone requirements.txt docs/SANCTUM_UPGRADE.md
+
+          {
+            echo "## Sync Starter Updates Summary"
+            echo ""
+            if git diff --cached --quiet; then
+              echo "- **Engine files:** Already up to date (no changes)."
+            else
+              CHANGED=$(git diff --cached --name-only | wc -l | tr -d ' ')
+              git commit -m "[SYNC] Update engine from daily-intel-starter"
+              git push
+              echo "- **Engine files updated:** ${CHANGED} file(s) synced and pushed safely."
+              echo "- **Preserved untouched:** \`briefing.yaml\` and \`docs/data/briefs.json\`."
+            fi
+
+            if ! git diff --quiet HEAD upstream/main -- .github/workflows/daily-intel.yml; then
+              echo ""
+              echo "> **Note:** \`.github/workflows/daily-intel.yml\` also has upstream changes. GitHub blocks \`GITHUB_TOKEN\` from editing workflow files automatically — to update it, copy the raw file from [daily-intel.yml](https://github.com/bkornpob/daily-intel-starter/blob/main/.github/workflows/daily-intel.yml) and paste it into your repo's \`.github/workflows/daily-intel.yml\`."
+            else
+              echo "- **Workflow file (\`daily-intel.yml\`):** Already up to date."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
