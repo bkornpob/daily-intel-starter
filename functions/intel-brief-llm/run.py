@@ -93,8 +93,25 @@ def _call_ollama(ollama_url: str, model: str, item: dict, sysprompt: str, timeou
             ],
         }).encode("utf-8")
         req = urllib.request.Request(endpoint, data=payload, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            res = json.loads(resp.read().decode("utf-8", errors="replace"))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                res = json.loads(resp.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                fallback_payload = json.dumps({
+                    "model": model,
+                    "temperature": 0,
+                    "max_tokens": 900,
+                    "messages": [
+                        {"role": "system", "content": sysprompt},
+                        {"role": "user", "content": user_block + "\nReturn ONLY valid JSON."},
+                    ],
+                }).encode("utf-8")
+                req2 = urllib.request.Request(endpoint, data=fallback_payload, headers=headers)
+                with urllib.request.urlopen(req2, timeout=timeout) as resp:
+                    res = json.loads(resp.read().decode("utf-8", errors="replace"))
+            else:
+                raise
         content = ((res.get("choices") or [{}])[0].get("message") or {}).get("content", "")
         parsed = _extract_json(content)
         usage = res.get("usage") or {}
@@ -198,15 +215,16 @@ def main(args, ctx):
             if not tags:
                 tags = [item.get("category", "tech")]
             llm_ok += 1
-        except urllib.error.HTTPError as exc:
-            err_body = ""
-            try:
-                err_body = exc.read(160).decode("utf-8", errors="replace").replace("\n", " ")
-            except Exception:
-                pass
-            mode = f"fallback:HTTP{exc.code}:{err_body[:120]}"
         except Exception as exc:
-            mode = f"fallback:{type(exc).__name__}:{str(exc)[:100]}"
+            if isinstance(exc, urllib.error.HTTPError):
+                err_body = ""
+                try:
+                    err_body = exc.read(160).decode("utf-8", errors="replace").replace("\n", " ")
+                except Exception:
+                    pass
+                mode = f"fallback:HTTP{exc.code}:{err_body[:120]}"
+            else:
+                mode = f"fallback:{type(exc).__name__}:{str(exc)[:100]}"
             fb = _fallback_card(item)
             title = fb["title"]
             tldr = fb["tldr"]

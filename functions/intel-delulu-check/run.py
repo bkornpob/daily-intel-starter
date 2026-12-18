@@ -15,6 +15,7 @@ import json
 import os
 import time
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -107,8 +108,25 @@ def _judge_item(ollama_url: str, model: str, source_text: str, entry: dict, judg
             ],
         }).encode("utf-8")
         req = urllib.request.Request(endpoint, data=payload, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            res = json.loads(resp.read().decode("utf-8", errors="replace"))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                res = json.loads(resp.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                fallback_payload = json.dumps({
+                    "model": model,
+                    "temperature": 0,
+                    "max_tokens": 200,
+                    "messages": [
+                        {"role": "system", "content": judge_sysprompt},
+                        {"role": "user", "content": user_block + "\nReturn ONLY valid JSON."},
+                    ],
+                }).encode("utf-8")
+                req2 = urllib.request.Request(endpoint, data=fallback_payload, headers=headers)
+                with urllib.request.urlopen(req2, timeout=timeout) as resp:
+                    res = json.loads(resp.read().decode("utf-8", errors="replace"))
+            else:
+                raise
         content = ((res.get("choices") or [{}])[0].get("message") or {}).get("content", "")
         parsed = _extract_json(content)
         dur = round((time.monotonic() - t0) * 1000)
