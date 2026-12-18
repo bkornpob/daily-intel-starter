@@ -150,6 +150,16 @@ def main(args, ctx):
                 seen_topic_ids.add(tid)
     topics = merged_topics
 
+    rollup_path = Path(str(getattr(args, "rollup", "out/intel/rollup-latest.json") or "").strip())
+    rollup_doc = None
+    if str(rollup_path) not in ("", ".") and rollup_path.is_file():
+        try:
+            cand = json.loads(rollup_path.read_text(encoding="utf-8"))
+            if isinstance(cand, dict) and (cand.get("top_signal") or {}).get("headline"):
+                rollup_doc = cand
+        except Exception:
+            rollup_doc = None
+
     master_doc = {
         "schema_version": "1.1",
         "portal_title": portal_title,
@@ -158,6 +168,7 @@ def main(args, ctx):
         "last_model": last_model,
         "topics": topics,
         "total_entries": len(merged),
+        "rollup": rollup_doc,
         "entries": merged,
     }
 

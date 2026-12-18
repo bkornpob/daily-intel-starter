@@ -39,6 +39,12 @@
       "required": false,
       "default": "300",
       "help": "Maximum historical entries retained in docs/data/briefs.json"
+    },
+    {
+      "name": "rollup",
+      "required": false,
+      "default": "out/intel/rollup-latest.json",
+      "help": "Optional path to rollup-latest.json from intel-editor-rollup (silently omitted if absent)"
     }
   ]
 }

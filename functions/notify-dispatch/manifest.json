@@ -1,0 +1,16 @@
+{
+  "name": "notify-dispatch",
+  "folder": "notify-dispatch",
+  "description": "Reusable zero-dependency 5-channel C-ZONE notification dispatcher (Desktop Toast, Discord, Telegram, Email SMTP, Webhook/ntfy.sh). Reads NOTIFY_* variables from --env-file or process environment and emits receipted per-channel delivery telemetry with secrets masked.",
+  "entry": "run:main",
+  "params": [
+    {"name": "title", "required": false, "default": "C-ZONE Notification", "help": "Notification title / subject line"},
+    {"name": "message", "required": false, "default": "", "help": "Full notification body text"},
+    {"name": "short", "required": false, "default": "", "help": "Optional compact 1-line summary for Desktop Toast"},
+    {"name": "status", "required": false, "default": "ok", "help": "Status tag: ok, warn, failed, info, or test"},
+    {"name": "url", "required": false, "default": "", "help": "Optional URL attached to the notification"},
+    {"name": "channels", "required": false, "default": "all", "help": "Target channels: all or comma-separated subset (desktop,discord,telegram,email,webhook)"},
+    {"name": "env-file", "required": false, "default": "~/.config/czone/notify.env", "help": "Optional dotenv file with NOTIFY_* channel settings"},
+    {"name": "dry-run", "required": false, "default": "false", "help": "Set true to verify enabled channels without transmitting"}
+  ]
+}
