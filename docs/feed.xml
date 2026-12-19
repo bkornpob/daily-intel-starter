@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Fri, 18 Dec 2026 20:53:58 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 19:59:58 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>MIT + NO CLAUDE License (MITNC-1.0)</title>
+      <link>https://github.com/the-shop/mitnc</link>
+      <guid isPermaLink="false">INT-20261219-DA8A37</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (1069 points, 287 comments): MIT + NO CLAUDE License (MITNC-1.0)
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Prompt Injection &amp; Red Teaming — Attack and Defense (2026)</title>
+      <link>https://myengineeringpath.dev/genai-engineer/prompt-injection</link>
+      <guid isPermaLink="false">INT-20261219-CD6606</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Mar 20, 2026 · Prompt injection is the #1 security vulnerability in LLM applications according to the OWASP Top 10 for LLM Applications. This guide covers how injection attacks wor
+
+Key takeaways:
+- Source: myengineeringpath.dev</description>
+    </item>
+    <item>
+      <title>Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks</title>
+      <link>https://www.manifold.security/blog/chicane-open-source-web-decoy</link>
+      <guid isPermaLink="false">INT-20261219-C12DE9</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (31 points, 1 comments): Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks
+
+Key takeaways:
+- Source: manifold.security</description>
+    </item>
+    <item>
+      <title>License plate cameras appear to violate Pennsylvania law against surveillance</title>
+      <link>https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance</link>
+      <guid isPermaLink="false">INT-20261219-8EADA7</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (18 points, 0 comments): License plate cameras appear to violate Pennsylvania law against surveillance
+
+Key takeaways:
+- Source: mcall.com</description>
+    </item>
+    <item>
+      <title>lymvista/DeskDive (3918 stars, Rust) — Open-source ~17 MB Rust alternative to OpenAI</title>
+      <link>https://github.com/lymvista/DeskDive</link>
+      <guid isPermaLink="false">INT-20261219-500F6A</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows &amp; macOS. &lt;6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Awesome AI Agent Frameworks - GitHub</title>
+      <link>https://github.com/axioma-ai-labs/awesome-ai-agent-frameworks</link>
+      <guid isPermaLink="false">INT-20261219-3B5E71</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Nov 29, 2026 · This repository lists AI agent frameworks we've battle-tested or reviewed while building production systems for 40+ clients. The list is sorted by our preference.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>1Password to stop using Linux devices after fake job interview led to breach</title>
+      <link>https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662</link>
+      <guid isPermaLink="false">INT-20261219-2134EE</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (95 points, 88 comments): 1Password to stop using Linux devices after fake job interview led to breach
+
+Key takeaways:
+- Source: theregister.com</description>
+    </item>
+    <item>
+      <title>51bodila/all-uncensored-ai (8123 stars, Python) — Your own uncensored AI on your comp</title>
+      <link>https://github.com/51bodila/all-uncensored-ai</link>
+      <guid isPermaLink="false">INT-20261219-1455D0</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
     <item>
       <title>Gemini Helium</title>
       <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium</link>
