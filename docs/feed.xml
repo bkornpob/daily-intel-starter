@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Sat, 19 Dec 2026 19:59:58 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 20:23:13 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>GitHub - simonw/llm: Access large language models from the ...</title>
+      <link>https://github.com/simonw/llm</link>
+      <guid isPermaLink="false">INT-20261220-E7C647</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>A CLI tool and Python library for interacting with OpenAI, Anthropic’s Claude, Google’s Gemini, Qwen, Gemma, Kimi, DeepSeek, Mistral, and dozens of other Large Language Models, bot
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>LLM01:2026 Prompt Injection - OWASP Gen AI Security Project</title>
+      <link>https://genai.owasp.org/llm2026/llm012026-prompt-injection</link>
+      <guid isPermaLink="false">INT-20261220-D64DED</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>LLM01:2026 Prompt Injection A prompt-injection vulnerability occurs when input to a large language model (LLM), whether direct user input, retrieved content, tool output, image, au
+
+Key takeaways:
+- Source: genai.owasp.org</description>
+    </item>
+    <item>
+      <title>I Got a Live Feed of Everyone's Gemini Chat Titles</title>
+      <link>https://paul.koeck.dev/writeups/gemini-chat-titles</link>
+      <guid isPermaLink="false">INT-20261220-CFE41E</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (24 points, 3 comments): I Got a Live Feed of Everyone's Gemini Chat Titles
+
+Key takeaways:
+- Source: paul.koeck.dev</description>
+    </item>
+    <item>
+      <title>doorlessai/explainer-video (4341 stars, HTML) — Recreate the visual styles of 100+ vi</title>
+      <link>https://github.com/doorlessai/explainer-video</link>
+      <guid isPermaLink="false">INT-20261220-C71624</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Recreate the visual styles of 100+ viral YouTube 3D &amp; animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown &amp; more) in pure Three.js &amp; Canvas code — $0 AI video cost. Skill for Cl
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Negotiation-Based Attacks on Language Model Agents</title>
+      <link>http://arxiv.org/abs/2612.29325v1</link>
+      <guid isPermaLink="false">INT-20261220-B2CC04</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a pie
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>sai2fast/zword (4404 stars, Rust) — The reverse engineering engine built for AI agent</title>
+      <link>https://github.com/sai2fast/zword</link>
+      <guid isPermaLink="false">INT-20261220-AE2B90</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Entropy-Weighted Window Coverage for Auditing Language Model Watermarks</title>
+      <link>http://arxiv.org/abs/2612.29372v1</link>
+      <guid isPermaLink="false">INT-20261220-79DEAD</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Luxir: Open-source, Full-text, vector and faceted search with analytics engine</title>
+      <link>https://luxir.org/</link>
+      <guid isPermaLink="false">INT-20261220-108560</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (37 points, 5 comments): Luxir: Open-source, Full-text, vector and faceted search with analytics engine
+
+Key takeaways:
+- Source: luxir.org</description>
+    </item>
     <item>
       <title>MIT + NO CLAUDE License (MITNC-1.0)</title>
       <link>https://github.com/the-shop/mitnc</link>

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-19 19:59 UTC",
+  "updated_at": "2026-12-20 20:23 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 15,
+  "total_entries": 23,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,238 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261220-E7C647",
+      "date": "2026-12-20",
+      "category": "trending",
+      "title": "GitHub - simonw/llm: Access large language models from the ...",
+      "tldr": "A CLI tool and Python library for interacting with OpenAI, Anthropic’s Claude, Google’s Gemini, Qwen, Gemma, Kimi, DeepSeek, Mistral, and dozens of other Large Language Models, bot",
+      "brief": "A CLI tool and Python library for interacting with OpenAI, Anthropic’s Claude, Google’s Gemini, Qwen, Gemma, Kimi, DeepSeek, Mistral, and dozens of other Large Language Models, both via remote APIs and with models that can be installed and run on your own machine. Watch Language models on the command-line on YouTube for a demo or read the accompanying detailed notes. With LLM you can: Run ...",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "GitHub - simonw/llm: Access large language models from the .... A CLI tool and Python library for interacting with OpenAI, Anthropic’s Claude, Google’s Gemini, Qwen, Gemma, Kimi, DeepSeek, Mistral, and dozens of other Large Language Models, both via remote APIs and with models that can be installed and run on your own machine. Watch Language models on the command-line on YouTube for a demo or read the accompanying detailed notes. With LLM you can: Run ...",
+      "script_words": 76,
+      "url": "https://github.com/simonw/llm",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-D64DED",
+      "date": "2026-12-20",
+      "category": "redteam",
+      "title": "LLM01:2026 Prompt Injection - OWASP Gen AI Security Project",
+      "tldr": "LLM01:2026 Prompt Injection A prompt-injection vulnerability occurs when input to a large language model (LLM), whether direct user input, retrieved content, tool output, image, au",
+      "brief": "LLM01:2026 Prompt Injection A prompt-injection vulnerability occurs when input to a large language model (LLM), whether direct user input, retrieved content, tool output, image, audio, or video content, intermediate reasoning, or persistent memory, alters the model’s behavior in ways the application developer did not intend.",
+      "takeaways": [
+        "Source: genai.owasp.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "LLM01:2026 Prompt Injection - OWASP Gen AI Security Project. LLM01:2026 Prompt Injection A prompt-injection vulnerability occurs when input to a large language model (LLM), whether direct user input, retrieved content, tool output, image, audio, or video content, intermediate reasoning, or persistent memory, alters the model’s behavior in ways the application developer did not intend.",
+      "script_words": 54,
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection",
+      "domain": "genai.owasp.org",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-CFE41E",
+      "date": "2026-12-20",
+      "category": "tech",
+      "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "tldr": "Hacker News top story (24 points, 3 comments): I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "brief": "Hacker News top story (24 points, 3 comments): I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "takeaways": [
+        "Source: paul.koeck.dev"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "I Got a Live Feed of Everyone's Gemini Chat Titles. Hacker News top story (24 points, 3 comments): I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "script_words": 28,
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "domain": "paul.koeck.dev",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-C71624",
+      "date": "2026-12-20",
+      "category": "trending",
+      "title": "doorlessai/explainer-video (4341 stars, HTML) — Recreate the visual styles of 100+ vi",
+      "tldr": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Cl",
+      "brief": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "doorlessai/explainer-video (4341 stars, HTML) — Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in. Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+      "script_words": 61,
+      "url": "https://github.com/doorlessai/explainer-video",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 2017,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-B2CC04",
+      "date": "2026-12-20",
+      "category": "redteam",
+      "title": "Negotiation-Based Attacks on Language Model Agents",
+      "tldr": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a pie",
+      "brief": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a leg",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Negotiation-Based Attacks on Language Model Agents. LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a leg",
+      "script_words": 102,
+      "url": "http://arxiv.org/abs/2612.29325v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2934,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-AE2B90",
+      "date": "2026-12-20",
+      "category": "trending",
+      "title": "sai2fast/zword (4404 stars, Rust) — The reverse engineering engine built for AI agent",
+      "tldr": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "brief": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "sai2fast/zword (4404 stars, Rust) — The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the o. The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "script_words": 46,
+      "url": "https://github.com/sai2fast/zword",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-79DEAD",
+      "date": "2026-12-20",
+      "category": "redteam",
+      "title": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks",
+      "tldr": "A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose",
+      "brief": "A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yields a $p$-value below $α$. Entropy-calibrated schemes such as OpenAI's textGrain scale their watermark target with next-token uncertainty (entropy) while preserving the key-averaged distribution. Black-box robustness auditing asks whether replacing a bounded budget of words, without the generator, its tokenizer, the key, or detector queries, leaves a passage undetected ($p \\ge α$) while seeking to",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks. A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yields a $p$-value below $α$. Entropy-calibrated schemes such as OpenAI's textGrain scale their watermark target with next-token uncertainty (entropy) while preserving the key-averaged distribution. Black-box robustness auditing asks whether replacing a bounded budget of words, without the generator, its tokenizer, the key, or detector queries, leaves a passage undetected ($p \\ge α$) while seeking to",
+      "script_words": 93,
+      "url": "http://arxiv.org/abs/2612.29372v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2895,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261220-108560",
+      "date": "2026-12-20",
+      "category": "tech",
+      "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "tldr": "Hacker News top story (37 points, 5 comments): Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "brief": "Hacker News top story (37 points, 5 comments): Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "takeaways": [
+        "Source: luxir.org"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine. Hacker News top story (37 points, 5 comments): Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "script_words": 28,
+      "url": "https://luxir.org/",
+      "domain": "luxir.org",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261219-DA8A37",
       "date": "2026-12-19",
