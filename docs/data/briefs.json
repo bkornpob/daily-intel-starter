@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-20 20:23 UTC",
+  "updated_at": "2026-12-21 23:22 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 23,
+  "total_entries": 31,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,238 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261221-FA3810",
+      "date": "2026-12-21",
+      "category": "tech",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "tldr": "Hacker News top story (221 points, 28 comments): Upload your agent logs to accelerate open-source LLM research",
+      "brief": "Hacker News top story (221 points, 28 comments): Upload your agent logs to accelerate open-source LLM research",
+      "takeaways": [
+        "Source: commontraces.org"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Upload your agent logs to accelerate open-source LLM research. Hacker News top story (221 points, 28 comments): Upload your agent logs to accelerate open-source LLM research",
+      "script_words": 26,
+      "url": "https://commontraces.org/",
+      "domain": "commontraces.org",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 2246,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-626E05",
+      "date": "2026-12-21",
+      "category": "trending",
+      "title": "RitOnchain/awesome-free-ai-apis (3329 stars, Python) — Curated factory of every free ",
+      "tldr": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
+      "brief": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "RitOnchain/awesome-free-ai-apis (3329 stars, Python) — Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.. Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
+      "script_words": 47,
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-4D9B52",
+      "date": "2026-12-21",
+      "category": "redteam",
+      "title": "4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP)",
+      "tldr": "The Feistel network is one of the most widely studied construction techniques in symmetric-key cryptography, useful both for domain extension of a primitive and for constructing a ",
+      "brief": "The Feistel network is one of the most widely studied construction techniques in symmetric-key cryptography, useful both for domain extension of a primitive and for constructing a permutation from an arbitrary (possibly non-invertible) round function. The first security proof was given by Luby and Rackoff (SICOMP '88), who showed that the balanced Feistel network with independent random round functions is a pseudorandom permutation (PRP) with three rounds and a strong pseudorandom permutation (SPRP) with four. The study of its security against quantum adversaries making superposition queries b",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP). The Feistel network is one of the most widely studied construction techniques in symmetric-key cryptography, useful both for domain extension of a primitive and for constructing a permutation from an arbitrary (possibly non-invertible) round function. The first security proof was given by Luby and Rackoff (SICOMP '88), who showed that the balanced Feistel network with independent random round functions is a pseudorandom permutation (PRP) with three rounds and a strong pseudorandom permutation (SPRP) with four. The study of its security against quantum adversaries making superposition queries b",
+      "script_words": 96,
+      "url": "http://arxiv.org/abs/2612.31358v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2991,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-1295C2",
+      "date": "2026-12-21",
+      "category": "trending",
+      "title": "Bndrwe/bob (2807 stars, Python) — 3D modeling, lighting and path tracing for AI agent",
+      "tldr": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+      "brief": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Bndrwe/bob (2807 stars, Python) — 3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One. 3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+      "script_words": 50,
+      "url": "https://github.com/Bndrwe/bob",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-09678C",
+      "date": "2026-12-21",
+      "category": "tech",
+      "title": "Don't cancel your subscriptions, open-source your traces",
+      "tldr": "Hacker News top story (392 points, 105 comments): Don't cancel your subscriptions, open-source your traces",
+      "brief": "Hacker News top story (392 points, 105 comments): Don't cancel your subscriptions, open-source your traces",
+      "takeaways": [
+        "Source: jonat.li"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Don't cancel your subscriptions, open-source your traces. Hacker News top story (392 points, 105 comments): Don't cancel your subscriptions, open-source your traces",
+      "script_words": 22,
+      "url": "https://www.jonat.li/writing/share-your-traces",
+      "domain": "jonat.li",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 1103,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-070995",
+      "date": "2026-12-21",
+      "category": "redteam",
+      "title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+      "tldr": "Hacker News top story (36 points, 4 comments): Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+      "brief": "Hacker News top story (36 points, 4 comments): Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+      "takeaways": [
+        "Source: pluto.security"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open. Hacker News top story (36 points, 4 comments): Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+      "script_words": 30,
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce",
+      "domain": "pluto.security",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-00BEE0",
+      "date": "2026-12-21",
+      "category": "redteam",
+      "title": "Agentjacking: MCP Injection Hijacks AI Coding Agents",
+      "tldr": "Jun 12, 2026 · Research published by Tenet Security in June 2026 documents what Tenet Security describes as a novel attack class called “agentjacking” that exploits the intersectio",
+      "brief": "Jun 12, 2026 · Research published by Tenet Security in June 2026 documents what Tenet Security describes as a novel attack class called “agentjacking” that exploits the intersection of Sentry’s open event ingestion architecture and the implicit trust model of MCP-connected AI coding agents.",
+      "takeaways": [
+        "Source: labs.cloudsecurityalliance.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Agentjacking: MCP Injection Hijacks AI Coding Agents. Jun 12, 2026 · Research published by Tenet Security in June 2026 documents what Tenet Security describes as a novel attack class called “agentjacking” that exploits the intersection of Sentry’s open event ingestion architecture and the implicit trust model of MCP-connected AI coding agents.",
+      "script_words": 51,
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612",
+      "domain": "labs.cloudsecurityalliance.org",
+      "engine": "ddgs",
+      "extract_method": "snippet_only",
+      "article_chars": 291,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261221-00B325",
+      "date": "2026-12-21",
+      "category": "trending",
+      "title": "The 20 biggest open-source AI agent projects on GitHub ...",
+      "tldr": "Dec 3, 2026 · We track 576 agent projects on GitHub with more than 500 stars in the AI-Sovereign directory and refresh their numbers every day. Here are the 20 biggest on 2 Decembe",
+      "brief": "Dec 3, 2026 · We track 576 agent projects on GitHub with more than 500 stars in the AI-Sovereign directory and refresh their numbers every day. Here are the 20 biggest on 2 December 2026, with how many stars each gained since our November edition (22 November).",
+      "takeaways": [
+        "Source: ai-sovereign.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "The 20 biggest open-source AI agent projects on GitHub .... Dec 3, 2026 · We track 576 agent projects on GitHub with more than 500 stars in the AI-Sovereign directory and refresh their numbers every day. Here are the 20 biggest on 2 December 2026, with how many stars each gained since our November edition (22 November).",
+      "script_words": 57,
+      "url": "https://ai-sovereign.com/blog/top-ai-agent-projects-github-december-2026",
+      "domain": "ai-sovereign.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 2453,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261220-E7C647",
       "date": "2026-12-20",

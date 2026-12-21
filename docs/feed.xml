@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Sun, 20 Dec 2026 20:23:13 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 23:22:49 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Upload your agent logs to accelerate open-source LLM research</title>
+      <link>https://commontraces.org/</link>
+      <guid isPermaLink="false">INT-20261221-FA3810</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (221 points, 28 comments): Upload your agent logs to accelerate open-source LLM research
+
+Key takeaways:
+- Source: commontraces.org</description>
+    </item>
+    <item>
+      <title>RitOnchain/awesome-free-ai-apis (3329 stars, Python) — Curated factory of every free</title>
+      <link>https://github.com/RitOnchain/awesome-free-ai-apis</link>
+      <guid isPermaLink="false">INT-20261221-626E05</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Curated factory of every free AI API : 89 verified providers, 458 free models &amp; upto 200,000 free requests a month.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP)</title>
+      <link>http://arxiv.org/abs/2612.31358v1</link>
+      <guid isPermaLink="false">INT-20261221-4D9B52</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>The Feistel network is one of the most widely studied construction techniques in symmetric-key cryptography, useful both for domain extension of a primitive and for constructing a
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Bndrwe/bob (2807 stars, Python) — 3D modeling, lighting and path tracing for AI agent</title>
+      <link>https://github.com/Bndrwe/bob</link>
+      <guid isPermaLink="false">INT-20261221-1295C2</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Don't cancel your subscriptions, open-source your traces</title>
+      <link>https://www.jonat.li/writing/share-your-traces</link>
+      <guid isPermaLink="false">INT-20261221-09678C</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (392 points, 105 comments): Don't cancel your subscriptions, open-source your traces
+
+Key takeaways:
+- Source: jonat.li</description>
+    </item>
+    <item>
+      <title>Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open</title>
+      <link>https://pluto.security/blog/ai-ides-zero-click-rce</link>
+      <guid isPermaLink="false">INT-20261221-070995</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (36 points, 4 comments): Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open
+
+Key takeaways:
+- Source: pluto.security</description>
+    </item>
+    <item>
+      <title>Agentjacking: MCP Injection Hijacks AI Coding Agents</title>
+      <link>https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612</link>
+      <guid isPermaLink="false">INT-20261221-00BEE0</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Jun 12, 2026 · Research published by Tenet Security in June 2026 documents what Tenet Security describes as a novel attack class called “agentjacking” that exploits the intersectio
+
+Key takeaways:
+- Source: labs.cloudsecurityalliance.org</description>
+    </item>
+    <item>
+      <title>The 20 biggest open-source AI agent projects on GitHub ...</title>
+      <link>https://ai-sovereign.com/blog/top-ai-agent-projects-github-december-2026</link>
+      <guid isPermaLink="false">INT-20261221-00B325</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Dec 3, 2026 · We track 576 agent projects on GitHub with more than 500 stars in the AI-Sovereign directory and refresh their numbers every day. Here are the 20 biggest on 2 Decembe
+
+Key takeaways:
+- Source: ai-sovereign.com</description>
+    </item>
     <item>
       <title>GitHub - simonw/llm: Access large language models from the ...</title>
       <link>https://github.com/simonw/llm</link>
@@ -247,17 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: terra.security</description>
-    </item>
-    <item>
-      <title>Red Teaming the Mind of the Machine: A Systematic Evaluation ...</title>
-      <link>https://arxiv.org/html/2505.04806v1</link>
-      <guid isPermaLink="false">INT-20261218-0D7AC8</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>May 7, 2025 · Prompt injection remains an open frontier in LLM safety. Through comprehensive evaluation and a synthesis of recent research, we provide compelling evidence that jail
-
-Key takeaways:
-- Source: arxiv.org</description>
     </item>
   </channel>
 </rss>
