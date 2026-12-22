@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Mon, 21 Dec 2026 23:22:49 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:44:09 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Blood – Programming Language</title>
+      <link>https://github.com/anomalyco/blood</link>
+      <guid isPermaLink="false">INT-20261222-F18B22</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (124 points, 41 comments): Blood – Programming Language
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>OpenWrt 25.12.7 fixes critical vulnerability</title>
+      <link>https://lwn.net/Articles/1115634</link>
+      <guid isPermaLink="false">INT-20261222-DEA247</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (140 points, 73 comments): OpenWrt 25.12.7 fixes critical vulnerability
+
+Key takeaways:
+- Source: lwn.net</description>
+    </item>
+    <item>
+      <title>Claude won't finish an XSS audit on my own website without “Defense Access”</title>
+      <link>https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27</link>
+      <guid isPermaLink="false">INT-20261222-C29F4B</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (1648 points, 499 comments): Claude won't finish an XSS audit on my own website without “Defense Access”
+
+Key takeaways:
+- Source: comentr.com</description>
+    </item>
+    <item>
+      <title>future-agi/omega (2824 stars, TypeScript) — Next-generation open-source framework for</title>
+      <link>https://github.com/future-agi/omega</link>
+      <guid isPermaLink="false">INT-20261222-A99104</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>OpenRouter Introduces "Verified ZDR"</title>
+      <link>https://openrouter.ai/blog/announcements/verified-zdr</link>
+      <guid isPermaLink="false">INT-20261222-7DE1D1</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (131 points, 45 comments): OpenRouter Introduces "Verified ZDR"
+
+Key takeaways:
+- Source: openrouter.ai</description>
+    </item>
+    <item>
+      <title>[2603.13026] PISmith: Reinforcement Learning-based Red ...LLM Red Teaming: AI Securit</title>
+      <link>https://arxiv.org/abs/2603.13026</link>
+      <guid isPermaLink="false">INT-20261222-632FB2</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Mar 13, 2026 · Prompt injection poses serious security risks to real-world LLM applications, particularly autonomous agents. Although many defenses have been proposed, their robust
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Mistral Discovery: Frontier AI in the hands of scientists</title>
+      <link>https://mistral.ai/news/mistral-discovery</link>
+      <guid isPermaLink="false">INT-20261222-2A519E</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (1071 points, 219 comments): Mistral Discovery: Frontier AI in the hands of scientists
+
+Key takeaways:
+- Source: mistral.ai</description>
+    </item>
+    <item>
+      <title>LLM Releases — the model release tracker</title>
+      <link>https://www.llm-releases.com/</link>
+      <guid isPermaLink="false">INT-20261222-00CA2E</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>21 hours ago · Large language model releases, sourced and tracked over time. Frontier and open-weight. Filter by access, license, size, modality, and country of origin. Each entry
+
+Key takeaways:
+- Source: llm-releases.com</description>
+    </item>
     <item>
       <title>Upload your agent logs to accelerate open-source LLM research</title>
       <link>https://commontraces.org/</link>
@@ -247,94 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: github.com</description>
-    </item>
-    <item>
-      <title>1Password to stop using Linux devices after fake job interview led to breach</title>
-      <link>https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662</link>
-      <guid isPermaLink="false">INT-20261219-2134EE</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (95 points, 88 comments): 1Password to stop using Linux devices after fake job interview led to breach
-
-Key takeaways:
-- Source: theregister.com</description>
-    </item>
-    <item>
-      <title>51bodila/all-uncensored-ai (8123 stars, Python) — Your own uncensored AI on your comp</title>
-      <link>https://github.com/51bodila/all-uncensored-ai</link>
-      <guid isPermaLink="false">INT-20261219-1455D0</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Gemini Helium</title>
-      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium</link>
-      <guid isPermaLink="false">INT-20261218-BBC9F7</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (449 points, 386 comments): Gemini Helium
-
-Key takeaways:
-- Source: blog.google</description>
-    </item>
-    <item>
-      <title>GPT‑Live‑1.2 with full-duplex video</title>
-      <link>https://openai.com/index/introducing-gpt-live-1-2</link>
-      <guid isPermaLink="false">INT-20261218-59A3BC</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (319 points, 144 comments): GPT‑Live‑1.2 with full-duplex video
-
-Key takeaways:
-- Source: openai.com</description>
-    </item>
-    <item>
-      <title>walidboulanouar/freefall (30204 stars, Python) — The #1 open-source alternative to Op</title>
-      <link>https://github.com/walidboulanouar/freefall</link>
-      <guid isPermaLink="false">INT-20261218-44160F</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Awesome List of AI Agents - GitHub</title>
-      <link>https://github.com/slavakurilyak/awesome-ai-agents</link>
-      <guid isPermaLink="false">INT-20261218-2C71B9</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>3 days ago · An open-source semantic search runtime for conversational AI agents, combining vector and keyword retrieval, built-in embeddings, metadata filters, and browser WebAsse
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>HKUDS/Game-Anything (8372 stars, JavaScript) — Game-Anything: Play Games. Learn Anyth</title>
-      <link>https://github.com/HKUDS/Game-Anything</link>
-      <guid isPermaLink="false">INT-20261218-2958D9</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Game-Anything: Play Games. Learn Anything
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>1Password autofill leaked name, email and partial card numbers</title>
-      <link>https://www.terra.security/blog/1leak-1password-autofill-leak</link>
-      <guid isPermaLink="false">INT-20261218-293E9C</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (564 points, 275 comments): 1Password autofill leaked name, email and partial card numbers
-
-Key takeaways:
-- Source: terra.security</description>
     </item>
   </channel>
 </rss>
