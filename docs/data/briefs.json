@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-22 21:44 UTC",
+  "updated_at": "2026-12-23 21:42 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 39,
+  "total_entries": 45,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,180 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261223-C87195",
+      "date": "2026-12-23",
+      "category": "trending",
+      "title": "Show HN: Counting tree rotations without rotating the tree",
+      "tldr": "Hacker News top story (43 points, 2 comments): Show HN: Counting tree rotations without rotating the tree",
+      "brief": "Hacker News top story (43 points, 2 comments): Show HN: Counting tree rotations without rotating the tree",
+      "takeaways": [
+        "Source: enesunal.github.io"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Show HN: Counting tree rotations without rotating the tree. Hacker News top story (43 points, 2 comments): Show HN: Counting tree rotations without rotating the tree",
+      "script_words": 26,
+      "url": "https://enesunal.github.io/19states",
+      "domain": "enesunal.github.io",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261223-AF2E24",
+      "date": "2026-12-23",
+      "category": "redteam",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "tldr": "Hacker News top story (55 points, 28 comments): Firecracker vs. GVisor for AI Agent Sandboxes",
+      "brief": "Hacker News top story (55 points, 28 comments): Firecracker vs. GVisor for AI Agent Sandboxes",
+      "takeaways": [
+        "Source: e2b.dev"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Firecracker vs. GVisor for AI Agent Sandboxes. Hacker News top story (55 points, 28 comments): Firecracker vs. GVisor for AI Agent Sandboxes",
+      "script_words": 22,
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "domain": "e2b.dev",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261223-813C89",
+      "date": "2026-12-23",
+      "category": "tech",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "tldr": "Hacker News top story (235 points, 96 comments): Beating optimized CUDA with ordinary Rust",
+      "brief": "Hacker News top story (235 points, 96 comments): Beating optimized CUDA with ordinary Rust",
+      "takeaways": [
+        "Source: vectorware.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Beating optimized CUDA with ordinary Rust. Hacker News top story (235 points, 96 comments): Beating optimized CUDA with ordinary Rust",
+      "script_words": 20,
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust",
+      "domain": "vectorware.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261223-7C8748",
+      "date": "2026-12-23",
+      "category": "tech",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "tldr": "Hacker News top story (240 points, 115 comments): Show HN: Tracking HN sentiment on AI labs and their models",
+      "brief": "Hacker News top story (240 points, 115 comments): Show HN: Tracking HN sentiment on AI labs and their models",
+      "takeaways": [
+        "Source: adriankrebs.ch"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Show HN: Tracking HN sentiment on AI labs and their models. Hacker News top story (240 points, 115 comments): Show HN: Tracking HN sentiment on AI labs and their models",
+      "script_words": 30,
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment",
+      "domain": "adriankrebs.ch",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 2699,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261223-5F074B",
+      "date": "2026-12-23",
+      "category": "redteam",
+      "title": "Fast Quantum Algorithms for Collision Finding Require Exponential Memory",
+      "tldr": "We prove that any quantum algorithm making \\(T\\) queries to a uniformly random function \\(H:[N]\\to[N]\\) and using \\(S\\) qubits of workspace finds a collision with probability at mo",
+      "brief": "We prove that any quantum algorithm making \\(T\\) queries to a uniformly random function \\(H:[N]\\to[N]\\) and using \\(S\\) qubits of workspace finds a collision with probability at most \\(O(T^{5/2}S/N)\\). From a standard reduction, this also gives a quantum time-space lower bound of \\(T^{5/2}S=Ω(M^2)\\) for solving element distinctness with constant probability on functions $f:[M]\\rightarrow[M^2]$. Our work gives the first improvements in the space-bounded setting over the query-only lower bounds of $T=Ω(N^{1/3})$ and $T=Ω(M^{2/3})$, respectively, and the first time-space lower bounds against gene",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Fast Quantum Algorithms for Collision Finding Require Exponential Memory. We prove that any quantum algorithm making \\(T\\) queries to a uniformly random function \\(H:[N]\\to[N]\\) and using \\(S\\) qubits of workspace finds a collision with probability at most \\(O(T^{5/2}S/N)\\). From a standard reduction, this also gives a quantum time-space lower bound of \\(T^{5/2}S=Ω(M^2)\\) for solving element distinctness with constant probability on functions $f:[M]\\rightarrow[M^2]$. Our work gives the first improvements in the space-bounded setting over the query-only lower bounds of $T=Ω(N^{1/3})$ and $T=Ω(M^{2/3})$, respectively, and the first time-space lower bounds against gene",
+      "script_words": 90,
+      "url": "http://arxiv.org/abs/2612.37740v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 1717,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261223-5C3B44",
+      "date": "2026-12-23",
+      "category": "trending",
+      "title": "Undocumented Hacker News Features",
+      "tldr": "Hacker News top story (493 points, 153 comments): Undocumented Hacker News Features",
+      "brief": "Hacker News top story (493 points, 153 comments): Undocumented Hacker News Features",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Undocumented Hacker News Features. Hacker News top story (493 points, 153 comments): Undocumented Hacker News Features",
+      "script_words": 16,
+      "url": "https://github.com/minimaxir/hacker-news-undocumented",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261222-F18B22",
       "date": "2026-12-22",
