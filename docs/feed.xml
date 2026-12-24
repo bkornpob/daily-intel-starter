@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Wed, 23 Dec 2026 21:42:41 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 21:44:05 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Show HN: Say Sans – see how English sounds</title>
+      <link>https://adam.am/saysans</link>
+      <guid isPermaLink="false">INT-20261224-E59985</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (110 points, 54 comments): Show HN: Say Sans – see how English sounds
+
+Key takeaways:
+- Source: adam.am</description>
+    </item>
+    <item>
+      <title>MCP Security Guide 2026: Threats, Defenses</title>
+      <link>https://www.practical-devsecops.com/mcp-security-guide</link>
+      <guid isPermaLink="false">INT-20261224-B94E32</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>May 4, 2026 · MCP security is now one of the most urgent problems in AI-driven enterprise systems. The Model Context Protocol, released by Anthropic in late 2024, has gone mainstre
+
+Key takeaways:
+- Source: practical-devsecops.com</description>
+    </item>
+    <item>
+      <title>ai-agents · GitHub Topics · GitHub</title>
+      <link>https://github.com/topics/ai-agents</link>
+      <guid isPermaLink="false">INT-20261224-B8C54A</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>An AI agent is a software system that autonomously perceives its environment, makes decisions, and takes actions to achieve goals — typically powered by large language models (LLMs
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>OpenAI Codex now refuses to compose original music via MIDI, notation, and code</title>
+      <link>https://github.com/openai/codex/issues/70477</link>
+      <guid isPermaLink="false">INT-20261224-99C1CC</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (198 points, 56 comments): OpenAI Codex now refuses to compose original music via MIDI, notation, and code
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence,</title>
+      <link>http://arxiv.org/abs/2612.39747v1</link>
+      <guid isPermaLink="false">INT-20261224-70EFA2</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the r
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>NitroUI builds native iOS and Android apps with React and TypeScript</title>
+      <link>https://github.com/margelo/nitro-ui</link>
+      <guid isPermaLink="false">INT-20261224-3A6121</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (33 points, 19 comments): NitroUI builds native iOS and Android apps with React and TypeScript
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Open-source AI backers are organizing for a Washington fight</title>
+      <link>https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight</link>
+      <guid isPermaLink="false">INT-20261224-12E811</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (619 points, 251 comments): Open-source AI backers are organizing for a Washington fight
+
+Key takeaways:
+- Source: semafor.com</description>
+    </item>
+    <item>
+      <title>The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer</title>
+      <link>http://arxiv.org/abs/2612.39682v1</link>
+      <guid isPermaLink="false">INT-20261224-008570</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by s
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
     <item>
       <title>Show HN: Counting tree rotations without rotating the tree</title>
       <link>https://enesunal.github.io/19states</link>
@@ -247,94 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: ai-sovereign.com</description>
-    </item>
-    <item>
-      <title>GitHub - simonw/llm: Access large language models from the ...</title>
-      <link>https://github.com/simonw/llm</link>
-      <guid isPermaLink="false">INT-20261220-E7C647</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>A CLI tool and Python library for interacting with OpenAI, Anthropic’s Claude, Google’s Gemini, Qwen, Gemma, Kimi, DeepSeek, Mistral, and dozens of other Large Language Models, bot
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>LLM01:2026 Prompt Injection - OWASP Gen AI Security Project</title>
-      <link>https://genai.owasp.org/llm2026/llm012026-prompt-injection</link>
-      <guid isPermaLink="false">INT-20261220-D64DED</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>LLM01:2026 Prompt Injection A prompt-injection vulnerability occurs when input to a large language model (LLM), whether direct user input, retrieved content, tool output, image, au
-
-Key takeaways:
-- Source: genai.owasp.org</description>
-    </item>
-    <item>
-      <title>I Got a Live Feed of Everyone's Gemini Chat Titles</title>
-      <link>https://paul.koeck.dev/writeups/gemini-chat-titles</link>
-      <guid isPermaLink="false">INT-20261220-CFE41E</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (24 points, 3 comments): I Got a Live Feed of Everyone's Gemini Chat Titles
-
-Key takeaways:
-- Source: paul.koeck.dev</description>
-    </item>
-    <item>
-      <title>doorlessai/explainer-video (4341 stars, HTML) — Recreate the visual styles of 100+ vi</title>
-      <link>https://github.com/doorlessai/explainer-video</link>
-      <guid isPermaLink="false">INT-20261220-C71624</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Recreate the visual styles of 100+ viral YouTube 3D &amp; animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown &amp; more) in pure Three.js &amp; Canvas code — $0 AI video cost. Skill for Cl
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Negotiation-Based Attacks on Language Model Agents</title>
-      <link>http://arxiv.org/abs/2612.29325v1</link>
-      <guid isPermaLink="false">INT-20261220-B2CC04</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a pie
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>sai2fast/zword (4404 stars, Rust) — The reverse engineering engine built for AI agent</title>
-      <link>https://github.com/sai2fast/zword</link>
-      <guid isPermaLink="false">INT-20261220-AE2B90</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Entropy-Weighted Window Coverage for Auditing Language Model Watermarks</title>
-      <link>http://arxiv.org/abs/2612.29372v1</link>
-      <guid isPermaLink="false">INT-20261220-79DEAD</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Luxir: Open-source, Full-text, vector and faceted search with analytics engine</title>
-      <link>https://luxir.org/</link>
-      <guid isPermaLink="false">INT-20261220-108560</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (37 points, 5 comments): Luxir: Open-source, Full-text, vector and faceted search with analytics engine
-
-Key takeaways:
-- Source: luxir.org</description>
     </item>
   </channel>
 </rss>

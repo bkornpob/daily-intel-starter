@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-23 21:42 UTC",
+  "updated_at": "2026-12-24 21:44 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 45,
+  "total_entries": 53,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,238 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261224-E59985",
+      "date": "2026-12-24",
+      "category": "trending",
+      "title": "Show HN: Say Sans – see how English sounds",
+      "tldr": "Hacker News top story (110 points, 54 comments): Show HN: Say Sans – see how English sounds",
+      "brief": "Hacker News top story (110 points, 54 comments): Show HN: Say Sans – see how English sounds",
+      "takeaways": [
+        "Source: adam.am"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Show HN: Say Sans – see how English sounds. Hacker News top story (110 points, 54 comments): Show HN: Say Sans – see how English sounds",
+      "script_words": 26,
+      "url": "https://adam.am/saysans",
+      "domain": "adam.am",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 1433,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-B94E32",
+      "date": "2026-12-24",
+      "category": "redteam",
+      "title": "MCP Security Guide 2026: Threats, Defenses",
+      "tldr": "May 4, 2026 · MCP security is now one of the most urgent problems in AI-driven enterprise systems. The Model Context Protocol, released by Anthropic in late 2024, has gone mainstre",
+      "brief": "May 4, 2026 · MCP security is now one of the most urgent problems in AI-driven enterprise systems. The Model Context Protocol, released by Anthropic in late 2024, has gone mainstream. OpenAI, Google, Microsoft, and Block all back it. Every wired-in MCP server gives your AI agents access to databases, source code, email, cloud APIs, and production systems. That same wiring is now the attack surface of 2026 ...",
+      "takeaways": [
+        "Source: practical-devsecops.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "MCP Security Guide 2026: Threats, Defenses. May 4, 2026 · MCP security is now one of the most urgent problems in AI-driven enterprise systems. The Model Context Protocol, released by Anthropic in late 2024, has gone mainstream. OpenAI, Google, Microsoft, and Block all back it. Every wired-in MCP server gives your AI agents access to databases, source code, email, cloud APIs, and production systems. That same wiring is now the attack surface of 2026 ...",
+      "script_words": 75,
+      "url": "https://www.practical-devsecops.com/mcp-security-guide",
+      "domain": "practical-devsecops.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 2645,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-B8C54A",
+      "date": "2026-12-24",
+      "category": "trending",
+      "title": "ai-agents · GitHub Topics · GitHub",
+      "tldr": "An AI agent is a software system that autonomously perceives its environment, makes decisions, and takes actions to achieve goals — typically powered by large language models (LLMs",
+      "brief": "An AI agent is a software system that autonomously perceives its environment, makes decisions, and takes actions to achieve goals — typically powered by large language models (LLMs). Unlike simple chatbots, AI agents can use tools, access external data, execute code, browse the web, and manage ...",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "ai-agents · GitHub Topics · GitHub. An AI agent is a software system that autonomously perceives its environment, makes decisions, and takes actions to achieve goals — typically powered by large language models (LLMs). Unlike simple chatbots, AI agents can use tools, access external data, execute code, browse the web, and manage ...",
+      "script_words": 53,
+      "url": "https://github.com/topics/ai-agents",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-99C1CC",
+      "date": "2026-12-24",
+      "category": "tech",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "tldr": "Hacker News top story (198 points, 56 comments): OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "brief": "Hacker News top story (198 points, 56 comments): OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code. Hacker News top story (198 points, 56 comments): OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "script_words": 34,
+      "url": "https://github.com/openai/codex/issues/70477",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-70EFA2",
+      "date": "2026-12-24",
+      "category": "redteam",
+      "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence,",
+      "tldr": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the r",
+      "brief": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flow",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact. Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flow",
+      "script_words": 104,
+      "url": "http://arxiv.org/abs/2612.39747v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2661,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-3A6121",
+      "date": "2026-12-24",
+      "category": "trending",
+      "title": "NitroUI builds native iOS and Android apps with React and TypeScript",
+      "tldr": "Hacker News top story (33 points, 19 comments): NitroUI builds native iOS and Android apps with React and TypeScript",
+      "brief": "Hacker News top story (33 points, 19 comments): NitroUI builds native iOS and Android apps with React and TypeScript",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "NitroUI builds native iOS and Android apps with React and TypeScript. Hacker News top story (33 points, 19 comments): NitroUI builds native iOS and Android apps with React and TypeScript",
+      "script_words": 30,
+      "url": "https://github.com/margelo/nitro-ui",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 957,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-12E811",
+      "date": "2026-12-24",
+      "category": "tech",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "tldr": "Hacker News top story (619 points, 251 comments): Open-source AI backers are organizing for a Washington fight",
+      "brief": "Hacker News top story (619 points, 251 comments): Open-source AI backers are organizing for a Washington fight",
+      "takeaways": [
+        "Source: semafor.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Open-source AI backers are organizing for a Washington fight. Hacker News top story (619 points, 251 comments): Open-source AI backers are organizing for a Washington fight",
+      "script_words": 26,
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "domain": "semafor.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261224-008570",
+      "date": "2026-12-24",
+      "category": "redteam",
+      "title": "The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer",
+      "tldr": "Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by s",
+      "brief": "Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by stating its closed-book answer in the prompt. That answer helps only on questions the model knows. Elsewhere it is the model's own error, and it can pull the model away from correct passages. None of the defence evaluations we found splits clean-passage accuracy by what the model knows, and an average over all questions dilutes this loss. We class each question as known or unknown from three closed-book samples, and w",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer. Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by stating its closed-book answer in the prompt. That answer helps only on questions the model knows. Elsewhere it is the model's own error, and it can pull the model away from correct passages. None of the defence evaluations we found splits clean-passage accuracy by what the model knows, and an average over all questions dilutes this loss. We class each question as known or unknown from three closed-book samples, and w",
+      "script_words": 110,
+      "url": "http://arxiv.org/abs/2612.39682v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2834,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261223-C87195",
       "date": "2026-12-23",
