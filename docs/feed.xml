@@ -4,8 +4,85 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Thu, 24 Dec 2026 21:44:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:45:10 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>yetone/alma (4738 stars, Go) — AI agent harness and the GUI client for herdr on macOS</title>
+      <link>https://github.com/yetone/alma</link>
+      <guid isPermaLink="false">INT-20261225-D13374</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP</title>
+      <link>https://microsprite.com/</link>
+      <guid isPermaLink="false">INT-20261225-86217C</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (36 points, 12 comments): Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP
+
+Key takeaways:
+- Source: microsprite.com</description>
+    </item>
+    <item>
+      <title>Prompt Injection Attacks on Agentic Coding Assistants: A ...</title>
+      <link>https://arxiv.org/html/2601.17548v1</link>
+      <guid isPermaLink="false">INT-20261225-8224A0</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Jan 24, 2026 · We collected papers from arXiv, IEEE Xplore, ACM DL, and USENIX using queries combining terms: prompt injection, LLM agent security, MCP vulnerability, coding assist
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>open-source-ai · GitHub Topics · GitHub</title>
+      <link>https://github.com/topics/open-source-ai</link>
+      <guid isPermaLink="false">INT-20261225-7785EC</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>PycKamil/skyfall (2900 stars, Swift) — A local-first macOS computer-use agent powered</title>
+      <link>https://github.com/PycKamil/skyfall</link>
+      <guid isPermaLink="false">INT-20261225-565368</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>I Built a Ruby Compiler</title>
+      <link>https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2</link>
+      <guid isPermaLink="false">INT-20261225-438C1B</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (46 points, 38 comments): I Built a Ruby Compiler
+
+Key takeaways:
+- Source: mpov.timmorgan.org</description>
+    </item>
+    <item>
+      <title>How Google builds a data center supply chain AI platform with ADK and MCP</title>
+      <link>https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp</link>
+      <guid isPermaLink="false">INT-20261225-039E87</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (26 points, 1 comments): How Google builds a data center supply chain AI platform with ADK and MCP
+
+Key takeaways:
+- Source: developers.googleblog.com</description>
+    </item>
     <item>
       <title>Show HN: Say Sans – see how English sounds</title>
       <link>https://adam.am/saysans</link>
@@ -258,83 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: commontraces.org</description>
-    </item>
-    <item>
-      <title>RitOnchain/awesome-free-ai-apis (3329 stars, Python) — Curated factory of every free</title>
-      <link>https://github.com/RitOnchain/awesome-free-ai-apis</link>
-      <guid isPermaLink="false">INT-20261221-626E05</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Curated factory of every free AI API : 89 verified providers, 458 free models &amp; upto 200,000 free requests a month.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP)</title>
-      <link>http://arxiv.org/abs/2612.31358v1</link>
-      <guid isPermaLink="false">INT-20261221-4D9B52</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>The Feistel network is one of the most widely studied construction techniques in symmetric-key cryptography, useful both for domain extension of a primitive and for constructing a
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Bndrwe/bob (2807 stars, Python) — 3D modeling, lighting and path tracing for AI agent</title>
-      <link>https://github.com/Bndrwe/bob</link>
-      <guid isPermaLink="false">INT-20261221-1295C2</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Don't cancel your subscriptions, open-source your traces</title>
-      <link>https://www.jonat.li/writing/share-your-traces</link>
-      <guid isPermaLink="false">INT-20261221-09678C</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (392 points, 105 comments): Don't cancel your subscriptions, open-source your traces
-
-Key takeaways:
-- Source: jonat.li</description>
-    </item>
-    <item>
-      <title>Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open</title>
-      <link>https://pluto.security/blog/ai-ides-zero-click-rce</link>
-      <guid isPermaLink="false">INT-20261221-070995</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (36 points, 4 comments): Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open
-
-Key takeaways:
-- Source: pluto.security</description>
-    </item>
-    <item>
-      <title>Agentjacking: MCP Injection Hijacks AI Coding Agents</title>
-      <link>https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612</link>
-      <guid isPermaLink="false">INT-20261221-00BEE0</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Jun 12, 2026 · Research published by Tenet Security in June 2026 documents what Tenet Security describes as a novel attack class called “agentjacking” that exploits the intersectio
-
-Key takeaways:
-- Source: labs.cloudsecurityalliance.org</description>
-    </item>
-    <item>
-      <title>The 20 biggest open-source AI agent projects on GitHub ...</title>
-      <link>https://ai-sovereign.com/blog/top-ai-agent-projects-github-december-2026</link>
-      <guid isPermaLink="false">INT-20261221-00B325</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Dec 3, 2026 · We track 576 agent projects on GitHub with more than 500 stars in the AI-Sovereign directory and refresh their numbers every day. Here are the 20 biggest on 2 Decembe
-
-Key takeaways:
-- Source: ai-sovereign.com</description>
     </item>
   </channel>
 </rss>

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-24 21:44 UTC",
+  "updated_at": "2026-12-25 21:45 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 53,
+  "total_entries": 60,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,209 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261225-D13374",
+      "date": "2026-12-25",
+      "category": "trending",
+      "title": "yetone/alma (4738 stars, Go) — AI agent harness and the GUI client for herdr on macOS",
+      "tldr": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "brief": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "yetone/alma (4738 stars, Go) — AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android. AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "script_words": 37,
+      "url": "https://github.com/yetone/alma",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 1272,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-86217C",
+      "date": "2026-12-25",
+      "category": "redteam",
+      "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+      "tldr": "Hacker News top story (36 points, 12 comments): Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+      "brief": "Hacker News top story (36 points, 12 comments): Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+      "takeaways": [
+        "Source: microsprite.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP. Hacker News top story (36 points, 12 comments): Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+      "script_words": 32,
+      "url": "https://microsprite.com/",
+      "domain": "microsprite.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-8224A0",
+      "date": "2026-12-25",
+      "category": "redteam",
+      "title": "Prompt Injection Attacks on Agentic Coding Assistants: A ...",
+      "tldr": "Jan 24, 2026 · We collected papers from arXiv, IEEE Xplore, ACM DL, and USENIX using queries combining terms: prompt injection, LLM agent security, MCP vulnerability, coding assist",
+      "brief": "Jan 24, 2026 · We collected papers from arXiv, IEEE Xplore, ACM DL, and USENIX using queries combining terms: prompt injection, LLM agent security, MCP vulnerability, coding assistant attack, and tool poisoning.",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Prompt Injection Attacks on Agentic Coding Assistants: A .... Jan 24, 2026 · We collected papers from arXiv, IEEE Xplore, ACM DL, and USENIX using queries combining terms: prompt injection, LLM agent security, MCP vulnerability, coding assistant attack, and tool poisoning.",
+      "script_words": 41,
+      "url": "https://arxiv.org/html/2601.17548v1",
+      "domain": "arxiv.org",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-7785EC",
+      "date": "2026-12-25",
+      "category": "trending",
+      "title": "open-source-ai · GitHub Topics · GitHub",
+      "tldr": "Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.",
+      "brief": "Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "open-source-ai · GitHub Topics · GitHub. Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.",
+      "script_words": 21,
+      "url": "https://github.com/topics/open-source-ai",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-565368",
+      "date": "2026-12-25",
+      "category": "trending",
+      "title": "PycKamil/skyfall (2900 stars, Swift) — A local-first macOS computer-use agent powered",
+      "tldr": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "brief": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "PycKamil/skyfall (2900 stars, Swift) — A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actio. A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "script_words": 49,
+      "url": "https://github.com/PycKamil/skyfall",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-438C1B",
+      "date": "2026-12-25",
+      "category": "tech",
+      "title": "I Built a Ruby Compiler",
+      "tldr": "Hacker News top story (46 points, 38 comments): I Built a Ruby Compiler",
+      "brief": "Hacker News top story (46 points, 38 comments): I Built a Ruby Compiler",
+      "takeaways": [
+        "Source: mpov.timmorgan.org"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "I Built a Ruby Compiler. Hacker News top story (46 points, 38 comments): I Built a Ruby Compiler",
+      "script_words": 18,
+      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2",
+      "domain": "mpov.timmorgan.org",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261225-039E87",
+      "date": "2026-12-25",
+      "category": "redteam",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "tldr": "Hacker News top story (26 points, 1 comments): How Google builds a data center supply chain AI platform with ADK and MCP",
+      "brief": "Hacker News top story (26 points, 1 comments): How Google builds a data center supply chain AI platform with ADK and MCP",
+      "takeaways": [
+        "Source: developers.googleblog.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "How Google builds a data center supply chain AI platform with ADK and MCP. Hacker News top story (26 points, 1 comments): How Google builds a data center supply chain AI platform with ADK and MCP",
+      "script_words": 36,
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
+      "domain": "developers.googleblog.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261224-E59985",
       "date": "2026-12-24",
