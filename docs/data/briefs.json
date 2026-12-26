@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-25 21:45 UTC",
+  "updated_at": "2026-12-26 20:34 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 60,
+  "total_entries": 65,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,151 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261226-EA06E1",
+      "date": "2026-12-26",
+      "category": "trending",
+      "title": "SirilLM/siri-llm (2839 stars, JavaScript) — Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+      "tldr": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+      "brief": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "SirilLM/siri-llm (2839 stars, JavaScript) — Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型. Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+      "script_words": 13,
+      "url": "https://github.com/SirilLM/siri-llm",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 2739,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261226-D6CBE2",
+      "date": "2026-12-26",
+      "category": "tech",
+      "title": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "tldr": "Hacker News top story (102 points, 11 comments): Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "brief": "Hacker News top story (102 points, 11 comments): Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "takeaways": [
+        "Source: archaeologymag.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Pebble mosaic found at the school where Aristotle taught Alexander the Great. Hacker News top story (102 points, 11 comments): Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "script_words": 32,
+      "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece",
+      "domain": "archaeologymag.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261226-81A760",
+      "date": "2026-12-26",
+      "category": "redteam",
+      "title": "We are investigating a security incident affecting the Gem platform",
+      "tldr": "Hacker News top story (94 points, 60 comments): We are investigating a security incident affecting the Gem platform",
+      "brief": "Hacker News top story (94 points, 60 comments): We are investigating a security incident affecting the Gem platform",
+      "takeaways": [
+        "Source: status.gem.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "We are investigating a security incident affecting the Gem platform. Hacker News top story (94 points, 60 comments): We are investigating a security incident affecting the Gem platform",
+      "script_words": 28,
+      "url": "https://status.gem.com/",
+      "domain": "status.gem.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 700,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261226-45CDC5",
+      "date": "2026-12-26",
+      "category": "tech",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "tldr": "Hacker News top story (493 points, 194 comments): Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "brief": "Hacker News top story (493 points, 194 comments): Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "takeaways": [
+        "Source: epoch.ai"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Frontier AI arrives in laptop-sized open models approximately 11 months later. Hacker News top story (493 points, 194 comments): Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "script_words": 30,
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "domain": "epoch.ai",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261226-3F4835",
+      "date": "2026-12-26",
+      "category": "redteam",
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "tldr": "Hacker News top story (87 points, 21 comments): Proxmox VE flaw lets container console users run commands as root on the host",
+      "brief": "Hacker News top story (87 points, 21 comments): Proxmox VE flaw lets container console users run commands as root on the host",
+      "takeaways": [
+        "Source: stepsecurity.io"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Proxmox VE flaw lets container console users run commands as root on the host. Hacker News top story (87 points, 21 comments): Proxmox VE flaw lets container console users run commands as root on the host",
+      "script_words": 36,
+      "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "domain": "stepsecurity.io",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261225-D13374",
       "date": "2026-12-25",

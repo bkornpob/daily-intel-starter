@@ -4,8 +4,63 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Fri, 25 Dec 2026 21:45:10 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:34:23 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>SirilLM/siri-llm (2839 stars, JavaScript) — Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型</title>
+      <link>https://github.com/SirilLM/siri-llm</link>
+      <guid isPermaLink="false">INT-20261226-EA06E1</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Pebble mosaic found at the school where Aristotle taught Alexander the Great</title>
+      <link>https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece</link>
+      <guid isPermaLink="false">INT-20261226-D6CBE2</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (102 points, 11 comments): Pebble mosaic found at the school where Aristotle taught Alexander the Great
+
+Key takeaways:
+- Source: archaeologymag.com</description>
+    </item>
+    <item>
+      <title>We are investigating a security incident affecting the Gem platform</title>
+      <link>https://status.gem.com/</link>
+      <guid isPermaLink="false">INT-20261226-81A760</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (94 points, 60 comments): We are investigating a security incident affecting the Gem platform
+
+Key takeaways:
+- Source: status.gem.com</description>
+    </item>
+    <item>
+      <title>Frontier AI arrives in laptop-sized open models approximately 11 months later</title>
+      <link>https://epoch.ai/data-insights/laptop-open-models-eci-gap</link>
+      <guid isPermaLink="false">INT-20261226-45CDC5</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (493 points, 194 comments): Frontier AI arrives in laptop-sized open models approximately 11 months later
+
+Key takeaways:
+- Source: epoch.ai</description>
+    </item>
+    <item>
+      <title>Proxmox VE flaw lets container console users run commands as root on the host</title>
+      <link>https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root</link>
+      <guid isPermaLink="false">INT-20261226-3F4835</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (87 points, 21 comments): Proxmox VE flaw lets container console users run commands as root on the host
+
+Key takeaways:
+- Source: stepsecurity.io</description>
+    </item>
     <item>
       <title>yetone/alma (4738 stars, Go) — AI agent harness and the GUI client for herdr on macOS</title>
       <link>https://github.com/yetone/alma</link>
@@ -280,61 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: github.com</description>
-    </item>
-    <item>
-      <title>OpenRouter Introduces "Verified ZDR"</title>
-      <link>https://openrouter.ai/blog/announcements/verified-zdr</link>
-      <guid isPermaLink="false">INT-20261222-7DE1D1</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (131 points, 45 comments): OpenRouter Introduces "Verified ZDR"
-
-Key takeaways:
-- Source: openrouter.ai</description>
-    </item>
-    <item>
-      <title>[2603.13026] PISmith: Reinforcement Learning-based Red ...LLM Red Teaming: AI Securit</title>
-      <link>https://arxiv.org/abs/2603.13026</link>
-      <guid isPermaLink="false">INT-20261222-632FB2</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Mar 13, 2026 · Prompt injection poses serious security risks to real-world LLM applications, particularly autonomous agents. Although many defenses have been proposed, their robust
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Mistral Discovery: Frontier AI in the hands of scientists</title>
-      <link>https://mistral.ai/news/mistral-discovery</link>
-      <guid isPermaLink="false">INT-20261222-2A519E</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (1071 points, 219 comments): Mistral Discovery: Frontier AI in the hands of scientists
-
-Key takeaways:
-- Source: mistral.ai</description>
-    </item>
-    <item>
-      <title>LLM Releases — the model release tracker</title>
-      <link>https://www.llm-releases.com/</link>
-      <guid isPermaLink="false">INT-20261222-00CA2E</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>21 hours ago · Large language model releases, sourced and tracked over time. Frontier and open-weight. Filter by access, license, size, modality, and country of origin. Each entry
-
-Key takeaways:
-- Source: llm-releases.com</description>
-    </item>
-    <item>
-      <title>Upload your agent logs to accelerate open-source LLM research</title>
-      <link>https://commontraces.org/</link>
-      <guid isPermaLink="false">INT-20261221-FA3810</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (221 points, 28 comments): Upload your agent logs to accelerate open-source LLM research
-
-Key takeaways:
-- Source: commontraces.org</description>
     </item>
   </channel>
 </rss>
