@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Sat, 26 Dec 2026 20:34:23 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 21:12:17 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Classical Obfuscation of Quantum Channels</title>
+      <link>http://arxiv.org/abs/2612.41419v1</link>
+      <guid isPermaLink="false">INT-20261227-FA5D19</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An ob
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Top 10 Trending AI GitHub Repositories in July 2026</title>
+      <link>https://www.analyticsvidhya.com/blog/2026/07/trending-ai-github-repositories</link>
+      <guid isPermaLink="false">INT-20261227-F946E8</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Jul 19, 2026 · Discover the top 10 trending AI GitHub repositories for July 2026. Explore the shift toward AI agent tooling, including coding harnesses, MCP servers &amp; more.
+
+Key takeaways:
+- Source: analyticsvidhya.com</description>
+    </item>
+    <item>
+      <title>context-dot-dev/blood-browser (3162 stars, JavaScript) — A headless browser written f</title>
+      <link>https://github.com/context-dot-dev/blood-browser</link>
+      <guid isPermaLink="false">INT-20261227-7E71F3</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>JSON Huang: an algorithm for parsing JSON on GPUs</title>
+      <link>http://chunkofcoal.com/posts/gpu-json</link>
+      <guid isPermaLink="false">INT-20261227-65057E</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (327 points, 61 comments): JSON Huang: an algorithm for parsing JSON on GPUs
+
+Key takeaways:
+- Source: chunkofcoal.com</description>
+    </item>
+    <item>
+      <title>A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-E</title>
+      <link>http://arxiv.org/abs/2612.41413v1</link>
+      <guid isPermaLink="false">INT-20261227-55DF15</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Open Banking exposes customer-permissioned accounts to licensed third parties through application programming interfaces (APIs), yet customers often authenticate with stored passwo
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>LLM Red Teaming: AI Security Testing | OffSec</title>
+      <link>https://www.offsec.com/learning/paths/llm-red-teaming</link>
+      <guid isPermaLink="false">INT-20261227-492342</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Learn how to assess and test large language models for security risks, abuse cases, prompt injection, and model weaknesses.
+
+Key takeaways:
+- Source: offsec.com</description>
+    </item>
+    <item>
+      <title>Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023</title>
+      <link>https://epoch.ai/data-insights/nvidia-euv-capacity-share</link>
+      <guid isPermaLink="false">INT-20261227-460595</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (290 points, 203 comments): Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023
+
+Key takeaways:
+- Source: epoch.ai</description>
+    </item>
+    <item>
+      <title>Jucheware: The Everyday Software of North Korean IT Workers [video]</title>
+      <link>https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers</link>
+      <guid isPermaLink="false">INT-20261227-098214</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (44 points, 3 comments): Jucheware: The Everyday Software of North Korean IT Workers [video]
+
+Key takeaways:
+- Source: media.ccc.de</description>
+    </item>
     <item>
       <title>SirilLM/siri-llm (2839 stars, JavaScript) — Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型</title>
       <link>https://github.com/SirilLM/siri-llm</link>
@@ -247,94 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: e2b.dev</description>
-    </item>
-    <item>
-      <title>Beating optimized CUDA with ordinary Rust</title>
-      <link>https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust</link>
-      <guid isPermaLink="false">INT-20261223-813C89</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (235 points, 96 comments): Beating optimized CUDA with ordinary Rust
-
-Key takeaways:
-- Source: vectorware.com</description>
-    </item>
-    <item>
-      <title>Show HN: Tracking HN sentiment on AI labs and their models</title>
-      <link>https://www.adriankrebs.ch/hn-lab-sentiment</link>
-      <guid isPermaLink="false">INT-20261223-7C8748</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (240 points, 115 comments): Show HN: Tracking HN sentiment on AI labs and their models
-
-Key takeaways:
-- Source: adriankrebs.ch</description>
-    </item>
-    <item>
-      <title>Fast Quantum Algorithms for Collision Finding Require Exponential Memory</title>
-      <link>http://arxiv.org/abs/2612.37740v1</link>
-      <guid isPermaLink="false">INT-20261223-5F074B</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>We prove that any quantum algorithm making \(T\) queries to a uniformly random function \(H:[N]\to[N]\) and using \(S\) qubits of workspace finds a collision with probability at mo
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Undocumented Hacker News Features</title>
-      <link>https://github.com/minimaxir/hacker-news-undocumented</link>
-      <guid isPermaLink="false">INT-20261223-5C3B44</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (493 points, 153 comments): Undocumented Hacker News Features
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Blood – Programming Language</title>
-      <link>https://github.com/anomalyco/blood</link>
-      <guid isPermaLink="false">INT-20261222-F18B22</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (124 points, 41 comments): Blood – Programming Language
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>OpenWrt 25.12.7 fixes critical vulnerability</title>
-      <link>https://lwn.net/Articles/1115634</link>
-      <guid isPermaLink="false">INT-20261222-DEA247</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (140 points, 73 comments): OpenWrt 25.12.7 fixes critical vulnerability
-
-Key takeaways:
-- Source: lwn.net</description>
-    </item>
-    <item>
-      <title>Claude won't finish an XSS audit on my own website without “Defense Access”</title>
-      <link>https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27</link>
-      <guid isPermaLink="false">INT-20261222-C29F4B</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (1648 points, 499 comments): Claude won't finish an XSS audit on my own website without “Defense Access”
-
-Key takeaways:
-- Source: comentr.com</description>
-    </item>
-    <item>
-      <title>future-agi/omega (2824 stars, TypeScript) — Next-generation open-source framework for</title>
-      <link>https://github.com/future-agi/omega</link>
-      <guid isPermaLink="false">INT-20261222-A99104</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)
-
-Key takeaways:
-- Source: github.com</description>
     </item>
   </channel>
 </rss>
