@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-29 00:49 UTC",
+  "updated_at": "2026-12-29 22:31 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 77,
+  "total_entries": 84,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,35 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261229-BACA2B",
+      "date": "2026-12-29",
+      "category": "tech",
+      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "tldr": "Hacker News top story (52 points, 2 comments): Japan engineer behind QR code drew inspiration from Go board games with father",
+      "brief": "Hacker News top story (52 points, 2 comments): Japan engineer behind QR code drew inspiration from Go board games with father",
+      "takeaways": [
+        "Source: mainichi.jp"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Japan engineer behind QR code drew inspiration from Go board games with father. Hacker News top story (52 points, 2 comments): Japan engineer behind QR code drew inspiration from Go board games with father",
+      "script_words": 34,
+      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+      "domain": "mainichi.jp",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261229-B0A25F",
       "date": "2026-12-29",
@@ -54,6 +83,64 @@
       "script_words": 14,
       "url": "https://github.com/fournarin/claymation",
       "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-93BE99",
+      "date": "2026-12-29",
+      "category": "tech",
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "tldr": "Hacker News top story (83 points, 12 comments): ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "brief": "Hacker News top story (83 points, 12 comments): ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "takeaways": [
+        "Source: openwall.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "ConfusedTCP: Linux remote kernel memory corruption on default configuration. Hacker News top story (83 points, 12 comments): ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "script_words": 26,
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "domain": "openwall.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-6CBCF3",
+      "date": "2026-12-29",
+      "category": "redteam",
+      "title": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "tldr": "Hacker News top story (29 points, 7 comments): Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "brief": "Hacker News top story (29 points, 7 comments): Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "takeaways": [
+        "Source: pentester.ca"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice. Hacker News top story (29 points, 7 comments): Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "script_words": 26,
+      "url": "https://pentester.ca/blog/troomi",
+      "domain": "pentester.ca",
       "engine": "hn",
       "extract_method": "direct_http",
       "article_chars": 3500,
@@ -96,6 +183,35 @@
       }
     },
     {
+      "id": "INT-20261229-640979",
+      "date": "2026-12-29",
+      "category": "trending",
+      "title": "We have forgotten that privacy is a means, not a goal [video]",
+      "tldr": "Hacker News top story (99 points, 33 comments): We have forgotten that privacy is a means, not a goal [video]",
+      "brief": "Hacker News top story (99 points, 33 comments): We have forgotten that privacy is a means, not a goal [video]",
+      "takeaways": [
+        "Source: media.ccc.de"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "We have forgotten that privacy is a means, not a goal [video]. Hacker News top story (99 points, 33 comments): We have forgotten that privacy is a means, not a goal [video]",
+      "script_words": 32,
+      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "domain": "media.ccc.de",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 2779,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
       "id": "INT-20261229-5B0C9E",
       "date": "2026-12-29",
       "category": "redteam",
@@ -125,6 +241,35 @@
       }
     },
     {
+      "id": "INT-20261229-1346EE",
+      "date": "2026-12-29",
+      "category": "trending",
+      "title": "GitHub - marizmelo/llm-cli: An open-source AI agent that brings the ...",
+      "tldr": "LLM-CLI is a command-line AI assistant that's a fork of Gemini Cli. Unlike its predecessor, LLM-CLI is a multi-provider tool that supports Gemini, OpenAI, Anthropic Claude, Ollama,",
+      "brief": "LLM-CLI is a command-line AI assistant that's a fork of Gemini Cli. Unlike its predecessor, LLM-CLI is a multi-provider tool that supports Gemini, OpenAI, Anthropic Claude, Ollama, and more, making it a powerful agent for coding. This means you can now use all of Gemini Cli's powerful features with your preferred large language model—whether it's running in the cloud or locally.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "GitHub - marizmelo/llm-cli: An open-source AI agent that brings the .... LLM-CLI is a command-line AI assistant that's a fork of Gemini Cli. Unlike its predecessor, LLM-CLI is a multi-provider tool that supports Gemini, OpenAI, Anthropic Claude, Ollama, and more, making it a powerful agent for coding. This means you can now use all of Gemini Cli's powerful features with your preferred large language model—whether it's running in the cloud or locally.",
+      "script_words": 72,
+      "url": "https://github.com/marizmelo/llm-cli",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 1716,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
       "id": "INT-20261229-0E554C",
       "date": "2026-12-29",
       "category": "redteam",
@@ -144,6 +289,64 @@
       "engine": "hn",
       "extract_method": "direct_http",
       "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-03065B",
+      "date": "2026-12-29",
+      "category": "trending",
+      "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "tldr": "Hacker News top story (270 points, 184 comments): Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "brief": "Hacker News top story (270 points, 184 comments): Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis. Hacker News top story (270 points, 184 comments): Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "script_words": 30,
+      "url": "https://github.com/constantterm/gln",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 527,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-0183F0",
+      "date": "2026-12-29",
+      "category": "redteam",
+      "title": "Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking",
+      "tldr": "TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle",
+      "brief": "TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle. The TDISP specification defines this lifecycle but not where in the firmware its state and decisions should reside. In this paper, we show how this ambiguity can, and in practice does, lead to security vulnerabilities in the TDISP lifecycle. We first observe that public TDISP implementations split lifecycle state and decisions across two firmware layers: a shared protocol core and a device-specific, often proprieta",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking. TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle. The TDISP specification defines this lifecycle but not where in the firmware its state and decisions should reside. In this paper, we show how this ambiguity can, and in practice does, lead to security vulnerabilities in the TDISP lifecycle. We first observe that public TDISP implementations split lifecycle state and decisions across two firmware layers: a shared protocol core and a device-specific, often proprieta",
+      "script_words": 99,
+      "url": "http://arxiv.org/abs/2612.45368v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2657,
       "summary_mode": "fallback",
       "delulu_check": {
         "verdict": "PASS",

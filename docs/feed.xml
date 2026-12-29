@@ -4,8 +4,19 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Tue, 29 Dec 2026 00:49:57 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:31:46 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Japan engineer behind QR code drew inspiration from Go board games with father</title>
+      <link>https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c</link>
+      <guid isPermaLink="false">INT-20261229-BACA2B</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (52 points, 2 comments): Japan engineer behind QR code drew inspiration from Go board games with father
+
+Key takeaways:
+- Source: mainichi.jp</description>
+    </item>
     <item>
       <title>Claymation with Three.js</title>
       <link>https://github.com/fournarin/claymation</link>
@@ -16,6 +27,28 @@
 
 Key takeaways:
 - Source: github.com</description>
+    </item>
+    <item>
+      <title>ConfusedTCP: Linux remote kernel memory corruption on default configuration</title>
+      <link>https://www.openwall.com/lists/oss-security/2026/12/29/9</link>
+      <guid isPermaLink="false">INT-20261229-93BE99</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (83 points, 12 comments): ConfusedTCP: Linux remote kernel memory corruption on default configuration
+
+Key takeaways:
+- Source: openwall.com</description>
+    </item>
+    <item>
+      <title>Troomi: "Military-grade security" for kids, zero-grade security in practice</title>
+      <link>https://pentester.ca/blog/troomi</link>
+      <guid isPermaLink="false">INT-20261229-6CBCF3</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (29 points, 7 comments): Troomi: "Military-grade security" for kids, zero-grade security in practice
+
+Key takeaways:
+- Source: pentester.ca</description>
     </item>
     <item>
       <title>Time to DeClaude</title>
@@ -29,6 +62,17 @@ Key takeaways:
 - Source: de-claude.net</description>
     </item>
     <item>
+      <title>We have forgotten that privacy is a means, not a goal [video]</title>
+      <link>https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal</link>
+      <guid isPermaLink="false">INT-20261229-640979</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (99 points, 33 comments): We have forgotten that privacy is a means, not a goal [video]
+
+Key takeaways:
+- Source: media.ccc.de</description>
+    </item>
+    <item>
       <title>Major breach of Ansible's official registry</title>
       <link>https://lava.security/blog/ansible-galaxy-compromise</link>
       <guid isPermaLink="false">INT-20261229-5B0C9E</guid>
@@ -40,6 +84,17 @@ Key takeaways:
 - Source: lava.security</description>
     </item>
     <item>
+      <title>GitHub - marizmelo/llm-cli: An open-source AI agent that brings the ...</title>
+      <link>https://github.com/marizmelo/llm-cli</link>
+      <guid isPermaLink="false">INT-20261229-1346EE</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>LLM-CLI is a command-line AI assistant that's a fork of Gemini Cli. Unlike its predecessor, LLM-CLI is a multi-provider tool that supports Gemini, OpenAI, Anthropic Claude, Ollama,
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
       <title>FastAPI now supports MCP (powered by FastMCP)</title>
       <link>https://fastapi.tiangolo.com/tutorial/mcp</link>
       <guid isPermaLink="false">INT-20261229-0E554C</guid>
@@ -49,6 +104,28 @@ Key takeaways:
 
 Key takeaways:
 - Source: fastapi.tiangolo.com</description>
+    </item>
+    <item>
+      <title>Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis</title>
+      <link>https://github.com/constantterm/gln</link>
+      <guid isPermaLink="false">INT-20261229-03065B</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (270 points, 184 comments): Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking</title>
+      <link>http://arxiv.org/abs/2612.45368v1</link>
+      <guid isPermaLink="false">INT-20261229-0183F0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle
+
+Key takeaways:
+- Source: arxiv.org</description>
     </item>
     <item>
       <title>Classical Obfuscation of Quantum Channels</title>
@@ -258,83 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: mpov.timmorgan.org</description>
-    </item>
-    <item>
-      <title>How Google builds a data center supply chain AI platform with ADK and MCP</title>
-      <link>https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp</link>
-      <guid isPermaLink="false">INT-20261225-039E87</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (26 points, 1 comments): How Google builds a data center supply chain AI platform with ADK and MCP
-
-Key takeaways:
-- Source: developers.googleblog.com</description>
-    </item>
-    <item>
-      <title>Show HN: Say Sans – see how English sounds</title>
-      <link>https://adam.am/saysans</link>
-      <guid isPermaLink="false">INT-20261224-E59985</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (110 points, 54 comments): Show HN: Say Sans – see how English sounds
-
-Key takeaways:
-- Source: adam.am</description>
-    </item>
-    <item>
-      <title>MCP Security Guide 2026: Threats, Defenses</title>
-      <link>https://www.practical-devsecops.com/mcp-security-guide</link>
-      <guid isPermaLink="false">INT-20261224-B94E32</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>May 4, 2026 · MCP security is now one of the most urgent problems in AI-driven enterprise systems. The Model Context Protocol, released by Anthropic in late 2024, has gone mainstre
-
-Key takeaways:
-- Source: practical-devsecops.com</description>
-    </item>
-    <item>
-      <title>ai-agents · GitHub Topics · GitHub</title>
-      <link>https://github.com/topics/ai-agents</link>
-      <guid isPermaLink="false">INT-20261224-B8C54A</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>An AI agent is a software system that autonomously perceives its environment, makes decisions, and takes actions to achieve goals — typically powered by large language models (LLMs
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>OpenAI Codex now refuses to compose original music via MIDI, notation, and code</title>
-      <link>https://github.com/openai/codex/issues/70477</link>
-      <guid isPermaLink="false">INT-20261224-99C1CC</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (198 points, 56 comments): OpenAI Codex now refuses to compose original music via MIDI, notation, and code
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence,</title>
-      <link>http://arxiv.org/abs/2612.39747v1</link>
-      <guid isPermaLink="false">INT-20261224-70EFA2</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the r
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>NitroUI builds native iOS and Android apps with React and TypeScript</title>
-      <link>https://github.com/margelo/nitro-ui</link>
-      <guid isPermaLink="false">INT-20261224-3A6121</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (33 points, 19 comments): NitroUI builds native iOS and Android apps with React and TypeScript
-
-Key takeaways:
-- Source: github.com</description>
     </item>
   </channel>
 </rss>
