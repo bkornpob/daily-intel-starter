@@ -4,8 +4,52 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Sun, 27 Dec 2026 21:12:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:49:57 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Claymation with Three.js</title>
+      <link>https://github.com/fournarin/claymation</link>
+      <guid isPermaLink="false">INT-20261229-B0A25F</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (572 points, 100 comments): Claymation with Three.js
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Time to DeClaude</title>
+      <link>https://de-claude.net/</link>
+      <guid isPermaLink="false">INT-20261229-663F61</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (1049 points, 227 comments): Time to DeClaude
+
+Key takeaways:
+- Source: de-claude.net</description>
+    </item>
+    <item>
+      <title>Major breach of Ansible's official registry</title>
+      <link>https://lava.security/blog/ansible-galaxy-compromise</link>
+      <guid isPermaLink="false">INT-20261229-5B0C9E</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (422 points, 97 comments): Major breach of Ansible's official registry
+
+Key takeaways:
+- Source: lava.security</description>
+    </item>
+    <item>
+      <title>FastAPI now supports MCP (powered by FastMCP)</title>
+      <link>https://fastapi.tiangolo.com/tutorial/mcp</link>
+      <guid isPermaLink="false">INT-20261229-0E554C</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Hacker News top story (195 points, 44 comments): FastAPI now supports MCP (powered by FastMCP)
+
+Key takeaways:
+- Source: fastapi.tiangolo.com</description>
+    </item>
     <item>
       <title>Classical Obfuscation of Quantum Channels</title>
       <link>http://arxiv.org/abs/2612.41419v1</link>
@@ -291,50 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: github.com</description>
-    </item>
-    <item>
-      <title>Open-source AI backers are organizing for a Washington fight</title>
-      <link>https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight</link>
-      <guid isPermaLink="false">INT-20261224-12E811</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (619 points, 251 comments): Open-source AI backers are organizing for a Washington fight
-
-Key takeaways:
-- Source: semafor.com</description>
-    </item>
-    <item>
-      <title>The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer</title>
-      <link>http://arxiv.org/abs/2612.39682v1</link>
-      <guid isPermaLink="false">INT-20261224-008570</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by s
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Show HN: Counting tree rotations without rotating the tree</title>
-      <link>https://enesunal.github.io/19states</link>
-      <guid isPermaLink="false">INT-20261223-C87195</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (43 points, 2 comments): Show HN: Counting tree rotations without rotating the tree
-
-Key takeaways:
-- Source: enesunal.github.io</description>
-    </item>
-    <item>
-      <title>Firecracker vs. GVisor for AI Agent Sandboxes</title>
-      <link>https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes</link>
-      <guid isPermaLink="false">INT-20261223-AF2E24</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (55 points, 28 comments): Firecracker vs. GVisor for AI Agent Sandboxes
-
-Key takeaways:
-- Source: e2b.dev</description>
     </item>
   </channel>
 </rss>

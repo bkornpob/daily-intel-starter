@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-27 21:12 UTC",
+  "updated_at": "2026-12-29 00:49 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 73,
+  "total_entries": 77,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,122 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261229-B0A25F",
+      "date": "2026-12-29",
+      "category": "trending",
+      "title": "Claymation with Three.js",
+      "tldr": "Hacker News top story (572 points, 100 comments): Claymation with Three.js",
+      "brief": "Hacker News top story (572 points, 100 comments): Claymation with Three.js",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Claymation with Three.js. Hacker News top story (572 points, 100 comments): Claymation with Three.js",
+      "script_words": 14,
+      "url": "https://github.com/fournarin/claymation",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-663F61",
+      "date": "2026-12-29",
+      "category": "tech",
+      "title": "Time to DeClaude",
+      "tldr": "Hacker News top story (1049 points, 227 comments): Time to DeClaude",
+      "brief": "Hacker News top story (1049 points, 227 comments): Time to DeClaude",
+      "takeaways": [
+        "Source: de-claude.net"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Time to DeClaude. Hacker News top story (1049 points, 227 comments): Time to DeClaude",
+      "script_words": 14,
+      "url": "https://de-claude.net/",
+      "domain": "de-claude.net",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-5B0C9E",
+      "date": "2026-12-29",
+      "category": "redteam",
+      "title": "Major breach of Ansible's official registry",
+      "tldr": "Hacker News top story (422 points, 97 comments): Major breach of Ansible's official registry",
+      "brief": "Hacker News top story (422 points, 97 comments): Major breach of Ansible's official registry",
+      "takeaways": [
+        "Source: lava.security"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Major breach of Ansible's official registry. Hacker News top story (422 points, 97 comments): Major breach of Ansible's official registry",
+      "script_words": 20,
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "domain": "lava.security",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261229-0E554C",
+      "date": "2026-12-29",
+      "category": "redteam",
+      "title": "FastAPI now supports MCP (powered by FastMCP)",
+      "tldr": "Hacker News top story (195 points, 44 comments): FastAPI now supports MCP (powered by FastMCP)",
+      "brief": "Hacker News top story (195 points, 44 comments): FastAPI now supports MCP (powered by FastMCP)",
+      "takeaways": [
+        "Source: fastapi.tiangolo.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "FastAPI now supports MCP (powered by FastMCP). Hacker News top story (195 points, 44 comments): FastAPI now supports MCP (powered by FastMCP)",
+      "script_words": 22,
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp",
+      "domain": "fastapi.tiangolo.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261227-FA5D19",
       "date": "2026-12-27",
