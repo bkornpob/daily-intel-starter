@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Tue, 29 Dec 2026 22:31:46 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 22:35:06 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Ladybird is now available for Windows</title>
+      <link>https://ladybird.org/posts/windows-alpha</link>
+      <guid isPermaLink="false">INT-20261230-F5ABF5</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (767 points, 378 comments): Ladybird is now available for Windows
+
+Key takeaways:
+- Source: ladybird.org</description>
+    </item>
+    <item>
+      <title>ARMing Java: digging into an obscure hardware JVM</title>
+      <link>https://fractalfir.github.io/generated_html/jazelle.html</link>
+      <guid isPermaLink="false">INT-20261230-B345AE</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (148 points, 49 comments): ARMing Java: digging into an obscure hardware JVM
+
+Key takeaways:
+- Source: fractalfir.github.io</description>
+    </item>
+    <item>
+      <title>How LLMs work, an intuitive and visual guide</title>
+      <link>https://www.jonathanlhuang.com/llms</link>
+      <guid isPermaLink="false">INT-20261230-A780FF</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (570 points, 114 comments): How LLMs work, an intuitive and visual guide
+
+Key takeaways:
+- Source: jonathanlhuang.com</description>
+    </item>
+    <item>
+      <title>30 Best AI Agent GitHub Repos (December 2026) | findarepo</title>
+      <link>https://findarepo.com/categories/ai-agents</link>
+      <guid isPermaLink="false">INT-20261230-7F4E0F</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>The best open-source AI agent frameworks and tools on GitHub, ranked daily by stars and measured momentum — build LLM agents that plan, call tools and ship.
+
+Key takeaways:
+- Source: findarepo.com</description>
+    </item>
+    <item>
+      <title>LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detect</title>
+      <link>http://arxiv.org/abs/2612.47034v1</link>
+      <guid isPermaLink="false">INT-20261230-408DDA</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costl
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>How to Red Team Your LLMs: AppSec Testing Strategies for Prompt ...</title>
+      <link>https://checkmarx.com/learn/how-to-red-team-your-llms-appsec-testing-strategies-for-prompt-injection-and-beyond</link>
+      <guid isPermaLink="false">INT-20261230-13A192</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Learn AI security testing strategies to red team your LLMs for prompt injection, data leakage, and agent misuse. Tools, prompts, and CI/CD tips included.
+
+Key takeaways:
+- Source: checkmarx.com</description>
+    </item>
+    <item>
+      <title>Trojan Workers in Decentralized LLM Inference</title>
+      <link>http://arxiv.org/abs/2612.47153v1</link>
+      <guid isPermaLink="false">INT-20261230-0DF45F</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill s
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Shrooms.md – recreational drugs for your agent</title>
+      <link>https://github.com/xraymemory/shrooms.md</link>
+      <guid isPermaLink="false">INT-20261230-0C33E5</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (311 points, 109 comments): Shrooms.md – recreational drugs for your agent
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
     <item>
       <title>Japan engineer behind QR code drew inspiration from Go board games with father</title>
       <link>https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c</link>
@@ -247,94 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: status.gem.com</description>
-    </item>
-    <item>
-      <title>Frontier AI arrives in laptop-sized open models approximately 11 months later</title>
-      <link>https://epoch.ai/data-insights/laptop-open-models-eci-gap</link>
-      <guid isPermaLink="false">INT-20261226-45CDC5</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (493 points, 194 comments): Frontier AI arrives in laptop-sized open models approximately 11 months later
-
-Key takeaways:
-- Source: epoch.ai</description>
-    </item>
-    <item>
-      <title>Proxmox VE flaw lets container console users run commands as root on the host</title>
-      <link>https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root</link>
-      <guid isPermaLink="false">INT-20261226-3F4835</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (87 points, 21 comments): Proxmox VE flaw lets container console users run commands as root on the host
-
-Key takeaways:
-- Source: stepsecurity.io</description>
-    </item>
-    <item>
-      <title>yetone/alma (4738 stars, Go) — AI agent harness and the GUI client for herdr on macOS</title>
-      <link>https://github.com/yetone/alma</link>
-      <guid isPermaLink="false">INT-20261225-D13374</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP</title>
-      <link>https://microsprite.com/</link>
-      <guid isPermaLink="false">INT-20261225-86217C</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (36 points, 12 comments): Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP
-
-Key takeaways:
-- Source: microsprite.com</description>
-    </item>
-    <item>
-      <title>Prompt Injection Attacks on Agentic Coding Assistants: A ...</title>
-      <link>https://arxiv.org/html/2601.17548v1</link>
-      <guid isPermaLink="false">INT-20261225-8224A0</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Jan 24, 2026 · We collected papers from arXiv, IEEE Xplore, ACM DL, and USENIX using queries combining terms: prompt injection, LLM agent security, MCP vulnerability, coding assist
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>open-source-ai · GitHub Topics · GitHub</title>
-      <link>https://github.com/topics/open-source-ai</link>
-      <guid isPermaLink="false">INT-20261225-7785EC</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>PycKamil/skyfall (2900 stars, Swift) — A local-first macOS computer-use agent powered</title>
-      <link>https://github.com/PycKamil/skyfall</link>
-      <guid isPermaLink="false">INT-20261225-565368</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>I Built a Ruby Compiler</title>
-      <link>https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2</link>
-      <guid isPermaLink="false">INT-20261225-438C1B</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (46 points, 38 comments): I Built a Ruby Compiler
-
-Key takeaways:
-- Source: mpov.timmorgan.org</description>
     </item>
   </channel>
 </rss>

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-29 22:31 UTC",
+  "updated_at": "2026-12-30 22:35 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 84,
+  "total_entries": 92,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,238 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261230-F5ABF5",
+      "date": "2026-12-30",
+      "category": "tech",
+      "title": "Ladybird is now available for Windows",
+      "tldr": "Hacker News top story (767 points, 378 comments): Ladybird is now available for Windows",
+      "brief": "Hacker News top story (767 points, 378 comments): Ladybird is now available for Windows",
+      "takeaways": [
+        "Source: ladybird.org"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Ladybird is now available for Windows. Hacker News top story (767 points, 378 comments): Ladybird is now available for Windows",
+      "script_words": 20,
+      "url": "https://ladybird.org/posts/windows-alpha",
+      "domain": "ladybird.org",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 1590,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-B345AE",
+      "date": "2026-12-30",
+      "category": "trending",
+      "title": "ARMing Java: digging into an obscure hardware JVM",
+      "tldr": "Hacker News top story (148 points, 49 comments): ARMing Java: digging into an obscure hardware JVM",
+      "brief": "Hacker News top story (148 points, 49 comments): ARMing Java: digging into an obscure hardware JVM",
+      "takeaways": [
+        "Source: fractalfir.github.io"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "ARMing Java: digging into an obscure hardware JVM. Hacker News top story (148 points, 49 comments): ARMing Java: digging into an obscure hardware JVM",
+      "script_words": 24,
+      "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+      "domain": "fractalfir.github.io",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-A780FF",
+      "date": "2026-12-30",
+      "category": "tech",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "tldr": "Hacker News top story (570 points, 114 comments): How LLMs work, an intuitive and visual guide",
+      "brief": "Hacker News top story (570 points, 114 comments): How LLMs work, an intuitive and visual guide",
+      "takeaways": [
+        "Source: jonathanlhuang.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "How LLMs work, an intuitive and visual guide. Hacker News top story (570 points, 114 comments): How LLMs work, an intuitive and visual guide",
+      "script_words": 24,
+      "url": "https://www.jonathanlhuang.com/llms",
+      "domain": "jonathanlhuang.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-7F4E0F",
+      "date": "2026-12-30",
+      "category": "trending",
+      "title": "30 Best AI Agent GitHub Repos (December 2026) | findarepo",
+      "tldr": "The best open-source AI agent frameworks and tools on GitHub, ranked daily by stars and measured momentum — build LLM agents that plan, call tools and ship.",
+      "brief": "The best open-source AI agent frameworks and tools on GitHub, ranked daily by stars and measured momentum — build LLM agents that plan, call tools and ship.",
+      "takeaways": [
+        "Source: findarepo.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "30 Best AI Agent GitHub Repos (December 2026) | findarepo. The best open-source AI agent frameworks and tools on GitHub, ranked daily by stars and measured momentum — build LLM agents that plan, call tools and ship.",
+      "script_words": 37,
+      "url": "https://findarepo.com/categories/ai-agents",
+      "domain": "findarepo.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-408DDA",
+      "date": "2026-12-30",
+      "category": "redteam",
+      "title": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detect",
+      "tldr": "Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costl",
+      "brief": "Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample hel",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection: A Comparative Study of Four Instruction-Tuned Models. Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample hel",
+      "script_words": 96,
+      "url": "http://arxiv.org/abs/2612.47034v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2888,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-13A192",
+      "date": "2026-12-30",
+      "category": "redteam",
+      "title": "How to Red Team Your LLMs: AppSec Testing Strategies for Prompt ...",
+      "tldr": "Learn AI security testing strategies to red team your LLMs for prompt injection, data leakage, and agent misuse. Tools, prompts, and CI/CD tips included.",
+      "brief": "Learn AI security testing strategies to red team your LLMs for prompt injection, data leakage, and agent misuse. Tools, prompts, and CI/CD tips included.",
+      "takeaways": [
+        "Source: checkmarx.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "How to Red Team Your LLMs: AppSec Testing Strategies for Prompt .... Learn AI security testing strategies to red team your LLMs for prompt injection, data leakage, and agent misuse. Tools, prompts, and CI/CD tips included.",
+      "script_words": 36,
+      "url": "https://checkmarx.com/learn/how-to-red-team-your-llms-appsec-testing-strategies-for-prompt-injection-and-beyond",
+      "domain": "checkmarx.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-0DF45F",
+      "date": "2026-12-30",
+      "category": "redteam",
+      "title": "Trojan Workers in Decentralized LLM Inference",
+      "tldr": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill s",
+      "brief": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to quietly sabotage generated code. Prior work assumes peer-to-peer activation monitors easily catch fake workers. We test whether a Trojan worker can evade those monitors and still achieve defensive disruption. We run an exact local simulation of layer-sharded inference on two open-weight m",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Trojan Workers in Decentralized LLM Inference. Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to quietly sabotage generated code. Prior work assumes peer-to-peer activation monitors easily catch fake workers. We test whether a Trojan worker can evade those monitors and still achieve defensive disruption. We run an exact local simulation of layer-sharded inference on two open-weight m",
+      "script_words": 98,
+      "url": "http://arxiv.org/abs/2612.47153v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2814,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261230-0C33E5",
+      "date": "2026-12-30",
+      "category": "trending",
+      "title": "Shrooms.md – recreational drugs for your agent",
+      "tldr": "Hacker News top story (311 points, 109 comments): Shrooms.md – recreational drugs for your agent",
+      "brief": "Hacker News top story (311 points, 109 comments): Shrooms.md – recreational drugs for your agent",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Shrooms.md – recreational drugs for your agent. Hacker News top story (311 points, 109 comments): Shrooms.md – recreational drugs for your agent",
+      "script_words": 22,
+      "url": "https://github.com/xraymemory/shrooms.md",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 1021,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261229-BACA2B",
       "date": "2026-12-29",
