@@ -4,8 +4,74 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Wed, 30 Dec 2026 22:35:06 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:26:11 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>[2505.04806] Red Teaming the Mind of the Machine: A ...Planning red teaming for large</title>
+      <link>https://arxiv.org/abs/2505.04806</link>
+      <guid isPermaLink="false">INT-20261231-E3C0C8</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>May 7, 2025 · Despite their capabilities, they remain susceptible to adversarial attacks such as prompt injection and jailbreaks that override alignment safeguards. This paper prov
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Claude Sift Beacon Evidence</title>
+      <link>https://github.com/DavidBellamy/claude-sift-beacon-evidence</link>
+      <guid isPermaLink="false">INT-20261231-D6DA1F</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (487 points, 508 comments): Claude Sift Beacon Evidence
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>DeadInternetStudios/wet-pixels (3766 stars, Python) — Pixel art, solved. With dynamic</title>
+      <link>https://github.com/DeadInternetStudios/wet-pixels</link>
+      <guid isPermaLink="false">INT-20261231-A93BD4</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)</title>
+      <link>https://www.csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf</link>
+      <guid isPermaLink="false">INT-20261231-6372B3</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (35 points, 5 comments): Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)
+
+Key takeaways:
+- Source: csb.gov</description>
+    </item>
+    <item>
+      <title>Top 10 Open Source AI Agent Frameworks 2026 - agdex.ai</title>
+      <link>https://agdex.ai/blog/top-10-open-source-ai-agent-frameworks-2026</link>
+      <guid isPermaLink="false">INT-20261231-5AEF39</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Apr 26, 2026 · Top 10 open-source AI agent frameworks 2026: LangGraph, CrewAI, AutoGen, OpenHands, and more compared. Stars, community, features, and when to use each.
+
+Key takeaways:
+- Source: agdex.ai</description>
+    </item>
+    <item>
+      <title>River-1-Base: 2.66T-parameter open-weight model</title>
+      <link>https://river.ai/river-1-base</link>
+      <guid isPermaLink="false">INT-20261231-37ED4B</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (345 points, 72 comments): River-1-Base: 2.66T-parameter open-weight model
+
+Key takeaways:
+- Source: river.ai</description>
+    </item>
     <item>
       <title>Ladybird is now available for Windows</title>
       <link>https://ladybird.org/posts/windows-alpha</link>
@@ -269,72 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>LLM Red Teaming: AI Security Testing | OffSec</title>
-      <link>https://www.offsec.com/learning/paths/llm-red-teaming</link>
-      <guid isPermaLink="false">INT-20261227-492342</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Learn how to assess and test large language models for security risks, abuse cases, prompt injection, and model weaknesses.
-
-Key takeaways:
-- Source: offsec.com</description>
-    </item>
-    <item>
-      <title>Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023</title>
-      <link>https://epoch.ai/data-insights/nvidia-euv-capacity-share</link>
-      <guid isPermaLink="false">INT-20261227-460595</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (290 points, 203 comments): Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023
-
-Key takeaways:
-- Source: epoch.ai</description>
-    </item>
-    <item>
-      <title>Jucheware: The Everyday Software of North Korean IT Workers [video]</title>
-      <link>https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers</link>
-      <guid isPermaLink="false">INT-20261227-098214</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (44 points, 3 comments): Jucheware: The Everyday Software of North Korean IT Workers [video]
-
-Key takeaways:
-- Source: media.ccc.de</description>
-    </item>
-    <item>
-      <title>SirilLM/siri-llm (2839 stars, JavaScript) — Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型</title>
-      <link>https://github.com/SirilLM/siri-llm</link>
-      <guid isPermaLink="false">INT-20261226-EA06E1</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Pebble mosaic found at the school where Aristotle taught Alexander the Great</title>
-      <link>https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece</link>
-      <guid isPermaLink="false">INT-20261226-D6CBE2</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (102 points, 11 comments): Pebble mosaic found at the school where Aristotle taught Alexander the Great
-
-Key takeaways:
-- Source: archaeologymag.com</description>
-    </item>
-    <item>
-      <title>We are investigating a security incident affecting the Gem platform</title>
-      <link>https://status.gem.com/</link>
-      <guid isPermaLink="false">INT-20261226-81A760</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (94 points, 60 comments): We are investigating a security incident affecting the Gem platform
-
-Key takeaways:
-- Source: status.gem.com</description>
     </item>
   </channel>
 </rss>

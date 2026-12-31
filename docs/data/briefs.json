@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-30 22:35 UTC",
+  "updated_at": "2026-12-31 22:26 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 92,
+  "total_entries": 98,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,180 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20261231-E3C0C8",
+      "date": "2026-12-31",
+      "category": "redteam",
+      "title": "[2505.04806] Red Teaming the Mind of the Machine: A ...Planning red teaming for large",
+      "tldr": "May 7, 2025 · Despite their capabilities, they remain susceptible to adversarial attacks such as prompt injection and jailbreaks that override alignment safeguards. This paper prov",
+      "brief": "May 7, 2025 · Despite their capabilities, they remain susceptible to adversarial attacks such as prompt injection and jailbreaks that override alignment safeguards. This paper provides a systematic investigation of jailbreak strategies against various state-of-the-art LLMs. May 13, 2026 · This guide offers some potential strategies for planning how to set up and manage red teaming for responsible AI (RAI) risks throughout the large language model (LLM) product life cycle. Jan 7, 2026 · Large language models (LLMs) have rapidly transformed artificial intelligence applications across industries,",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "[2505.04806] Red Teaming the Mind of the Machine: A ...Planning red teaming for large language models (LLMs) and ...Prompt Injection Attacks in Large Language Models and AI ...How to Red Team Your LLMs: AppSec Testing Strategies for .... May 7, 2025 · Despite their capabilities, they remain susceptible to adversarial attacks such as prompt injection and jailbreaks that override alignment safeguards. This paper provides a systematic investigation of jailbreak strategies against various state-of-the-art LLMs. May 13, 2026 · This guide offers some potential strategies for planning how to set up and manage red teaming for responsible AI (RAI) risks throughout the large language model (LLM) product life cycle. Jan 7, 2026 · Large language models (LLMs) have rapidly transformed artificial intelligence applications across industries,",
+      "script_words": 124,
+      "url": "https://arxiv.org/abs/2505.04806",
+      "domain": "arxiv.org",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 1741,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261231-D6DA1F",
+      "date": "2026-12-31",
+      "category": "tech",
+      "title": "Claude Sift Beacon Evidence",
+      "tldr": "Hacker News top story (487 points, 508 comments): Claude Sift Beacon Evidence",
+      "brief": "Hacker News top story (487 points, 508 comments): Claude Sift Beacon Evidence",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Claude Sift Beacon Evidence. Hacker News top story (487 points, 508 comments): Claude Sift Beacon Evidence",
+      "script_words": 16,
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "domain": "github.com",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 1527,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261231-A93BD4",
+      "date": "2026-12-31",
+      "category": "trending",
+      "title": "DeadInternetStudios/wet-pixels (3766 stars, Python) — Pixel art, solved. With dynamic",
+      "tldr": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "brief": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "DeadInternetStudios/wet-pixels (3766 stars, Python) — Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D li. Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "script_words": 51,
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "domain": "github.com",
+      "engine": "github",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261231-6372B3",
+      "date": "2026-12-31",
+      "category": "trending",
+      "title": "Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+      "tldr": "Hacker News top story (35 points, 5 comments): Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+      "brief": "Hacker News top story (35 points, 5 comments): Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+      "takeaways": [
+        "Source: csb.gov"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023). Hacker News top story (35 points, 5 comments): Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+      "script_words": 32,
+      "url": "https://www.csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf",
+      "domain": "csb.gov",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261231-5AEF39",
+      "date": "2026-12-31",
+      "category": "trending",
+      "title": "Top 10 Open Source AI Agent Frameworks 2026 - agdex.ai",
+      "tldr": "Apr 26, 2026 · Top 10 open-source AI agent frameworks 2026: LangGraph, CrewAI, AutoGen, OpenHands, and more compared. Stars, community, features, and when to use each.",
+      "brief": "Apr 26, 2026 · Top 10 open-source AI agent frameworks 2026: LangGraph, CrewAI, AutoGen, OpenHands, and more compared. Stars, community, features, and when to use each.",
+      "takeaways": [
+        "Source: agdex.ai"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Top 10 Open Source AI Agent Frameworks 2026 - agdex.ai. Apr 26, 2026 · Top 10 open-source AI agent frameworks 2026: LangGraph, CrewAI, AutoGen, OpenHands, and more compared. Stars, community, features, and when to use each.",
+      "script_words": 36,
+      "url": "https://agdex.ai/blog/top-10-open-source-ai-agent-frameworks-2026",
+      "domain": "agdex.ai",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20261231-37ED4B",
+      "date": "2026-12-31",
+      "category": "tech",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "tldr": "Hacker News top story (345 points, 72 comments): River-1-Base: 2.66T-parameter open-weight model",
+      "brief": "Hacker News top story (345 points, 72 comments): River-1-Base: 2.66T-parameter open-weight model",
+      "takeaways": [
+        "Source: river.ai"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "River-1-Base: 2.66T-parameter open-weight model. Hacker News top story (345 points, 72 comments): River-1-Base: 2.66T-parameter open-weight model",
+      "script_words": 16,
+      "url": "https://river.ai/river-1-base",
+      "domain": "river.ai",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261230-F5ABF5",
       "date": "2026-12-30",
