@@ -4,8 +4,96 @@
     <title>DAILY INTEL</title>
     <description>Midnight Ops Feed — LLM Red-Teaming, Tech News &amp; Emerging Trends</description>
     <link>./</link>
-    <lastBuildDate>Thu, 31 Dec 2026 22:26:11 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:29:52 +0000</lastBuildDate>
     <generator>C-ZONE intel-portal-build</generator>
+    <item>
+      <title>Top 25 MCP Vulnerabilities Reveal How AI Agents Can Be ...</title>
+      <link>https://www.securityweek.com/top-25-mcp-vulnerabilities-reveal-how-ai-agents-can-be-exploited</link>
+      <guid isPermaLink="false">INT-20270101-B6CC62</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>Sep 23, 2025 · New report outlines the Top 25 MCP vulnerabilities and how attackers could exploit AI agents, plus strategies for defense.
+
+Key takeaways:
+- Source: securityweek.com</description>
+    </item>
+    <item>
+      <title>Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer</title>
+      <link>https://ooopsie.dev/</link>
+      <guid isPermaLink="false">INT-20270101-7128EB</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (87 points, 85 comments): Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer
+
+Key takeaways:
+- Source: ooopsie.dev</description>
+    </item>
+    <item>
+      <title>TRELLIS.3</title>
+      <link>https://microsoft.github.io/TRELLIS.3</link>
+      <guid isPermaLink="false">INT-20270101-676A05</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Hacker News top story (535 points, 173 comments): TRELLIS.3
+
+Key takeaways:
+- Source: microsoft.github.io</description>
+    </item>
+    <item>
+      <title>GitHub - bobpage0451/ai-trending-repos: A curated list of the ...</title>
+      <link>https://github.com/bobpage0451/ai-trending-repos</link>
+      <guid isPermaLink="false">INT-20270101-599729</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>trending</category>
+      <description>Nov 3, 2026 · A curated overview of the top open-source AI repositories, organised by category. Each section covers a distinct layer of the modern AI stack — from orchestration fra
+
+Key takeaways:
+- Source: github.com</description>
+    </item>
+    <item>
+      <title>localhost has automatic subdomains</title>
+      <link>https://charemza.name/blog/posts/development/tips/subdomains-of-localhost</link>
+      <guid isPermaLink="false">INT-20270101-295548</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (805 points, 181 comments): localhost has automatic subdomains
+
+Key takeaways:
+- Source: charemza.name</description>
+    </item>
+    <item>
+      <title>A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes</title>
+      <link>http://arxiv.org/abs/2612.51143v1</link>
+      <guid isPermaLink="false">INT-20270101-25C301</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augusiak on genuinely entangled stabilizer
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>Detecting speech without AI in just 18 KiB of C</title>
+      <link>https://arxiv.org/abs/2612.49265</link>
+      <guid isPermaLink="false">INT-20270101-086936</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>tech</category>
+      <description>Hacker News top story (47 points, 8 comments): Detecting speech without AI in just 18 KiB of C
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
+    <item>
+      <title>ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Att</title>
+      <link>http://arxiv.org/abs/2612.51060v1</link>
+      <guid isPermaLink="false">INT-20270101-00E50F</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>redteam</category>
+      <description>The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data poo
+
+Key takeaways:
+- Source: arxiv.org</description>
+    </item>
     <item>
       <title>[2505.04806] Red Teaming the Mind of the Machine: A ...Planning red teaming for large</title>
       <link>https://arxiv.org/abs/2505.04806</link>
@@ -247,94 +335,6 @@ Key takeaways:
 
 Key takeaways:
 - Source: github.com</description>
-    </item>
-    <item>
-      <title>FastAPI now supports MCP (powered by FastMCP)</title>
-      <link>https://fastapi.tiangolo.com/tutorial/mcp</link>
-      <guid isPermaLink="false">INT-20261229-0E554C</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Hacker News top story (195 points, 44 comments): FastAPI now supports MCP (powered by FastMCP)
-
-Key takeaways:
-- Source: fastapi.tiangolo.com</description>
-    </item>
-    <item>
-      <title>Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis</title>
-      <link>https://github.com/constantterm/gln</link>
-      <guid isPermaLink="false">INT-20261229-03065B</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Hacker News top story (270 points, 184 comments): Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking</title>
-      <link>http://arxiv.org/abs/2612.45368v1</link>
-      <guid isPermaLink="false">INT-20261229-0183F0</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Classical Obfuscation of Quantum Channels</title>
-      <link>http://arxiv.org/abs/2612.41419v1</link>
-      <guid isPermaLink="false">INT-20261227-FA5D19</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An ob
-
-Key takeaways:
-- Source: arxiv.org</description>
-    </item>
-    <item>
-      <title>Top 10 Trending AI GitHub Repositories in July 2026</title>
-      <link>https://www.analyticsvidhya.com/blog/2026/07/trending-ai-github-repositories</link>
-      <guid isPermaLink="false">INT-20261227-F946E8</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>Jul 19, 2026 · Discover the top 10 trending AI GitHub repositories for July 2026. Explore the shift toward AI agent tooling, including coding harnesses, MCP servers &amp; more.
-
-Key takeaways:
-- Source: analyticsvidhya.com</description>
-    </item>
-    <item>
-      <title>context-dot-dev/blood-browser (3162 stars, JavaScript) — A headless browser written f</title>
-      <link>https://github.com/context-dot-dev/blood-browser</link>
-      <guid isPermaLink="false">INT-20261227-7E71F3</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>trending</category>
-      <description>A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file
-
-Key takeaways:
-- Source: github.com</description>
-    </item>
-    <item>
-      <title>JSON Huang: an algorithm for parsing JSON on GPUs</title>
-      <link>http://chunkofcoal.com/posts/gpu-json</link>
-      <guid isPermaLink="false">INT-20261227-65057E</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>tech</category>
-      <description>Hacker News top story (327 points, 61 comments): JSON Huang: an algorithm for parsing JSON on GPUs
-
-Key takeaways:
-- Source: chunkofcoal.com</description>
-    </item>
-    <item>
-      <title>A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-E</title>
-      <link>http://arxiv.org/abs/2612.41413v1</link>
-      <guid isPermaLink="false">INT-20261227-55DF15</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <category>redteam</category>
-      <description>Open Banking exposes customer-permissioned accounts to licensed third parties through application programming interfaces (APIs), yet customers often authenticate with stored passwo
-
-Key takeaways:
-- Source: arxiv.org</description>
     </item>
   </channel>
 </rss>

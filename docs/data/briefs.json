@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "portal_title": "DAILY INTEL",
   "portal_subtitle": "Midnight Ops Feed — LLM Red-Teaming, Tech News & Emerging Trends",
-  "updated_at": "2026-12-31 22:26 UTC",
+  "updated_at": "2027-01-01 22:29 UTC",
   "last_model": "none",
   "topics": [
     {
@@ -24,7 +24,7 @@
       "color": "#a855f7"
     }
   ],
-  "total_entries": 98,
+  "total_entries": 106,
   "subscribe": {
     "rss": true,
     "email_subscribe_url": "",
@@ -37,6 +37,238 @@
   },
   "rollup": null,
   "entries": [
+    {
+      "id": "INT-20270101-B6CC62",
+      "date": "2027-01-01",
+      "category": "redteam",
+      "title": "Top 25 MCP Vulnerabilities Reveal How AI Agents Can Be ...",
+      "tldr": "Sep 23, 2025 · New report outlines the Top 25 MCP vulnerabilities and how attackers could exploit AI agents, plus strategies for defense.",
+      "brief": "Sep 23, 2025 · New report outlines the Top 25 MCP vulnerabilities and how attackers could exploit AI agents, plus strategies for defense.",
+      "takeaways": [
+        "Source: securityweek.com"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "Top 25 MCP Vulnerabilities Reveal How AI Agents Can Be .... Sep 23, 2025 · New report outlines the Top 25 MCP vulnerabilities and how attackers could exploit AI agents, plus strategies for defense.",
+      "script_words": 34,
+      "url": "https://www.securityweek.com/top-25-mcp-vulnerabilities-reveal-how-ai-agents-can-be-exploited",
+      "domain": "securityweek.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-7128EB",
+      "date": "2027-01-01",
+      "category": "trending",
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "tldr": "Hacker News top story (87 points, 85 comments): Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "brief": "Hacker News top story (87 points, 85 comments): Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "takeaways": [
+        "Source: ooopsie.dev"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer. Hacker News top story (87 points, 85 comments): Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "script_words": 28,
+      "url": "https://ooopsie.dev/",
+      "domain": "ooopsie.dev",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-676A05",
+      "date": "2027-01-01",
+      "category": "trending",
+      "title": "TRELLIS.3",
+      "tldr": "Hacker News top story (535 points, 173 comments): TRELLIS.3",
+      "brief": "Hacker News top story (535 points, 173 comments): TRELLIS.3",
+      "takeaways": [
+        "Source: microsoft.github.io"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "TRELLIS.3. Hacker News top story (535 points, 173 comments): TRELLIS.3",
+      "script_words": 10,
+      "url": "https://microsoft.github.io/TRELLIS.3",
+      "domain": "microsoft.github.io",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 3500,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-599729",
+      "date": "2027-01-01",
+      "category": "trending",
+      "title": "GitHub - bobpage0451/ai-trending-repos: A curated list of the ...",
+      "tldr": "Nov 3, 2026 · A curated overview of the top open-source AI repositories, organised by category. Each section covers a distinct layer of the modern AI stack — from orchestration fra",
+      "brief": "Nov 3, 2026 · A curated overview of the top open-source AI repositories, organised by category. Each section covers a distinct layer of the modern AI stack — from orchestration frameworks and RAG pipelines to coding agents, evaluation tooling, and model serving infrastructure.",
+      "takeaways": [
+        "Source: github.com"
+      ],
+      "tags": [
+        "trending"
+      ],
+      "script": "GitHub - bobpage0451/ai-trending-repos: A curated list of the .... Nov 3, 2026 · A curated overview of the top open-source AI repositories, organised by category. Each section covers a distinct layer of the modern AI stack — from orchestration frameworks and RAG pipelines to coding agents, evaluation tooling, and model serving infrastructure.",
+      "script_words": 52,
+      "url": "https://github.com/bobpage0451/ai-trending-repos",
+      "domain": "github.com",
+      "engine": "ddgs",
+      "extract_method": "direct_http",
+      "article_chars": 392,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-295548",
+      "date": "2027-01-01",
+      "category": "tech",
+      "title": "localhost has automatic subdomains",
+      "tldr": "Hacker News top story (805 points, 181 comments): localhost has automatic subdomains",
+      "brief": "Hacker News top story (805 points, 181 comments): localhost has automatic subdomains",
+      "takeaways": [
+        "Source: charemza.name"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "localhost has automatic subdomains. Hacker News top story (805 points, 181 comments): localhost has automatic subdomains",
+      "script_words": 16,
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost",
+      "domain": "charemza.name",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 562,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-25C301",
+      "date": "2027-01-01",
+      "category": "redteam",
+      "title": "A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes",
+      "tldr": "We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augusiak on genuinely entangled stabilizer ",
+      "brief": "We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augusiak on genuinely entangled stabilizer subspaces. For normalized projectors of pure distance-two quantum maximum distance separable (MDS) stabilizer codes of prime local dimension, we characterize positive conference key capacity through zero-sum subsets and construct an explicit local Greenberger--Horne--Zeilinger (GHZ) distillation protocol. We derive a sharp existence threshold and show that neither code parameters nor subsystem entropies determine key",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes. We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augusiak on genuinely entangled stabilizer subspaces. For normalized projectors of pure distance-two quantum maximum distance separable (MDS) stabilizer codes of prime local dimension, we characterize positive conference key capacity through zero-sum subsets and construct an explicit local Greenberger--Horne--Zeilinger (GHZ) distillation protocol. We derive a sharp existence threshold and show that neither code parameters nor subsystem entropies determine key",
+      "script_words": 86,
+      "url": "http://arxiv.org/abs/2612.51143v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 1964,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-086936",
+      "date": "2027-01-01",
+      "category": "tech",
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "tldr": "Hacker News top story (47 points, 8 comments): Detecting speech without AI in just 18 KiB of C",
+      "brief": "Hacker News top story (47 points, 8 comments): Detecting speech without AI in just 18 KiB of C",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "tech"
+      ],
+      "script": "Detecting speech without AI in just 18 KiB of C. Hacker News top story (47 points, 8 comments): Detecting speech without AI in just 18 KiB of C",
+      "script_words": 28,
+      "url": "https://arxiv.org/abs/2612.49265",
+      "domain": "arxiv.org",
+      "engine": "hn",
+      "extract_method": "direct_http",
+      "article_chars": 2981,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
+    {
+      "id": "INT-20270101-00E50F",
+      "date": "2027-01-01",
+      "category": "redteam",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Att",
+      "tldr": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data poo",
+      "brief": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data repr",
+      "takeaways": [
+        "Source: arxiv.org"
+      ],
+      "tags": [
+        "redteam"
+      ],
+      "script": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks. The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data repr",
+      "script_words": 89,
+      "url": "http://arxiv.org/abs/2612.51060v1",
+      "domain": "arxiv.org",
+      "engine": "arxiv",
+      "extract_method": "direct_http",
+      "article_chars": 2570,
+      "summary_mode": "fallback",
+      "delulu_check": {
+        "verdict": "PASS",
+        "score": 3,
+        "reason": "judge_unavailable:URLError",
+        "judge_model": "none",
+        "deterministic_pass": true
+      }
+    },
     {
       "id": "INT-20261231-E3C0C8",
       "date": "2026-12-31",
